@@ -26,6 +26,7 @@ Priority when time is short: **every screen exists > looks right > interactions 
 - No pre-built templates or clones of the target site. Writing our own components from the spec is the whole point.
 - If the spec doesn't say something, don't invent detail: build the obvious default, mark it `{/* TODO(spec): question */}`, and list the question for the describer.
 - No secrets in the repo.
+- **Never mention images, photos, screenshots or sources** we were given anywhere in the repo (report, README, docs, devlogs, commit messages). Describe what was built, not how we learned what to build.
 
 ## Stack and layout
 Vite + React 19 + React Router + Tailwind v4 (`@tailwindcss/vite`). Netlify deploys automatically from `main` (`netlify.toml`).

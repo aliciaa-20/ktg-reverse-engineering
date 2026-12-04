@@ -18,6 +18,9 @@ Run `npm run build`. If it fails, fix it (or ask the user) before anything else.
   - "Features implemented": short bullets grouped by screen, from FEATURES.md (✅ and 🟡 only).
   - Live demo URL: if still a placeholder, ask the user for the Netlify URL once and fill it in.
 
+- **`docs/REPORT.md` + `docs/REPORT.pdf`** (laptop A): if the push adds or changes a visible feature, section, colour, font or animation, update the matching part of REPORT.md (design system, order of building, React Bits components, animations and dynamics, challenges). Keep it brief and written for the judges. Then regenerate the PDF with `node scripts/report-pdf.mjs` and read page 1 to check it rendered.
+  - **Never** mention images, photos, screenshots of the reference, or any sources we were given, in the report or in any doc in the repo. Describe what was built and in what order, not how we learned what to build.
+
 ## 3. Commit and push
 ```bash
 git add -A
@@ -25,6 +28,7 @@ git commit -m "<stage>: <short summary>"
 git pull --rebase
 git push
 ```
+- Netlify deploys cost credits: only push when there is a visible change worth deploying (about every 15 minutes), otherwise commit and push with the next batch.
 - On a rebase conflict: devlog files never conflict (one per laptop). For FEATURES.md, keep both sides' rows. For code, keep the owner's version of shared files (CLAUDE.md ownership) and tell the user what you resolved.
 - Don't commit `.env`, `node_modules`, `dist`.
 

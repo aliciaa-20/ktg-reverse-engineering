@@ -18,6 +18,8 @@ Run on laptop A. Tell Dev B to push their last change with `/push-update` first 
 - Look at 2–3 of them (Read the PNG) to check nothing is blank or broken. Fix anything broken and redo.
 
 ## 3. REPORT.md
+`docs/REPORT.md` already exists and is kept current by `/push-update`: update it rather than rewriting from scratch (live URL, team, any features added since). **Never** mention images, photos, screenshots of the reference, or sources we were given.
+
 Write `docs/REPORT.md`, **brief** (aim for 1–2 pages of text plus screenshots). Sources: `docs/devlog-A.md`, `docs/devlog-B.md`, `docs/FEATURES.md`, `docs/PROCESS.md`, `package.json`.
 
 ```

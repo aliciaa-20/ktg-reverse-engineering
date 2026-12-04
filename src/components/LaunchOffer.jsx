@@ -26,13 +26,13 @@ function useCountdown(deadline) {
 // Slot-machine digit: a 0-9 strip that rolls to the current value
 function Digit({ d }) {
   return (
-    <span className="relative inline-block h-[1em] w-[0.62em] overflow-hidden">
+    <span className="relative inline-block h-[1.1em] w-[0.62em] overflow-hidden">
       <span
-        className="absolute inset-x-0 top-0 flex flex-col transition-transform duration-700 ease-[cubic-bezier(0.34,1.36,0.64,1)]"
+        className="absolute inset-x-0 top-0 flex flex-col transition-transform duration-700 ease-[cubic-bezier(0.34,1.15,0.64,1)]"
         style={{ transform: `translateY(${-d * 10}%)` }}
       >
         {Array.from({ length: 10 }, (_, n) => (
-          <span key={n} className="block h-[1em] text-center leading-none">{n}</span>
+          <span key={n} className="block h-[1.1em] text-center leading-[1.1em]">{n}</span>
         ))}
       </span>
     </span>
@@ -92,7 +92,7 @@ export default function LaunchOffer() {
             </div>
           </div>
 
-          <div className="md:border-l md:border-white/10 md:pl-12">
+          <div className="flex flex-col justify-center md:border-l md:border-white/10 md:pl-12">
             <p className="font-mono text-[10px] tracking-[0.2em] text-white/50 uppercase">Offer closes in</p>
             <div className="mt-5 flex gap-8 md:gap-12" role="timer" aria-live="off">
               {parts.map((p) => {

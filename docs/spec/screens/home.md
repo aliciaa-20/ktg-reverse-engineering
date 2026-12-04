@@ -47,7 +47,7 @@ Cards large (~36vw × 64vh). Card: number, liquid-glass category pill, brand, na
 
 ## 7. Launch offer (light section, big dark card)
 Card gradient black → navy-indigo (left → right). "—— NEXORA LAUNCH SPECIAL" · "10% off" / "*your first device.*" (lavender serif italic) · "Get 10% off on your first order. Minimum order ₹5,000."
-Code chip "NEXORA10" with white round copy button · "Start shopping →". Right (thin divider on its left): "OFFER CLOSES IN" + big digits DAYS / HRS / MIN / SEC without boxes; digits roll like a slot machine as they tick.
+Code chip "NEXORA10" with white round copy button · "Start shopping →". Right (thin divider on its left, vertically centred): "OFFER CLOSES IN" + big digits DAYS / HRS / MIN / SEC without boxes; digits roll like a slot machine as they tick.
 
 ### 7b. Perks row
 Bordered rounded row of 4 cells (icon circle, title, text); hovered cell turns white, its icon fills accent and spins 360° clockwise (back anticlockwise on leave):
