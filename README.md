@@ -2,7 +2,7 @@
 
 Recreation of the reference website for the KTG UI Reverse Engineering Challenge, built from visual descriptions only.
 
-- **Live demo:** https://ktg-reverse-engineering.netlify.app/
+- **Live demo:** https://ktg-reverse-engineering-43n5.netlify.app/
 - **Repository:** https://github.com/antiiiiny/ktg-reverse-engineering
 - **Report:** [docs/REPORT.md](docs/REPORT.md)
 

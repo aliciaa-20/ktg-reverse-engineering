@@ -2,7 +2,7 @@
 
 **KTG UI Reverse Engineering Challenge** · Team: _team name and members_
 
-**Live demo:** https://ktg-reverse-engineering.netlify.app/ · **Repository:** https://github.com/antiiiiny/ktg-reverse-engineering
+**Live demo:** https://ktg-reverse-engineering-43n5.netlify.app/ · **Repository:** https://github.com/antiiiiny/ktg-reverse-engineering
 
 Nexora is a full e-commerce storefront for smartphones, laptops, headphones, smartwatches, tablets and accessories. It pairs a cinematic, motion-heavy dark landing page with clean light shopping pages: a filterable catalogue, product pages, a cart with promo codes and tax, a wishlist, sign-in and registration, a deals page, and a PC Builder with compatibility rules and a live 3D model. We built it as a single-page React app in one event day.
 
