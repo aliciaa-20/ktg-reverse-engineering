@@ -20,6 +20,8 @@ Nexora is a full e-commerce storefront for smartphones, laptops, headphones, sma
 
 ## At a glance
 
+![Build process: nine stages from setup to submission](report/build-flow.png)
+
 | | |
 |---|---|
 | Pages and routes | 10 screens across 12 routes: Home, Shop (all categories, each category, New In, brand and search filters), Product detail, PC Builder, Offers, Cart, Wishlist, Sign in, Create account |
