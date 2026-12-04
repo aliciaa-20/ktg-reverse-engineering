@@ -98,7 +98,9 @@ export default function HeroRing() {
         const d = Math.abs(mod(i - pos + N / 2, N) - N / 2)
         // only the front card is in focus: others fade and blur with distance
         const opacity = Math.max(0.15, 1 - d * 0.38).toFixed(2)
-        const blur = `blur(${Math.min(d * 5, 10).toFixed(1)}px)`
+        // blur by whole steps from the front; the CSS transition fades it, so the filter
+        // isn't recomputed on every frame while the ring turns
+        const blur = `blur(${Math.min(Math.round(d) * 4, 8)}px)`
         if (el.dataset.o !== opacity) {
           el.dataset.o = opacity
           el.style.opacity = opacity
@@ -252,7 +254,7 @@ export default function HeroRing() {
                 <div
                   key={w.slug}
                   ref={(el) => (cardRefs.current[i] = el)}
-                  className="absolute top-[calc(var(--ch)/-2)] left-[calc(var(--cw)/-2)] h-[var(--ch)] w-[var(--cw)] [backface-visibility:hidden]"
+                  className="absolute top-[calc(var(--ch)/-2)] left-[calc(var(--cw)/-2)] h-[var(--ch)] w-[var(--cw)] transition-[filter] duration-500 [backface-visibility:hidden]"
                   style={{ transform: `rotateY(${i * STEP}deg) translateZ(var(--r))` }}
                 >
                   <div
@@ -315,9 +317,10 @@ export default function HeroRing() {
 
       {/* Copy: above the ring and the shade */}
       <div className="pointer-events-none relative z-10 flex h-full px-5 pt-8 md:items-center md:px-8 md:pt-0">
-        <div key={active} className="pointer-events-auto relative max-w-full animate-[text-swap_450ms_var(--ease-smooth)_both] md:max-w-[46%]">
-          {/* heavy soft black shadow directly behind the title block */}
-          <div aria-hidden="true" className="absolute -inset-x-16 -inset-y-12 -z-10 hidden rounded-full bg-[#07070a]/80 blur-3xl md:block" />
+        <div className="relative max-w-full md:max-w-[46%]">
+        {/* heavy soft black shadow behind the title block (static: not re-rendered on each swap) */}
+        <div aria-hidden="true" className="absolute -inset-x-16 -inset-y-12 hidden rounded-full bg-[#07070a]/80 blur-3xl md:block" />
+        <div key={active} className="pointer-events-auto relative animate-[text-swap_450ms_var(--ease-smooth)_both]">
           <p className="flex items-center gap-3 font-mono text-[10px] tracking-[0.2em] text-muted uppercase">
             {pad(active + 1)} / {pad(N)}
             <span className="h-px w-8 bg-line" />
@@ -348,6 +351,7 @@ export default function HeroRing() {
               <span className="absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-current transition-transform duration-300 ease-[var(--ease-smooth)] group-hover:scale-x-100" />
             </Link>
           </div>
+        </div>
         </div>
       </div>
 

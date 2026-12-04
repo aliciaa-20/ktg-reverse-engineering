@@ -54,8 +54,10 @@ export default function Testimonials() {
           </ul>
         </div>
 
-        <figure key={active} className="animate-[text-swap_450ms_var(--ease-smooth)_both]">
-          <Quote aria-hidden="true" size={30} strokeWidth={2} className="text-accent" />
+        <figure>
+          <Quote aria-hidden="true" size={48} strokeWidth={1.75} className="text-accent" />
+          {/* only the quote text and attribution change */}
+          <div key={active} className="animate-[text-swap_450ms_var(--ease-smooth)_both]">
           <blockquote className="mt-2 max-w-4xl text-3xl leading-[1.1] font-semibold tracking-tightest text-ink md:text-[2.75rem]">
             {c.quote}
           </blockquote>
@@ -64,6 +66,7 @@ export default function Testimonials() {
             <span className="font-medium text-ink">{c.name}</span>
             <span className="font-mono tracking-[0.2em] text-ink-muted uppercase">{c.bought}</span>
           </figcaption>
+          </div>
         </figure>
       </div>
     </section>
