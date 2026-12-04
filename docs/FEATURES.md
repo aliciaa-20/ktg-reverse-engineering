@@ -23,9 +23,10 @@ Kept current by `/push-update`. Status: ✅ done · 🟡 partial · ❌ missing.
 ## Interactions
 | Screen | Interaction | Status |
 |---|---|---|
-| Home | Pinned hero: scroll turns product wheel (phone, laptop, headphones, watch, charger), copy + font swap per item | ✅ |
+| Home | Pinned hero: scroll turns 6-item product wheel; per-item colour, exact copy, sans + serif-italic headline swap | ✅ |
+| Home | "Explore" cursor follower (#5e61ff) over the hero | ✅ |
 | All | Active nav link highlighted | ✅ |
 
 ## Known gaps
-- Exact accent/background colours and per-item fonts not confirmed by describer
+- Page background (light vs dark) not confirmed
 - Sections below the home hero, footer

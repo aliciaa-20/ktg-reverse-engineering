@@ -2,32 +2,39 @@ import { categories } from './products.js'
 
 const image = (slug) => categories.find((c) => c.slug === slug).image
 
-// One entry per wheel stop. `font` = the font the left-hand text switches to.
-// TODO(spec): exact copy and fonts per item from the describer.
+// One entry per wheel stop, copy exactly as described.
+// headline: lines -> segments; 'sans' = bold sans, 'serif' = massive serif italic (in the item colour).
 export const wheelItems = [
   {
-    slug: 'smartphones', label: 'Smartphones', image: image('smartphones'),
-    title: 'Power in', drama: 'your pocket.', font: 'font-drama italic',
-    desc: 'Flagship cameras, all-day batteries and displays that disappear into the content.',
+    slug: 'smartphones', label: 'Smartphones', color: '#5e61ff', image: image('smartphones'),
+    headline: [[['sans', 'Pocket-sized']], [['serif', 'flagships']]],
+    desc: 'Flagship cameras, titanium frames, all-day silicon.',
   },
   {
-    slug: 'laptops', label: 'Laptops', image: image('laptops'),
-    title: 'Built for', drama: 'deep work.', font: 'font-grotesk',
-    desc: 'Thin, silent and fast enough for code, edits and everything between.',
+    slug: 'laptops', label: 'Laptops', color: '#4089ff', image: image('laptops'),
+    headline: [[['sans', 'Silicon that']], [['serif', 'thinks'], ['sans', ' faster']]],
+    desc: 'Workstation power that still fits in a backpack.',
   },
   {
-    slug: 'headphones', label: 'Headphones', image: image('headphones'),
-    title: 'Hear every', drama: 'detail.', font: 'font-sora',
-    desc: 'Studio-grade sound with noise cancelling that shuts the world out.',
+    slug: 'headphones', label: 'Headphones', color: '#ffcc4a', image: image('headphones'),
+    headline: [[['sans', 'Silence,']], [['serif', 'engineered']]],
+    desc: 'Quiet when you want it. Detail when you need it.',
   },
   {
-    slug: 'smartwatches', label: 'Smartwatches', image: image('smartwatches'),
-    title: 'Time, made', drama: 'personal.', font: 'font-cormorant italic',
-    desc: 'Health, fitness and notifications on a display you will want to look at.',
+    slug: 'smartwatches', label: 'Smartwatches', color: '#66ff99', image: image('smartwatches'),
+    headline: [[['sans', 'Time,']], [['serif', 're-imagined']]],
+    desc: 'Health sensors and notifications, on your wrist.',
   },
   {
-    slug: 'accessories', label: 'Chargers', image: image('accessories'),
-    title: 'Never run', drama: 'out.', font: 'font-mono',
-    desc: 'Fast GaN chargers and braided cables that keep everything powered.',
+    slug: 'tablets', label: 'Tablets', color: '#ffa6e7', image: image('tablets'),
+    headline: [[['sans', 'Canvas meets']], [['serif', 'compute']]],
+    desc: 'A sketchbook, a studio and a second screen',
+  },
+  {
+    slug: 'accessories', label: 'Accessories', color: '#61dfff', image: image('accessories'),
+    headline: [[['sans', 'The '], ['serif', 'details'], ['sans', ' that']], [['sans', 'matter']]],
+    desc: 'Chargers, cables and everything in between',
   },
 ]
+
+export const CURSOR_COLOR = '#5e61ff'

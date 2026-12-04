@@ -12,7 +12,7 @@ Vite · React 19 · React Router · Tailwind CSS v4 · GSAP (ScrollTrigger) · L
 ## Features implemented
 _Updated on every push from [docs/FEATURES.md](docs/FEATURES.md)._
 
-- **Home:** pinned scroll hero with a rotating product wheel (phones, laptops, headphones, smartwatches, chargers); copy and typeface change per product
+- **Home:** pinned scroll hero with a rotating product wheel (six categories), each with its own colour and a bold-sans + serif-italic headline; custom "Explore" cursor
 - **Navigation:** floating pill navbar with search, wishlist and bag counters, sign in, mobile menu
 - **Catalogue:** shared product data for six categories; shop, new in, PC builder and offers pages in progress
 
