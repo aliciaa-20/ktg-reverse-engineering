@@ -33,6 +33,10 @@ Kept current by `/push-update`. Status: ✅ done · 🟡 partial · ❌ missing.
 | Footer | Newsletter email validation + success state | ✅ |
 | Navbar | Shop mega menu on hover (category list + live preview card, navbar turns white); "/" focuses search | ✅ |
 | Home | Scroll prompt line animates top → bottom | ✅ |
+| Home | Hero camera tilts to top-down view on scroll; ring + particles parallax with cursor | ✅ |
+| Home | Reflective card sheen follows cursor; mirror reflections on platform | ✅ |
+| Home | Department cards: holo tilt, foil and glare follow pointer | ✅ |
+| All | Magnetic main buttons (hero CTA, Sign in, newsletter) | ✅ |
 | Footer | Back to top (smooth scroll) | ✅ |
 
 ## Known gaps

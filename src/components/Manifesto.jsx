@@ -53,17 +53,21 @@ export default function Manifesto() {
 
   return (
     <section ref={ref} className="bg-paper px-5 py-28 text-ink md:px-8 md:py-36">
-      <div>
-        <SectionLabel>Why Nexora</SectionLabel>
-        <div className="mt-8 max-w-6xl">
+      <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,3fr)]">
+        <SectionLabel className="self-start pt-3">Why Nexora</SectionLabel>
+        <div>
           <p className="manifesto-text text-3xl leading-[1.1] font-semibold tracking-tightest md:text-[2.75rem]">
             {text.split(' ').map((w, i) => (
               <span key={i} className="manifesto-word">{w} </span>
             ))}
           </p>
-          <dl className="mt-16 grid grid-cols-2 gap-8 md:grid-cols-4">
-            {stats.map((s) => (
-              <div key={s.label}>
+          {/* divider between the statement and the metrics; dividers between each metric */}
+          <dl className="mt-14 grid grid-cols-2 border-t border-black/10 md:grid-cols-4">
+            {stats.map((s, i) => (
+              <div
+                key={s.label}
+                className={`pt-8 pb-2 ${i > 0 ? 'md:border-l md:border-black/10 md:pl-8' : ''} ${i % 2 === 1 ? 'border-l border-black/10 pl-6 md:pl-8' : ''}`}
+              >
                 <dt className="sr-only">{s.label}</dt>
                 <dd className="text-4xl font-semibold tracking-tightest md:text-5xl">
                   <CountUp value={s.value} suffix={s.suffix} />

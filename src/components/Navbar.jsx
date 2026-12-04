@@ -4,6 +4,7 @@ import { Search, Heart, ShoppingBag, Menu, X } from 'lucide-react'
 import { useShop } from '../store/ShopContext.jsx'
 import Logo from './Logo.jsx'
 import ShopMenu from './ShopMenu.jsx'
+import Magnet from './Magnet.jsx'
 
 const links = [
   { to: '/new-in', label: 'New In' },
@@ -98,9 +99,11 @@ export default function Navbar() {
             <ShoppingBag size={18} />
             <Badge n={bag.length} />
           </button>
-          <button className={`ml-1 hidden rounded-full px-4 py-1.5 text-[13px] font-medium ${shopOpen ? 'bg-ink text-white' : 'bg-text text-bg'} transition-transform hover:scale-[1.03] active:scale-95 sm:inline-block`}>
-            Sign in
-          </button>
+          <Magnet padding={40} strength={4} className="ml-1 hidden sm:inline-block">
+            <button className={`rounded-full px-4 py-1.5 text-[13px] font-medium ${shopOpen ? 'bg-ink text-white' : 'bg-text text-bg'} transition-transform active:scale-95`}>
+              Sign in
+            </button>
+          </Magnet>
           <button aria-label="Menu" className="p-2 md:hidden" onClick={() => setOpen((o) => !o)}>
             {open ? <X size={20} /> : <Menu size={20} />}
           </button>

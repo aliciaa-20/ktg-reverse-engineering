@@ -10,3 +10,4 @@ One line per push: `HH:MM | stage | what changed | problem hit (if any)`
 11:58 | S2 | Departments bento section (6 category cards, counts, icons), cursor EXPLORE state over cards, MagSafe image for accessories | none
 12:01 | S3 | Diff: EXPLORE circle 64->80px; departments description left-aligned in the right column | none
 12:16 | S3 | Diff pass from 3 photos: bigger ring + outlined NEXORA behind it, spread tabs, animated scroll line, Shop mega menu (white navbar), marquee/stats at hero weight, thin star separators, accent left-aligned section labels, footer icons + copyright + back to top | none
+12:39 | S3 | Hero: scroll camera tilt, cursor parallax, particle canvas, reflective sheen, mirrored platform, centred outline wordmark, equal-width tabs, white CTA arrow; Magnet buttons; WHY NEXORA two-column with dividers; holo department cards | own implementations of React Bits-style effects (no copied library code) |

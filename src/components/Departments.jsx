@@ -15,6 +15,22 @@ const layout = {
   accessories: 'md:col-span-4 min-h-56',
 }
 
+const TILT = 5 // max degrees: a gentle holo tilt
+
+// Holo card: subtle 3D tilt toward the pointer, rainbow foil + glare that follow it.
+function onHoloMove(e) {
+  const el = e.currentTarget
+  const r = el.getBoundingClientRect()
+  const x = (e.clientX - r.left) / r.width
+  const y = (e.clientY - r.top) / r.height
+  el.style.setProperty('--px', `${x * 100}%`)
+  el.style.setProperty('--py', `${y * 100}%`)
+  el.style.transform = `perspective(1000px) rotateX(${(0.5 - y) * TILT}deg) rotateY(${(x - 0.5) * TILT}deg)`
+}
+function onHoloLeave(e) {
+  e.currentTarget.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)'
+}
+
 function DepartmentCard({ c, index }) {
   const Icon = icons[c.slug]
   const big = c.slug === 'smartphones'
@@ -22,7 +38,9 @@ function DepartmentCard({ c, index }) {
     <Link
       to={`/shop/${c.slug}`}
       data-cursor="explore"
-      className={`group relative isolate flex flex-col justify-between overflow-hidden rounded-card bg-ink p-5 text-text ${layout[c.slug]}`}
+      onPointerMove={onHoloMove}
+      onPointerLeave={onHoloLeave}
+      className={`group relative isolate flex flex-col justify-between overflow-hidden rounded-card bg-ink p-5 text-text transition-transform duration-300 ease-out [--px:50%] [--py:50%] ${layout[c.slug]}`}
     >
       <img
         src={c.image}
@@ -30,6 +48,22 @@ function DepartmentCard({ c, index }) {
         className="absolute inset-0 -z-10 h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-smooth)] group-hover:scale-105"
       />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+      {/* holographic foil + glare */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 opacity-0 mix-blend-color-dodge transition-opacity duration-300 group-hover:opacity-20"
+        style={{
+          backgroundImage:
+            'linear-gradient(115deg, transparent 20%, #ff7ad9 35%, #7af0ff 45%, #9dff9d 55%, #ffe27a 65%, transparent 80%)',
+          backgroundSize: '220% 220%',
+          backgroundPosition: 'var(--px) var(--py)',
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        style={{ background: 'radial-gradient(circle at var(--px) var(--py), rgb(255 255 255 / 0.22), transparent 45%)' }}
+      />
 
       <div className="flex items-start justify-between">
         <span className="grid h-8 w-8 place-items-center rounded-full bg-black/30 backdrop-blur-md">

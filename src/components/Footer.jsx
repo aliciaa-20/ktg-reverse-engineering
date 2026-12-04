@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowUp, Check, MapPin, Phone, Mail } from 'lucide-react'
 import { categories } from '../data/products.js'
 import SectionLabel from './SectionLabel.jsx'
+import Magnet from './Magnet.jsx'
 
 const columns = [
   { title: 'Shop', links: categories.map((c) => ({ label: c.name, to: `/shop/${c.slug}` })) },
@@ -47,6 +48,7 @@ function Newsletter() {
           aria-label="Email address"
           className="flex-1 bg-transparent text-lg text-text outline-none placeholder:text-muted"
         />
+        <Magnet padding={50}>
         <button
           type="submit"
           aria-label="Subscribe"
@@ -54,6 +56,7 @@ function Newsletter() {
         >
           {state === 'done' ? <Check size={16} /> : <ArrowRight size={16} />}
         </button>
+        </Magnet>
       </div>
       <p className={`mt-3 text-xs ${state === 'error' ? 'text-red-400' : 'text-muted'}`}>
         {state === 'error'

@@ -44,3 +44,4 @@ body {
   from { transform: translateY(-100%); }
   to { transform: translateY(200%); }
 }
+@keyframes tab-progress-inset { from { width: 0; } to { width: calc(100% - 1rem); } }
