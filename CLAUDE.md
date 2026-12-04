@@ -61,6 +61,13 @@ docs/devlog-A.md, devlog-B.md   one line per push, per laptop
 - At the freeze (2:20) Dev A runs `/final-submit`.
 
 ## Skills
+Our workflow:
 - `/build-screen <screen>`: build or update a screen from its spec and diff notes.
 - `/push-update`: build check, update the submission files, commit, push.
 - `/final-submit`: screenshots, REPORT.md + PDF, submission checklist.
+
+Design skills (`frontend-design` plugin, `ui-ux-pro-max`, `unslop`, `apple-design`): **the spec always wins.** We score on matching the reference, not on good taste. These skills want to pick their own palettes, fonts, copy and motion; never let them change anything the describer described. Use them only to fill gaps the spec leaves open:
+- hover/focus/press states, transitions and modal/drawer motion that the describer could only roughly describe (`apple-design`, `ui-ux-pro-max --stack react`)
+- the inferred mobile layout when zoom isn't allowed (`ui-ux-pro-max`)
+- a polish pass on code quality and consistent spacing in our own components (`frontend-design`)
+- `unslop`: only for its spacing and alignment checks on our code. Never its colour, type, copy or visual passes, and **never** its `snapshot.mjs` (it fetches a live site; pointing it at the reference breaks the event rules).
