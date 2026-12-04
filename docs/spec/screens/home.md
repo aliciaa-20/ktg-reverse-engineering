@@ -1,26 +1,29 @@
 # Screen: home
 
-Route: `/` · Owner: A · Priority: 1
+Route: `/` · Owner: A · Priority: 1 · Source: describer notes + 4 phone photos
 
-## 1. Overall layout
-- Navbar on top (see sitemap). Background ❓
+## Global
+Dark site (#07070a) with a starfield; announcement bar "• Welcome to NEXORA — UI Reverse Engineering Challenge. Good luck!" (mono, dismissible ×).
+Navbar: N-circle logo + "nexora", Shop ▾ (dropdown), New In, PC Builder, Offers · right: search "Search devices, brands..." with "/" key hint, wishlist, bag (blue count badge), white "Sign in" pill.
+Cursor: small blue (#5e61ff) arrow.
 
-## 2. Sections
+## 1. Hero: 3D ring (pinned, scroll / drag / tabs)
+- Round platform seen from ~30° above, glowing edge in the item colour; portrait product cards stand upright on it; front card active with border in item colour.
+- Left: "0X / 06 —— CATEGORY" (category in item colour, mono), white headline (bold sans + serif italic), grey description, white pill "Shop <category>" with coloured arrow circle, link "Browse all 6 categories".
+- Bottom-left tabs 01–06 (active white with coloured line), centre "DRAG THE RING", bottom-right "SCROLL".
+- Items/copy/colours: see src/data/heroWheel.js.
 
-### 2.1 Hero: product wheel (scroll-driven)
-- Right side of the page centre: a **spinning wheel** carrying individual images of: phone, laptop, headphones, smartwatch, charger.
-- Left side: description text for the current item.
-- **As you scroll, the wheel rotates to the next item and the left text changes, in a different font for each item.**
-- ❓ Is the section pinned while scrolling through the 5 items? Does the wheel show all 5 images at once around a circle? Which image position is "active" (left/top)? Is there a counter (01/05)? Buttons under the text?
+## 2. Perks marquee (light)
+Two rows only: top scrolls left, bottom (grey) scrolls right; sentences separated by four-pointed sparkle stars:
+Free express delivery over ₹5,000 · 7-day replacement · Genuine serial numbers · No-cost EMI on cards · Ships in 24 hours · Sealed manufacturer warranty
 
-### 2.2 Sections below the hero
-- ❓ Everything below the wheel: describe top to bottom.
+## 3. Manifesto (light)
+Label (TODO(spec) text), big paragraph revealed word by word on scroll:
+"We carry fewer devices than a marketplace — on purpose. Every one is sourced from the brand, checked against its serial, and shipped sealed with the full warranty. Less scrolling. More certainty."
+Stats: 24 · 6 · 24h · 7-day (captions TODO(spec)).
 
-## 4. Interactions
-| Trigger | What happens |
-|---|---|
-| scroll in hero | wheel rotates one step per item, left text + font swap |
-| hover nav links / buttons | ❓ |
+## 4+. Further sections: TODO(spec)
 
-## 6. Open questions
-- Colour of background and accent; fonts per wheel item; what's below the hero; footer.
+## Footer (dark)
+"One email a week." / "Only when it's worth it." (serif italic grey) + email field with round submit + caption.
+Address column, Shop / Account / Company link columns, giant gradient "nexora" wordmark cut off at the bottom; blue glow line on top.

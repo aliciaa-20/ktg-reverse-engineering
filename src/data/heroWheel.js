@@ -3,7 +3,8 @@ import { categories } from './products.js'
 const image = (slug) => categories.find((c) => c.slug === slug).image
 
 // One entry per wheel stop, copy exactly as described.
-// headline: lines -> segments; 'sans' = bold sans, 'serif' = massive serif italic (in the item colour).
+// headline: lines -> segments; 'sans' = bold sans, 'serif' = serif italic. Text is white; `color` tints the
+// category label, the button's arrow circle, the active card border and the platform glow.
 export const wheelItems = [
   {
     slug: 'smartphones', label: 'Smartphones', color: '#5e61ff', image: image('smartphones'),
@@ -37,4 +38,3 @@ export const wheelItems = [
   },
 ]
 
-export const CURSOR_COLOR = '#5e61ff'

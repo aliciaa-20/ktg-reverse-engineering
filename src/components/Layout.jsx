@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
+import AnnouncementBar from './AnnouncementBar.jsx'
 import Navbar from './Navbar.jsx'
 import Footer from './Footer.jsx'
 
@@ -9,7 +10,7 @@ export default function Layout() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <div className="noise-overlay" aria-hidden="true" />
+      <AnnouncementBar />
       <Navbar />
       <main className="flex-1">
         <Outlet />

@@ -1,33 +1,133 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { ArrowRight, Check } from 'lucide-react'
 import { categories } from '../data/products.js'
 
-// TODO(spec): footer not described yet; preset default (dark, rounded top) for now.
+const columns = [
+  { title: 'Shop', links: categories.map((c) => ({ label: c.name, to: `/shop/${c.slug}` })) },
+  {
+    title: 'Account',
+    links: ['Profile', 'Orders', 'Wishlist', 'Cart', 'Sign in', 'Create account'].map((l) => ({ label: l, to: '#' })),
+  },
+  {
+    title: 'Company',
+    links: [
+      { label: 'About', to: '#' },
+      { label: 'Contact', to: '#' },
+      { label: 'FAQ', to: '#' },
+      { label: 'Offers', to: '/offers' },
+    ],
+  },
+]
+
+// Simple brand marks (lucide no longer ships brand icons)
+const socials = [
+  { label: 'X', path: 'M4 4l16 16M20 4L4 20' },
+  { label: 'Instagram', path: 'M7 3h10a4 4 0 014 4v10a4 4 0 01-4 4H7a4 4 0 01-4-4V7a4 4 0 014-4zm5 5a4 4 0 100 8 4 4 0 000-8zm5.5-1.5h.01' },
+  { label: 'YouTube', path: 'M3 8a3 3 0 013-3h12a3 3 0 013 3v8a3 3 0 01-3 3H6a3 3 0 01-3-3zm7 1v6l5-3z' },
+  { label: 'LinkedIn', path: 'M4 9h3v11H4zM5.5 4a1.5 1.5 0 110 3 1.5 1.5 0 010-3zM10 9h3v1.5c.6-1 1.8-1.7 3.2-1.7 2.5 0 3.8 1.6 3.8 4.4V20h-3v-6.3c0-1.4-.6-2.2-1.8-2.2-1.3 0-2.2.9-2.2 2.4V20h-3z' },
+]
+
+function Newsletter() {
+  const [email, setEmail] = useState('')
+  const [state, setState] = useState('idle') // idle | error | done
+  const submit = (e) => {
+    e.preventDefault()
+    setState(/^\S+@\S+\.\S+$/.test(email) ? 'done' : 'error')
+  }
+  return (
+    <form onSubmit={submit} noValidate>
+      <div className={`flex items-center border-b pb-3 transition-colors ${state === 'error' ? 'border-red-400' : 'border-line focus-within:border-text'}`}>
+        <input
+          type="email"
+          value={email}
+          onChange={(e) => { setEmail(e.target.value); setState('idle') }}
+          placeholder="you@domain.com"
+          aria-label="Email address"
+          className="flex-1 bg-transparent text-lg text-text outline-none placeholder:text-muted"
+        />
+        <button
+          type="submit"
+          aria-label="Subscribe"
+          className="grid h-10 w-10 place-items-center rounded-full bg-text text-bg transition-transform hover:scale-105 active:scale-95"
+        >
+          {state === 'done' ? <Check size={16} /> : <ArrowRight size={16} />}
+        </button>
+      </div>
+      <p className={`mt-3 text-xs ${state === 'error' ? 'text-red-400' : 'text-muted'}`}>
+        {state === 'error'
+          ? 'Enter a valid email address.'
+          : state === 'done'
+            ? "You're in. See you next week."
+            : 'New launches, restocks and the occasional honest “skip this one”. Unsubscribe any time.'}
+      </p>
+    </form>
+  )
+}
+
 export default function Footer() {
   return (
-    <footer className="mt-24 rounded-t-[4rem] bg-dark px-6 pt-16 pb-10 text-white/80">
-      <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-4">
-        <div className="md:col-span-2">
-          <p className="text-2xl font-extrabold text-white">Nexora</p>
-          <p className="mt-3 max-w-xs text-sm text-white/60">Phones, laptops, audio and everything that charges them.</p>
+    <footer className="relative overflow-hidden bg-bg text-text">
+      <div aria-hidden="true" className="h-px bg-gradient-to-r from-transparent via-accent to-transparent" />
+      <div className="mx-auto max-w-[90rem] px-6 pt-20">
+        <div className="grid gap-10 border-b border-line pb-16 md:grid-cols-2">
+          <div>
+            <p className="flex items-center gap-3 font-mono text-[10px] tracking-[0.2em] text-muted uppercase">
+              <span className="h-px w-8 bg-line" /> The drop {/* TODO(spec): label text */}
+            </p>
+            <h2 className="mt-5 text-4xl leading-tight font-semibold tracking-tightest md:text-5xl">
+              One email a week.
+              <span className="block font-drama font-normal tracking-normal text-muted italic">Only when it's worth it.</span>
+            </h2>
+          </div>
+          <div className="md:pt-12">
+            <Newsletter />
+          </div>
         </div>
-        <div>
-          <p className="font-mono text-xs uppercase tracking-widest text-white/40">Shop</p>
-          <ul className="mt-4 space-y-2 text-sm">
-            {categories.map((c) => (
-              <li key={c.slug}><Link className="hover:text-white" to={`/shop/${c.slug}`}>{c.name}</Link></li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <p className="font-mono text-xs uppercase tracking-widest text-white/40">Explore</p>
-          <ul className="mt-4 space-y-2 text-sm">
-            <li><Link className="hover:text-white" to="/new-in">New in</Link></li>
-            <li><Link className="hover:text-white" to="/pc-builder">PC builder</Link></li>
-            <li><Link className="hover:text-white" to="/offers">Offers</Link></li>
-          </ul>
+
+        <div className="grid gap-10 py-16 sm:grid-cols-2 md:grid-cols-4">
+          <div className="space-y-2 text-xs text-muted">
+            <p>NEXORA HQ, Koramangala, Bangalore 560034</p>
+            <p>+91 1800-NEXORA</p>
+            <p>support@nexora.com</p>
+            <div className="flex gap-4 pt-3">
+              {socials.map((s) => (
+                <a key={s.label} href="#" aria-label={s.label} className="text-muted transition-colors hover:text-text">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                    <path d={s.path} />
+                  </svg>
+                </a>
+              ))}
+            </div>
+          </div>
+          {columns.map((col) => (
+            <div key={col.title}>
+              <p className="font-mono text-[10px] tracking-[0.2em] text-muted uppercase">{col.title}</p>
+              <ul className="mt-4 space-y-2.5 text-sm">
+                {col.links.map((l) => (
+                  <li key={l.label}>
+                    <Link to={l.to} className="text-text/85 transition-colors hover:text-accent">{l.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </div>
-      <p className="mx-auto mt-12 max-w-6xl border-t border-white/10 pt-6 font-mono text-xs text-white/40">© 2026 Nexora</p>
+
+      {/* Giant wordmark, cut off by the bottom edge */}
+      <p
+        aria-hidden="true"
+        className="-mb-[0.22em] text-center text-[20vw] leading-none font-semibold tracking-tightest select-none"
+        style={{
+          backgroundImage: 'linear-gradient(180deg, #ffffff 10%, #a9abff 100%)',
+          WebkitBackgroundClip: 'text',
+          backgroundClip: 'text',
+          color: 'transparent',
+        }}
+      >
+        nexora
+      </p>
     </footer>
   )
 }

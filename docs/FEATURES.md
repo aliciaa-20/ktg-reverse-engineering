@@ -5,7 +5,7 @@ Kept current by `/push-update`. Status: ✅ done · 🟡 partial · ❌ missing.
 ## Screens
 | Screen | Route | Layout | Visual fidelity | Responsive | Owner |
 |---|---|---|---|---|---|
-| Home | / | ✅ | 🟡 hero built from first description; below-hero not described | 🟡 inferred | A |
+| Home | / | ✅ | 🟡 hero, marquee, manifesto, footer from photos; later sections pending | 🟡 inferred | A |
 | Shop / category | /shop, /shop/:category | ❌ stub | ❌ | ❌ | B |
 | New in | /new-in | ❌ stub | ❌ | ❌ | B |
 | PC builder | /pc-builder | ❌ stub | ❌ | ❌ | B |
@@ -14,19 +14,22 @@ Kept current by `/push-update`. Status: ✅ done · 🟡 partial · ❌ missing.
 ## Shared components
 | Component | Used on | Status |
 |---|---|---|
-| Navbar: floating pill, logo + 4 links left, search/wishlist/bag/sign in right, blur on scroll, mobile menu | all | ✅ |
-| Footer | all | 🟡 preset default, not described |
-| Bag + wishlist store with navbar count badges | all | ✅ |
-| Magnetic buttons (scale + sliding fill) | all | ✅ |
-| Noise overlay | all | ✅ |
+| Announcement bar (dismissible) | all | ✅ |
+| Navbar: logo, Shop dropdown, links, search with "/" shortcut, wishlist/bag badges, sign in, sticky blur, mobile menu | all | ✅ |
+| Footer: newsletter with validation, contact, 3 link columns, gradient wordmark | all | ✅ |
+| Bag + wishlist store | all | ✅ |
+| Custom blue arrow cursor | all | ✅ |
 
 ## Interactions
 | Screen | Interaction | Status |
 |---|---|---|
-| Home | Pinned hero: scroll turns 6-item product wheel; per-item colour, exact copy, sans + serif-italic headline swap | ✅ |
-| Home | "Explore" cursor follower (#5e61ff) over the hero | ✅ |
-| All | Active nav link highlighted | ✅ |
+| Home | 3D product ring: turns on scroll (pinned, snaps per item), drag to rotate, click category tabs | ✅ |
+| Home | Copy, colours and active card swap per item | ✅ |
+| Home | Two-row perks marquee (left / right) with sparkle separators | ✅ |
+| Home | Manifesto word-by-word scroll reveal, stats count up | ✅ |
+| Footer | Newsletter email validation + success state | ✅ |
+| Navbar | Shop dropdown on hover; "/" focuses search | ✅ |
 
 ## Known gaps
-- Page background (light vs dark) not confirmed
+- Manifesto label and stat captions guessed from blurry photo
 - Sections below the home hero, footer
