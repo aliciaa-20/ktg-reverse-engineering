@@ -122,13 +122,13 @@ export default function Footer() {
         aria-hidden="true"
         className="text-center text-[21vw] leading-[0.85] font-semibold tracking-tightest select-none"
         style={{
-          // pale: white shading to a light lavender-grey, softly fading at the very bottom
-          backgroundImage: 'linear-gradient(170deg, #ffffff 15%, #d4d4e0 55%, #a3a3b4 100%)',
+          // diagonal gradient: bright white top-left -> lavender-grey -> dark, fading out at the bottom
+          backgroundImage: 'linear-gradient(160deg, #ffffff 18%, #c9c9e8 45%, #7c7c96 70%, #2c2c38 100%)',
           WebkitBackgroundClip: 'text',
           backgroundClip: 'text',
           color: 'transparent',
-          maskImage: 'linear-gradient(to bottom, black 60%, rgb(0 0 0 / 0.45) 100%)',
-          WebkitMaskImage: 'linear-gradient(to bottom, black 60%, rgb(0 0 0 / 0.45) 100%)',
+          maskImage: 'linear-gradient(to bottom, black 45%, rgb(0 0 0 / 0.15) 100%)',
+          WebkitMaskImage: 'linear-gradient(to bottom, black 45%, rgb(0 0 0 / 0.15) 100%)',
         }}
       >
         nexora
