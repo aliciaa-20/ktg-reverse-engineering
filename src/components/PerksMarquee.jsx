@@ -18,7 +18,7 @@ function Row({ reverse, muted }) {
         style={{ animation: `${reverse ? 'marquee-right' : 'marquee-left'} 40s linear infinite` }}
       >
         {items.map((p, i) => (
-          <li key={i} className={`flex items-center gap-10 text-xl font-semibold tracking-tightest md:text-2xl ${muted ? 'text-ink-muted' : 'text-ink'}`}>
+          <li key={i} className={`flex items-center gap-10 text-2xl font-semibold tracking-tightest md:text-[2rem] ${muted ? 'text-ink-muted' : 'text-ink'}`}>
             {p}
             <Sparkle className="text-accent" />
           </li>

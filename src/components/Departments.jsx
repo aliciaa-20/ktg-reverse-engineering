@@ -3,6 +3,10 @@ import { ArrowUpRight } from 'lucide-react'
 import { categoryIcons as icons } from '../data/categoryIcons.js'
 import { categories } from '../data/products.js'
 import SectionLabel from './SectionLabel.jsx'
+import { wheelItems } from '../data/heroWheel.js'
+
+// each department's holo tint = its hero colour
+const tint = Object.fromEntries(wheelItems.map((w) => [w.slug, w.color]))
 
 // Bento: smartphones big on the left (2 rows); laptops + headphones stacked on its right;
 // smartwatches, tablets, accessories as three equal cards below.
@@ -48,13 +52,12 @@ function DepartmentCard({ c, index }) {
         className="absolute inset-0 -z-10 h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-smooth)] group-hover:scale-105"
       />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
-      {/* holographic foil + glare */}
+      {/* holographic foil in the department's own colour */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 opacity-0 mix-blend-color-dodge transition-opacity duration-300 group-hover:opacity-20"
+        className="pointer-events-none absolute inset-0 -z-10 opacity-0 mix-blend-screen transition-opacity duration-300 group-hover:opacity-35"
         style={{
-          backgroundImage:
-            'linear-gradient(115deg, transparent 20%, #ff7ad9 35%, #7af0ff 45%, #9dff9d 55%, #ffe27a 65%, transparent 80%)',
+          backgroundImage: `linear-gradient(115deg, transparent 25%, ${tint[c.slug]}99 42%, rgb(255 255 255 / 0.35) 50%, ${tint[c.slug]}99 58%, transparent 75%)`,
           backgroundSize: '220% 220%',
           backgroundPosition: 'var(--px) var(--py)',
         }}

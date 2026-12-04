@@ -145,8 +145,10 @@ export default function HeroRing() {
                 </span>
               </Link>
             </Magnet>
-            <Link to="/shop" className="text-sm text-muted transition-colors hover:text-text">
+            <Link to="/shop" className="group relative py-1 text-sm text-muted transition-colors hover:text-text">
               Browse all {N} categories
+              {/* underline draws in from the left on hover */}
+              <span className="absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-current transition-transform duration-300 ease-[var(--ease-smooth)] group-hover:scale-x-100" />
             </Link>
           </div>
         </div>

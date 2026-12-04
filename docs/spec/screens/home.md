@@ -32,7 +32,7 @@ Divider line between paragraph and stats; vertical dividers between each metric.
 Bento: Smartphones big on the left; Laptops + Headphones stacked on its right (together = smartphones height); Smartwatches, Tablets, Accessories equal row below.
 Card: photo, dark bottom fade, icon top-left, number top-right, "N DEVICES" mono + bold name; big card has round arrow button. Counts 4/2/5/2/3/7. Links to category page.
 Cursor ring grows into filled #5e61ff "EXPLORE" circle over these cards only.
-Cards are holo cards: gentle tilt (≤5°), rainbow foil + glare following the pointer.
+Cards are holo cards: gentle tilt (≤5°), foil tinted with each category's hero colour + glare following the pointer.
 
 ## 5. The edit (light)
 "—— THE EDIT" · "What people are *actually* buying" · tab pills top right: Editor's picks / Trending / Just landed (active = black).

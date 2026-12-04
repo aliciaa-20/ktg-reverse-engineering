@@ -36,7 +36,8 @@ Kept current by `/push-update`. Status: ✅ done · 🟡 partial · ❌ missing.
 | Home | Scroll prompt line animates top → bottom | ✅ |
 | Home | Hero camera tilts to top-down view on scroll; ring + particles parallax with cursor | ✅ |
 | Home | Reflective card sheen follows cursor; mirror reflections on platform | ✅ |
-| Home | Department cards: holo tilt, foil and glare follow pointer | ✅ |
+| Home | Department cards: holo tilt, category-coloured foil and glare follow pointer | ✅ |
+| Home | "Browse all categories" animated underline on hover | ✅ |
 | All | Magnetic main buttons (hero CTA, Sign in, newsletter, section CTAs) | ✅ |
 | Home | The Edit: tabs switch product sets + CTA text; wishlist hearts; "+" expands to Add and adds to bag (navbar count updates) | ✅ |
 | Footer | Back to top (smooth scroll) | ✅ |
