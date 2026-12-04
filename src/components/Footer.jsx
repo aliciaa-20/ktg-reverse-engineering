@@ -120,21 +120,21 @@ export default function Footer() {
       {/* Giant wordmark */}
       <p
         aria-hidden="true"
-        className="text-center text-[18vw] leading-[0.85] font-semibold tracking-tightest select-none"
+        className="text-center text-[21vw] leading-[0.85] font-semibold tracking-tightest select-none"
         style={{
-          backgroundImage: 'linear-gradient(180deg, #ffffff 10%, #9a9aa6 55%, #3a3a44 100%)',
+          // pale: white shading to a light lavender-grey, softly fading at the very bottom
+          backgroundImage: 'linear-gradient(170deg, #ffffff 15%, #d4d4e0 55%, #a3a3b4 100%)',
           WebkitBackgroundClip: 'text',
           backgroundClip: 'text',
           color: 'transparent',
-          // fade the letters out into the background toward the bottom
-          maskImage: 'linear-gradient(to bottom, black 35%, transparent 100%)',
-          WebkitMaskImage: 'linear-gradient(to bottom, black 35%, transparent 100%)',
+          maskImage: 'linear-gradient(to bottom, black 60%, rgb(0 0 0 / 0.45) 100%)',
+          WebkitMaskImage: 'linear-gradient(to bottom, black 60%, rgb(0 0 0 / 0.45) 100%)',
         }}
       >
         nexora
       </p>
 
-      <div className="flex items-center justify-between px-5 py-6 font-mono text-[10px] tracking-[0.2em] text-muted uppercase md:px-8">
+      <div className="mx-5 flex items-center justify-between border-t border-line py-6 font-mono text-[11px] tracking-[0.2em] text-muted uppercase md:mx-8">
         <p>© 2026 Nexora Technologies Pvt. Ltd.</p>
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
