@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Check } from 'lucide-react'
+import { ArrowRight, ArrowUp, Check, MapPin, Phone, Mail } from 'lucide-react'
 import { categories } from '../data/products.js'
+import SectionLabel from './SectionLabel.jsx'
 
 const columns = [
   { title: 'Shop', links: categories.map((c) => ({ label: c.name, to: `/shop/${c.slug}` })) },
@@ -72,9 +73,7 @@ export default function Footer() {
       <div className="px-5 pt-20 md:px-8">
         <div className="grid gap-10 border-b border-line pb-16 md:grid-cols-2">
           <div>
-            <p className="flex items-center gap-3 font-mono text-[10px] tracking-[0.2em] text-muted uppercase">
-              <span className="h-px w-8 bg-line" /> The drop {/* TODO(spec): label text */}
-            </p>
+            <SectionLabel>The drop {/* TODO(spec): label text */}</SectionLabel>
             <h2 className="mt-5 text-4xl leading-tight font-semibold tracking-tightest md:text-5xl">
               One email a week.
               <span className="block font-drama font-normal tracking-normal text-muted italic">Only when it's worth it.</span>
@@ -86,10 +85,10 @@ export default function Footer() {
         </div>
 
         <div className="grid gap-10 py-16 sm:grid-cols-2 md:grid-cols-4">
-          <div className="space-y-2 text-xs text-muted">
-            <p>NEXORA HQ, Koramangala, Bangalore 560034</p>
-            <p>+91 1800-NEXORA</p>
-            <p>support@nexora.com</p>
+          <div className="space-y-2.5 text-xs text-text/85">
+            <p className="flex items-center gap-2"><MapPin size={13} className="text-muted" /> NEXORA HQ, Koramangala, Bangalore 560034</p>
+            <p className="flex items-center gap-2"><Phone size={13} className="text-muted" /> +91 1800-NEXORA</p>
+            <p className="flex items-center gap-2"><Mail size={13} className="text-muted" /> support@nexora.com</p>
             <div className="flex gap-4 pt-3">
               {socials.map((s) => (
                 <a key={s.label} href="#" aria-label={s.label} className="text-muted transition-colors hover:text-text">
@@ -115,12 +114,12 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Giant wordmark, cut off by the bottom edge */}
+      {/* Giant wordmark */}
       <p
         aria-hidden="true"
-        className="-mb-[0.22em] text-center text-[20vw] leading-none font-semibold tracking-tightest select-none"
+        className="text-center text-[18vw] leading-[0.85] font-semibold tracking-tightest select-none"
         style={{
-          backgroundImage: 'linear-gradient(180deg, #ffffff 10%, #a9abff 100%)',
+          backgroundImage: 'linear-gradient(180deg, #ffffff 15%, #6e6e7a 100%)',
           WebkitBackgroundClip: 'text',
           backgroundClip: 'text',
           color: 'transparent',
@@ -128,6 +127,16 @@ export default function Footer() {
       >
         nexora
       </p>
+
+      <div className="flex items-center justify-between px-5 py-6 font-mono text-[10px] tracking-[0.2em] text-muted uppercase md:px-8">
+        <p>© 2026 Nexora Technologies Pvt. Ltd.</p>
+        <button
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          className="flex items-center gap-1.5 tracking-[0.2em] uppercase transition-colors hover:text-text"
+        >
+          Back to top <ArrowUp size={12} />
+        </button>
+      </div>
     </footer>
   )
 }

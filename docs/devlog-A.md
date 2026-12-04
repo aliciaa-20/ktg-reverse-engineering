@@ -9,3 +9,4 @@ One line per push: `HH:MM | stage | what changed | problem hit (if any)`
 11:56 | S3 | Cursor: replaced blue arrow with dot + chasing ring follower (rAF lerp), native cursor kept | photo showed the follower, misread as a blue arrow
 11:58 | S2 | Departments bento section (6 category cards, counts, icons), cursor EXPLORE state over cards, MagSafe image for accessories | none
 12:01 | S3 | Diff: EXPLORE circle 64->80px; departments description left-aligned in the right column | none
+12:16 | S3 | Diff pass from 3 photos: bigger ring + outlined NEXORA behind it, spread tabs, animated scroll line, Shop mega menu (white navbar), marquee/stats at hero weight, thin star separators, accent left-aligned section labels, footer icons + copyright + back to top | none

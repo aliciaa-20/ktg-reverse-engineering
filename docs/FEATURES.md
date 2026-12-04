@@ -16,7 +16,8 @@ Kept current by `/push-update`. Status: ✅ done · 🟡 partial · ❌ missing.
 |---|---|---|
 | Announcement bar (dismissible) | all | ✅ |
 | Navbar: logo, Shop dropdown, links, search with "/" shortcut, wishlist/bag badges, sign in, sticky blur, mobile menu | all | ✅ |
-| Footer: newsletter with validation, contact, 3 link columns, gradient wordmark | all | ✅ |
+| Footer: newsletter with validation, contact with icons, 3 link columns, gradient wordmark, copyright + back to top | all | ✅ |
+| Section label ("—— LABEL", accent) | home, footer | ✅ |
 | Bag + wishlist store | all | ✅ |
 | In-site cursor: dot follows pointer, outer ring chases it (#5e61ff), native cursor kept | all | ✅ |
 
@@ -30,8 +31,10 @@ Kept current by `/push-update`. Status: ✅ done · 🟡 partial · ❌ missing.
 | Home | Departments bento grid (6 categories, image zoom on hover, links to category pages) | ✅ |
 | All | Cursor ring grows into filled "EXPLORE" circle over department cards | ✅ |
 | Footer | Newsletter email validation + success state | ✅ |
-| Navbar | Shop dropdown on hover; "/" focuses search | ✅ |
+| Navbar | Shop mega menu on hover (category list + live preview card, navbar turns white); "/" focuses search | ✅ |
+| Home | Scroll prompt line animates top → bottom | ✅ |
+| Footer | Back to top (smooth scroll) | ✅ |
 
 ## Known gaps
-- Manifesto label and stat captions guessed from blurry photo
+- Order of manifesto vs departments unconfirmed
 - Sections below the home hero, footer

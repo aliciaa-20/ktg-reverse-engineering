@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import { Search, Heart, ShoppingBag, Menu, X, ChevronDown } from 'lucide-react'
+import { Search, Heart, ShoppingBag, Menu, X } from 'lucide-react'
 import { useShop } from '../store/ShopContext.jsx'
-import { categories } from '../data/products.js'
 import Logo from './Logo.jsx'
+import ShopMenu from './ShopMenu.jsx'
 
 const links = [
   { to: '/new-in', label: 'New In' },
@@ -11,34 +11,11 @@ const links = [
   { to: '/offers', label: 'Offers' },
 ]
 
-const linkClass = ({ isActive }) =>
-  `text-[13px] transition-colors ${isActive ? 'text-text' : 'text-muted hover:text-text'}`
-
-function ShopMenu() {
-  const [open, setOpen] = useState(false)
-  return (
-    <div className="relative" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
-      <NavLink to="/shop" className={(s) => `${linkClass(s)} flex items-center gap-1`}>
-        Shop <ChevronDown size={13} className={`transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
-      </NavLink>
-      <div
-        className={`absolute top-full left-0 pt-3 transition-[opacity,transform] duration-200 ease-[var(--ease-smooth)] ${
-          open ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-1 opacity-0'
-        }`}
-      >
-        <ul className="w-52 rounded-2xl border border-line bg-surface/95 p-2 shadow-2xl backdrop-blur-xl">
-          {categories.map((c) => (
-            <li key={c.slug}>
-              <Link to={`/shop/${c.slug}`} className="block rounded-xl px-3 py-2 text-sm text-muted hover:bg-white/5 hover:text-text">
-                {c.name}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  )
-}
+// light = navbar turns white while the Shop mega menu is open
+const makeLinkClass = (light) => ({ isActive }) =>
+  `text-[13px] transition-colors ${
+    light ? (isActive ? 'text-ink' : 'text-ink/60 hover:text-ink') : isActive ? 'text-text' : 'text-muted hover:text-text'
+  }`
 
 function Badge({ n }) {
   if (!n) return null
@@ -53,6 +30,8 @@ export default function Navbar() {
   const { bag, wishlist } = useShop()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const [shopOpen, setShopOpen] = useState(false)
+  const linkClass = makeLinkClass(shopOpen)
   const searchRef = useRef(null)
 
   useEffect(() => {
@@ -75,15 +54,19 @@ export default function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-40 transition-[background-color,border-color] duration-300 ${
-        scrolled ? 'border-b border-line bg-bg/70 backdrop-blur-xl' : 'border-b border-transparent'
+      className={`sticky top-0 z-40 transition-[background-color,border-color,color] duration-300 ${
+        shopOpen
+          ? 'border-b border-black/5 bg-white text-ink'
+          : scrolled
+            ? 'border-b border-line bg-bg/70 text-text backdrop-blur-xl'
+            : 'border-b border-transparent text-text'
       }`}
     >
       <nav className="flex h-16 items-center justify-between gap-6 px-5 md:px-8">
         <div className="flex items-center gap-8">
-          <Logo />
+          <Logo light={shopOpen} />
           <div className="hidden items-center gap-6 md:flex">
-            <ShopMenu />
+            <ShopMenu open={shopOpen} setOpen={setShopOpen} linkClass={linkClass} />
             {links.map((l) => (
               <NavLink key={l.to} to={l.to} className={linkClass}>
                 {l.label}
@@ -93,25 +76,29 @@ export default function Navbar() {
         </div>
 
         <div className="flex items-center gap-2">
-          <label className="hidden w-80 items-center gap-2 rounded-full border border-line bg-white/[0.04] px-4 py-2 lg:flex">
+          <label
+            className={`hidden w-80 items-center gap-2 rounded-full border px-4 py-2 lg:flex ${
+              shopOpen ? 'border-black/10 bg-paper' : 'border-line bg-white/[0.04]'
+            }`}
+          >
             <Search size={15} className="text-muted" />
             <input
               ref={searchRef}
               type="search"
               placeholder="Search devices, brands..."
-              className="flex-1 bg-transparent text-[13px] text-text outline-none placeholder:text-muted"
+              className="flex-1 bg-transparent text-[13px] text-current outline-none placeholder:text-muted"
             />
             <kbd className="rounded-md border border-line px-1.5 font-mono text-[10px] text-muted">/</kbd>
           </label>
-          <button aria-label="Wishlist" className="relative p-2 text-text">
+          <button aria-label="Wishlist" className="relative p-2">
             <Heart size={18} />
             <Badge n={wishlist.length} />
           </button>
-          <button aria-label="Bag" className="relative p-2 text-text">
+          <button aria-label="Bag" className="relative p-2">
             <ShoppingBag size={18} />
             <Badge n={bag.length} />
           </button>
-          <button className="ml-1 hidden rounded-full bg-text px-4 py-1.5 text-[13px] font-medium text-bg transition-transform hover:scale-[1.03] active:scale-95 sm:inline-block">
+          <button className={`ml-1 hidden rounded-full px-4 py-1.5 text-[13px] font-medium ${shopOpen ? 'bg-ink text-white' : 'bg-text text-bg'} transition-transform hover:scale-[1.03] active:scale-95 sm:inline-block`}>
             Sign in
           </button>
           <button aria-label="Menu" className="p-2 md:hidden" onClick={() => setOpen((o) => !o)}>

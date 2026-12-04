@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import SectionLabel from './SectionLabel.jsx'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -51,12 +52,10 @@ export default function Manifesto() {
   }, [])
 
   return (
-    <section ref={ref} className="bg-paper px-6 py-28 text-ink md:py-36">
-      <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-[12rem_1fr]">
-        <p className="flex items-center gap-3 pt-3 font-mono text-[10px] tracking-[0.2em] text-ink-muted uppercase">
-          <span className="h-px w-8 bg-ink-muted" /> Why Nexora {/* TODO(spec): label text */}
-        </p>
-        <div>
+    <section ref={ref} className="bg-paper px-5 py-28 text-ink md:px-8 md:py-36">
+      <div>
+        <SectionLabel>Why Nexora</SectionLabel>
+        <div className="mt-8 max-w-6xl">
           <p className="manifesto-text text-3xl leading-[1.1] font-semibold tracking-tightest md:text-[2.75rem]">
             {text.split(' ').map((w, i) => (
               <span key={i} className="manifesto-word">{w} </span>
@@ -66,7 +65,7 @@ export default function Manifesto() {
             {stats.map((s) => (
               <div key={s.label}>
                 <dt className="sr-only">{s.label}</dt>
-                <dd className="text-4xl font-medium tracking-tight tabular-nums">
+                <dd className="text-4xl font-semibold tracking-tightest md:text-5xl">
                   <CountUp value={s.value} suffix={s.suffix} />
                 </dd>
                 <dd className="mt-2 text-xs text-ink-muted">{s.label}</dd>

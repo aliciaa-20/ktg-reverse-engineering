@@ -1,0 +1,73 @@
+import { useState } from 'react'
+import { Link, NavLink } from 'react-router-dom'
+import { ChevronDown, ArrowUpRight } from 'lucide-react'
+import { categories } from '../data/products.js'
+import { categoryIcons } from '../data/categoryIcons.js'
+import { wheelItems } from '../data/heroWheel.js'
+
+const descFor = (slug) => wheelItems.find((w) => w.slug === slug)?.desc
+
+// Mega menu: category list on the left, preview card of the hovered category on the right.
+export default function ShopMenu({ open, setOpen, linkClass }) {
+  const [hovered, setHovered] = useState(0)
+  const preview = categories[hovered]
+
+  return (
+    <div className="relative" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
+      <NavLink to="/shop" className={(s) => `${linkClass(s)} flex items-center gap-1`}>
+        Shop <ChevronDown size={13} className={`transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
+      </NavLink>
+
+      <div
+        className={`absolute top-full -left-4 pt-4 transition-[opacity,transform] duration-250 ease-[var(--ease-smooth)] ${
+          open ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-1.5 opacity-0'
+        }`}
+      >
+        <div className="grid w-[40rem] grid-cols-[1fr_15rem] gap-2 rounded-card border border-black/5 bg-white p-2 text-ink shadow-2xl">
+          <div className="p-3">
+            <p className="font-mono text-[10px] tracking-[0.2em] text-ink-muted uppercase">Categories</p>
+            <ul className="mt-3 space-y-1">
+              {categories.map((c, i) => {
+                const Icon = categoryIcons[c.slug]
+                return (
+                  <li key={c.slug}>
+                    <Link
+                      to={`/shop/${c.slug}`}
+                      onMouseEnter={() => setHovered(i)}
+                      onClick={() => setOpen(false)}
+                      className={`flex items-start gap-3 rounded-xl p-2 transition-colors ${hovered === i ? 'bg-paper' : ''}`}
+                    >
+                      <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-paper text-ink">
+                        <Icon size={15} />
+                      </span>
+                      <span>
+                        <span className="block text-sm font-medium">{c.name}</span>
+                        <span className="block text-xs text-ink-muted">{descFor(c.slug)}</span>
+                      </span>
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
+          </div>
+
+          <Link
+            to={`/shop/${preview.slug}`}
+            onClick={() => setOpen(false)}
+            className="group relative isolate flex flex-col justify-end overflow-hidden rounded-[1.25rem] bg-ink p-4 text-white"
+          >
+            <img key={preview.slug} src={preview.image} alt="" className="absolute inset-0 -z-10 h-full w-full animate-[fadeUp_400ms_var(--ease-smooth)_both] object-cover" />
+            <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
+            <p className="font-mono text-[10px] text-white/70">
+              {String(hovered + 1).padStart(2, '0')} / {String(categories.length).padStart(2, '0')}
+            </p>
+            <p className="mt-1 text-2xl font-semibold tracking-tightest">{preview.name}</p>
+            <p className="mt-1 flex items-center gap-1 text-xs text-white/70 group-hover:text-white">
+              Browse collection <ArrowUpRight size={13} />
+            </p>
+          </Link>
+        </div>
+      </div>
+    </div>
+  )
+}

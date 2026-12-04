@@ -22,7 +22,7 @@ function Headline({ lines }) {
   return (
     <h1 className="text-6xl leading-[0.95] font-semibold tracking-tightest text-text md:text-7xl xl:text-8xl">
       {lines.map((line, li) => (
-        <span key={li} className="block">
+        <span key={li} className="block md:whitespace-nowrap">
           {line.map(([kind, text], si) =>
             kind === 'serif' ? (
               <span key={si} className="font-drama text-[1.08em] font-normal tracking-normal italic">{text}</span>
@@ -90,7 +90,16 @@ export default function HeroRing() {
         ))}
       </div>
 
-      <div className="relative grid h-full grid-rows-[auto_1fr] px-5 pt-8 pb-24 md:grid-cols-[minmax(0,40%)_1fr] md:grid-rows-1 md:items-center md:px-8 md:pt-0">
+      {/* outlined wordmark behind the ring */}
+      <p
+        aria-hidden="true"
+        className="pointer-events-none absolute right-0 bottom-10 left-[30%] text-center text-[22vw] leading-none font-semibold tracking-tightest text-transparent select-none md:bottom-14"
+        style={{ WebkitTextStroke: '1px rgb(255 255 255 / 0.09)' }}
+      >
+        nexora
+      </p>
+
+      <div className="relative grid h-full grid-rows-[auto_1fr] px-5 pt-8 pb-24 md:grid-cols-[minmax(0,46%)_1fr] md:grid-rows-1 md:items-center md:px-8 md:pt-0">
         {/* Copy */}
         <div key={active} className="relative z-10 animate-[fadeUp_600ms_var(--ease-smooth)_both]">
           <p className="flex items-center gap-3 font-mono text-[10px] tracking-[0.2em] text-muted uppercase">
@@ -130,14 +139,14 @@ export default function HeroRing() {
           onPointerCancel={onPointerUp}
         >
           <div
-            className="absolute top-1/2 left-1/2 [transform-style:preserve-3d] [--r:15rem] md:[--r:24rem]"
-            style={{ transform: 'translate(-50%, -55%) rotateX(-14deg)' }}
+            className="absolute top-1/2 left-1/2 [transform-style:preserve-3d] [--half:9.5rem] [--r:15rem] md:[--half:15rem] md:[--r:30rem]"
+            style={{ transform: 'translate(-50%, -58%) rotateX(-14deg)' }}
           >
             {/* platform */}
             <div
               className="absolute top-1/2 left-1/2 h-[calc(var(--r)*2.5)] w-[calc(var(--r)*2.5)] rounded-full transition-[border-color,box-shadow] duration-700"
               style={{
-                transform: 'translate(-50%, -50%) translateY(9.5rem) translateZ(calc(var(--r) * -1)) rotateX(90deg)',
+                transform: 'translate(-50%, -50%) translateY(var(--half)) translateZ(calc(var(--r) * -1)) rotateX(90deg)',
                 border: `2px solid ${item.color}`,
                 boxShadow: `0 0 60px ${item.color}55, inset 0 0 120px ${item.color}22`,
                 background: 'radial-gradient(closest-side, #ffffff08, transparent)',
@@ -156,7 +165,7 @@ export default function HeroRing() {
                 return (
                   <div
                     key={w.slug}
-                    className="absolute -top-[9.5rem] -left-[7rem] h-[19rem] w-[14rem] overflow-hidden rounded-[1.75rem] border-2 transition-[opacity,border-color] duration-700 [backface-visibility:hidden] md:-top-[12rem] md:-left-[9rem] md:h-[24rem] md:w-[18rem]"
+                    className="absolute -top-[9.5rem] -left-[7rem] h-[19rem] w-[14rem] overflow-hidden rounded-[1.75rem] border-2 transition-[opacity,border-color] duration-700 [backface-visibility:hidden] md:-top-[15rem] md:-left-[11.5rem] md:h-[30rem] md:w-[23rem]"
                     style={{
                       transform: `rotateY(${i * STEP}deg) translateZ(var(--r))`,
                       borderColor: d === 0 ? w.color : 'transparent',
@@ -170,14 +179,14 @@ export default function HeroRing() {
             </div>
           </div>
 
-          <p className="absolute bottom-2 left-1/2 flex -translate-x-1/2 items-center gap-2 font-mono text-[10px] tracking-[0.25em] text-muted uppercase">
+          <p className="absolute bottom-2 left-1/2 flex -translate-x-1/2 items-center gap-2 font-mono text-[10px] tracking-[0.25em] text-muted uppercase md:hidden">
             <MousePointer2 size={12} /> Drag the ring
           </p>
         </div>
       </div>
 
       {/* Category tabs; the active line fills over the 7 s interval */}
-      <div role="tablist" className="absolute bottom-6 left-5 z-10 hidden gap-8 md:left-8 md:flex">
+      <div role="tablist" className="absolute right-[30%] bottom-6 left-5 z-10 hidden justify-between md:left-8 md:flex">
         {wheelItems.map((w, i) => (
           <button
             key={w.slug}
@@ -200,8 +209,17 @@ export default function HeroRing() {
         ))}
       </div>
 
-      <div className="absolute right-8 bottom-6 hidden items-center gap-3 font-mono text-[10px] tracking-[0.25em] text-muted uppercase md:flex">
-        <span className="h-8 w-px bg-line" /> Scroll
+      <div className="absolute right-8 bottom-6 hidden items-end gap-10 font-mono text-[10px] tracking-[0.25em] text-muted uppercase md:flex">
+        <span className="flex items-center gap-2 pb-1">
+          <MousePointer2 size={12} /> Drag the ring
+        </span>
+        {/* scroll prompt: a short segment travels down the line */}
+        <span className="flex items-center gap-3">
+          <span className="relative h-10 w-px overflow-hidden bg-line">
+            <span className="absolute inset-x-0 top-0 h-1/2 bg-text animate-[scroll-line_1.8s_var(--ease-smooth)_infinite]" />
+          </span>
+          Scroll
+        </span>
       </div>
     </section>
   )
