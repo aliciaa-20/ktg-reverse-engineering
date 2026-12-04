@@ -23,3 +23,4 @@ One line per push: `HH:MM | stage | what changed | problem hit (if any)`
 13:39 | S3 | Diff: Edit product tile is one white card (image + details + add) that lifts/tilts together; buttons opt out of the VIEW cursor | none
 13:49 | S3 | Diff: Edit card transparent at rest, whole card lifts white on hover with Add revealed; perk icons spin 360 on hover; more spacing around partners + customers | none
 13:53 | S3 | Netlify team ran out of deploy credits (~20 deploys); added build-skip rule for doc-only pushes and push-batching rule; moving the site to a teammate's Netlify account | Netlify credits exhausted, production deploys paused
+13:58 | S4 | Fixed black screen + navigation crashes: effect returned scrollTo's Promise as cleanup; GSAP pin-spacer vs React unmount (wrapper div + layout effect); rAF loops touching detached refs | dev server showed a black screen; found via Playwright console capture

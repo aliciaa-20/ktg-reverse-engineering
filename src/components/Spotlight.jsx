@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import gsap from 'gsap'
@@ -55,7 +55,8 @@ export default function Spotlight() {
   const trackRef = useRef(null)
   const barRef = useRef(null)
 
-  useEffect(() => {
+  // layout effect: GSAP must unpin (remove its pin-spacer) before React removes the DOM
+  useLayoutEffect(() => {
     const mm = gsap.matchMedia()
     mm.add('(min-width: 768px)', () => {
       const track = trackRef.current
@@ -78,6 +79,8 @@ export default function Spotlight() {
   }, [])
 
   return (
+    // wrapper div: GSAP inserts its pin-spacer inside it, so React only ever removes a node it owns
+    <div>
     <section ref={sectionRef} className="relative overflow-hidden bg-bg text-text md:h-screen">
       <div className="overflow-x-auto md:h-full md:overflow-visible">
         <div ref={trackRef} className="flex h-full w-max items-center gap-6 px-5 py-20 will-change-transform md:px-8 md:py-0">
@@ -104,5 +107,6 @@ export default function Spotlight() {
         <div ref={barRef} className="h-full origin-left bg-white/70" style={{ transform: 'scaleX(0)' }} />
       </div>
     </section>
+    </div>
   )
 }

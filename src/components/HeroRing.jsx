@@ -75,6 +75,11 @@ export default function HeroRing() {
     }
 
     const frame = (now) => {
+      // React can detach the DOM a moment before this effect's cleanup runs
+      if (!ringRef.current || !stageRef.current) {
+        raf = 0
+        return
+      }
       const dt = frameDt(now, last || now)
       last = now
 

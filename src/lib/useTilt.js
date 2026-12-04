@@ -12,6 +12,10 @@ export default function useTilt({ max = 5, lift = 0 } = {}) {
 
   const frame = (now) => {
     const s = st.current
+    if (!ref.current) {
+      s.raf = 0
+      return
+    }
     const dt = frameDt(now, s.last || now)
     s.last = now
     stepSpring(s.rx, s.tx, dt, 0.4, 1)
