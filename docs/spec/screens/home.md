@@ -66,4 +66,4 @@ Hides while scrolling down; reappears as a white bar when scrolling up; dark/tra
 
 ## Footer (dark)
 "One email a week." / "Only when it's worth it." (serif italic grey) + email field with round submit + caption.
-Address/phone/email with icons + socials, Shop / Account / Company columns, giant white→grey "nexora" wordmark, bottom row "© 2026 NEXORA TECHNOLOGIES PVT. LTD." + "BACK TO TOP ↑"; blue glow line on top.
+Address/phone/email with icons + socials, Shop / Account / Company columns, giant "nexora" wordmark (white→grey, fading out toward the bottom), bottom row "© 2026 NEXORA TECHNOLOGIES PVT. LTD." + "BACK TO TOP ↑"; blue glow line on top.

@@ -122,10 +122,13 @@ export default function Footer() {
         aria-hidden="true"
         className="text-center text-[18vw] leading-[0.85] font-semibold tracking-tightest select-none"
         style={{
-          backgroundImage: 'linear-gradient(180deg, #ffffff 15%, #6e6e7a 100%)',
+          backgroundImage: 'linear-gradient(180deg, #ffffff 10%, #9a9aa6 55%, #3a3a44 100%)',
           WebkitBackgroundClip: 'text',
           backgroundClip: 'text',
           color: 'transparent',
+          // fade the letters out into the background toward the bottom
+          maskImage: 'linear-gradient(to bottom, black 35%, transparent 100%)',
+          WebkitMaskImage: 'linear-gradient(to bottom, black 35%, transparent 100%)',
         }}
       >
         nexora
