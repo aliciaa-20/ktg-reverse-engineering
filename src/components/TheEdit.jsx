@@ -32,7 +32,7 @@ export default function TheEdit() {
               role="tab"
               aria-selected={tab.key === t.key}
               onClick={() => setTab(t)}
-              className={`rounded-full px-4 py-2 text-sm transition-colors duration-200 ${
+              className={`rounded-full px-4 py-2 text-sm transition-[color,background-color,transform] duration-200 active:scale-[0.97] active:duration-100 ${
                 tab.key === t.key ? 'bg-ink text-white' : 'text-ink-muted hover:text-ink'
               }`}
             >
@@ -54,7 +54,7 @@ export default function TheEdit() {
         <Magnet>
           <Link
             to={tab.key === 'new' ? '/new-in' : '/shop'}
-            className="flex items-center gap-3 rounded-full border border-black/10 bg-white py-1.5 pr-1.5 pl-5 text-sm font-medium"
+            className="flex items-center gap-3 rounded-full border border-black/10 bg-white py-1.5 pr-1.5 pl-5 text-sm font-medium transition-transform duration-100 active:scale-[0.97]"
           >
             {tab.cta}
             <span className="grid h-8 w-8 place-items-center rounded-full bg-ink text-white">

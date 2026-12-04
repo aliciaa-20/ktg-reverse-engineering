@@ -25,7 +25,8 @@ Kept current by `/push-update`. Status: ✅ done · 🟡 partial · ❌ missing.
 ## Interactions
 | Screen | Interaction | Status |
 |---|---|---|
-| Home | 3D product ring: auto-advances every 7 s with tab progress line, drag to rotate, click category tabs | ✅ |
+| Home | 3D product ring: auto-advances every 7 s with tab progress line (pauses on hover/drag/hidden tab), click category tabs | ✅ |
+| Home | Ring physics: spring motion, grab mid-spin, 10 px drag threshold, flick momentum projection with velocity hand-off | ✅ |
 | Home | Copy, colours and active card swap per item | ✅ |
 | Home | Two-row perks marquee (left / right) with sparkle separators | ✅ |
 | Home | Manifesto word-by-word scroll reveal, stats count up | ✅ |
@@ -36,11 +37,17 @@ Kept current by `/push-update`. Status: ✅ done · 🟡 partial · ❌ missing.
 | Home | Scroll prompt line animates top → bottom | ✅ |
 | Home | Hero camera tilts to top-down view on scroll; ring + particles parallax with cursor | ✅ |
 | Home | Reflective card sheen follows cursor; mirror reflections on platform | ✅ |
-| Home | Department cards: holo tilt, category-coloured foil and glare follow pointer | ✅ |
+| Home | Department cards: spring holo tilt, category-coloured foil and glare follow pointer | ✅ |
 | Home | "Browse all categories" animated underline on hover | ✅ |
-| All | Magnetic main buttons (hero CTA, Sign in, newsletter, section CTAs) | ✅ |
+| All | Magnetic main buttons with spring return (hero CTA, Sign in, newsletter, section CTAs); press-down feedback | ✅ |
+| Navbar | Shop mega menu grows from its trigger, opens slower than it closes | ✅ |
 | Home | The Edit: tabs switch product sets + CTA text; wishlist hearts; "+" expands to Add and adds to bag (navbar count updates) | ✅ |
 | Footer | Back to top (smooth scroll) | ✅ |
+
+## Performance
+- Hero loop, particles and auto-advance pause when off-screen or tab hidden; no per-frame layout reads; magnet positions cached
+- Cheap mirror reflections (flipped masked copy instead of box-reflect), no blend modes on hero cards, lighter navbar blur
+- Frame-rate-independent motion (same feel at 60/120 Hz); fewer particles on small screens
 
 ## Known gaps
 - Order of manifesto vs departments unconfirmed

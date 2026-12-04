@@ -24,14 +24,19 @@ export default function CursorFollower() {
     }
     const onLeave = () => (dotRef.current.style.opacity = ringRef.current.style.opacity = 0)
 
-    const tick = () => {
-      ring.x += (mouse.x - ring.x) * 0.15
-      ring.y += (mouse.y - ring.y) * 0.15
+    let last = 0
+    const tick = (now) => {
+      // time-based chase so the ring feels the same at 60 Hz and 120 Hz
+      const dt = Math.min((now - (last || now)) / 1000, 1 / 30)
+      last = now
+      const k = 1 - Math.pow(1 - 0.15, dt * 60)
+      ring.x += (mouse.x - ring.x) * k
+      ring.y += (mouse.y - ring.y) * k
       ringRef.current.style.transform = `translate(${ring.x}px, ${ring.y}px) translate(-50%, -50%)`
       raf = requestAnimationFrame(tick)
     }
 
-    window.addEventListener('pointermove', onMove)
+    window.addEventListener('pointermove', onMove, { passive: true })
     document.documentElement.addEventListener('mouseleave', onLeave)
     raf = requestAnimationFrame(tick)
     return () => {

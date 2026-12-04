@@ -2,12 +2,15 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, MousePointer2 } from 'lucide-react'
 import { wheelItems } from '../data/heroWheel.js'
+import { stepSpring, project, frameDt } from '../lib/spring.js'
 import Particles from './Particles.jsx'
 import Magnet from './Magnet.jsx'
 
 const N = wheelItems.length
 const STEP = 360 / N
 const INTERVAL = 7000 // each category shows for 7 s
+const DEG_PER_PX = 0.25 // drag sensitivity
+const DRAG_THRESHOLD = 10 // px before a press becomes a drag
 const pad = (n) => String(n).padStart(2, '0')
 const mod = (a, n) => ((a % n) + n) % n
 
@@ -30,77 +33,168 @@ function Headline({ lines }) {
 }
 
 // Hero: 3D ring of reflective portrait cards on a mirrored platform.
-// - advances one category every 7 s; drag or click a tab to jump (timer restarts)
-// - camera sits almost level at the top and tilts toward a top-down view as you scroll away
-// - ring, sheen and particles follow the cursor
+// One rAF loop (paused off-screen) drives: the ring spring (grab mid-spin, flick with momentum),
+// the 7 s auto-advance (paused on hover/drag/hidden tab), the tab progress line,
+// and the camera (level at the top, tilting top-down as you scroll; parallax with the cursor).
 export default function HeroRing() {
   const sectionRef = useRef(null)
   const stageRef = useRef(null)
-  const [turn, setTurn] = useState(0) // unbounded, so the ring always spins forward
-  const [dragDeg, setDragDeg] = useState(0)
-  const drag = useRef(null)
+  const ringRef = useRef(null)
+  const cardRefs = useRef([])
+  const barRefs = useRef([])
+  const [active, setActive] = useState(0)
 
-  const active = mod(turn, N)
-  const item = wheelItems[active]
+  // mutable animation state (no React re-render per frame)
+  const sim = useRef({
+    angle: { x: 0, v: 0 }, // ring rotation, degrees
+    turn: 0, // target card index (unbounded, so auto-advance always spins forward)
+    damping: 1,
+    elapsed: 0,
+    hovering: false,
+    drag: null, // { x0, angle0, dragging, hist: [{x, t}] }
+    active: 0,
+    cam: { tilt: 6, mx: 0, my: 0, tMx: 0, tMy: 0 },
+    geo: { top: 0, height: 1 },
+  })
 
-  // Auto-advance; restarts whenever the active item changes
   useEffect(() => {
-    if (drag.current) return
-    const t = setTimeout(() => setTurn((x) => x + 1), INTERVAL)
-    return () => clearTimeout(t)
-  }, [turn])
+    const s = sim.current
+    const section = sectionRef.current
+    let raf = 0
+    let last = 0
+    let visible = true
 
-  // Camera: scroll tilt + cursor parallax, eased in rAF
-  useEffect(() => {
-    const cam = { tilt: 6, mx: 0, my: 0, tMx: 0, tMy: 0 }
-    let raf
+    const measure = () => {
+      const r = section.getBoundingClientRect()
+      s.geo = { top: r.top + window.scrollY, height: section.offsetHeight }
+    }
     const onMove = (e) => {
-      cam.tMx = (e.clientX / window.innerWidth) * 2 - 1
-      cam.tMy = (e.clientY / window.innerHeight) * 2 - 1
-      sectionRef.current?.style.setProperty('--sheen', `${((e.clientX / window.innerWidth) * 100).toFixed(1)}%`)
+      s.cam.tMx = (e.clientX / window.innerWidth) * 2 - 1
+      s.cam.tMy = (e.clientY / window.innerHeight) * 2 - 1
+      section.style.setProperty('--sheen', `${((e.clientX / window.innerWidth) * 100).toFixed(1)}%`)
     }
-    const loop = () => {
-      const el = sectionRef.current
-      if (el) {
-        const p = Math.min(Math.max(-el.getBoundingClientRect().top / el.offsetHeight, 0), 1)
-        const tilt = 6 + p * 52 // level at the top -> nearly top-down
-        cam.tilt += (tilt - cam.tilt) * 0.12
-        cam.mx += (cam.tMx - cam.mx) * 0.06
-        cam.my += (cam.tMy - cam.my) * 0.06
-        stageRef.current.style.transform = `translate(-50%, -58%) rotateX(${-(cam.tilt + cam.my * 3)}deg) rotateY(${cam.mx * 7}deg)`
+
+    const frame = (now) => {
+      const dt = frameDt(now, last || now)
+      last = now
+
+      // ring: follow the finger while dragging, otherwise spring to the target card
+      if (!s.drag?.dragging) stepSpring(s.angle, -s.turn * STEP, dt, 0.55, s.damping)
+      ringRef.current.style.transform = `translateZ(calc(var(--r) * -1)) rotateY(${s.angle.x}deg)`
+
+      // live front card + per-card fade from the continuous position
+      const pos = -s.angle.x / STEP
+      const idx = mod(Math.round(pos), N)
+      if (idx !== s.active) {
+        s.active = idx
+        setActive(idx)
       }
-      raf = requestAnimationFrame(loop)
+      cardRefs.current.forEach((el, i) => {
+        const d = Math.abs(mod(i - pos + N / 2, N) - N / 2)
+        el.style.opacity = String(Math.max(0.12, 1 - d * 0.42))
+      })
+
+      // auto-advance, paused while hovering/dragging the ring
+      if (!s.hovering && !s.drag) s.elapsed += dt * 1000
+      if (s.elapsed >= INTERVAL) {
+        s.elapsed = 0
+        s.turn += 1
+        s.damping = 1
+      }
+      barRefs.current.forEach((el, i) => {
+        if (el) el.style.width = i === s.active ? `calc((100% - 1rem) * ${Math.min(s.elapsed / INTERVAL, 1)})` : '0'
+      })
+
+      // camera: scroll tilt + cursor parallax (time-based easing)
+      const p = Math.min(Math.max((window.scrollY - s.geo.top) / s.geo.height, 0), 1)
+      const ease = 1 - Math.pow(1 - 0.12, dt * 60)
+      const soft = 1 - Math.pow(1 - 0.06, dt * 60)
+      s.cam.tilt += (6 + p * 52 - s.cam.tilt) * ease
+      s.cam.mx += (s.cam.tMx - s.cam.mx) * soft
+      s.cam.my += (s.cam.tMy - s.cam.my) * soft
+      stageRef.current.style.transform = `translate(-50%, -58%) rotateX(${-(s.cam.tilt + s.cam.my * 3)}deg) rotateY(${s.cam.mx * 7}deg)`
+
+      raf = requestAnimationFrame(frame)
     }
-    window.addEventListener('pointermove', onMove)
-    raf = requestAnimationFrame(loop)
-    return () => {
-      window.removeEventListener('pointermove', onMove)
+
+    const start = () => {
+      if (raf || !visible || document.hidden) return
+      last = 0
+      raf = requestAnimationFrame(frame)
+    }
+    const stop = () => {
       cancelAnimationFrame(raf)
+      raf = 0
+    }
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      visible ? start() : stop()
+    })
+    const onVisibility = () => (document.hidden ? stop() : start())
+
+    measure()
+    io.observe(section)
+    window.addEventListener('resize', measure)
+    window.addEventListener('pointermove', onMove, { passive: true })
+    document.addEventListener('visibilitychange', onVisibility)
+    start()
+    return () => {
+      stop()
+      io.disconnect()
+      window.removeEventListener('resize', measure)
+      window.removeEventListener('pointermove', onMove)
+      document.removeEventListener('visibilitychange', onVisibility)
     }
   }, [])
 
   const goTo = (i) => {
-    const delta = mod(i - active + N / 2, N) - N / 2 // shortest way round
-    setTurn((x) => x + delta)
+    const s = sim.current
+    const delta = mod(i - s.active + N / 2, N) - N / 2 // shortest way round
+    s.turn = Math.round(-s.angle.x / STEP) + delta
+    s.elapsed = 0
+    s.damping = 1
   }
 
+  // Drag: 10 px threshold, 1:1 tracking from the live angle, flick projects momentum
   const onPointerDown = (e) => {
-    drag.current = { x: e.clientX }
-    e.currentTarget.setPointerCapture(e.pointerId)
+    const s = sim.current
+    s.drag = { x0: e.clientX, angle0: s.angle.x, dragging: false, hist: [{ x: e.clientX, t: e.timeStamp }] }
   }
   const onPointerMove = (e) => {
-    if (!drag.current) return
-    setDragDeg((e.clientX - drag.current.x) * 0.25)
+    const s = sim.current
+    const d = s.drag
+    if (!d) return
+    const dx = e.clientX - d.x0
+    if (!d.dragging) {
+      if (Math.abs(dx) < DRAG_THRESHOLD) return
+      d.dragging = true
+      d.x0 = e.clientX
+      d.angle0 = s.angle.x
+      s.angle.v = 0
+      e.currentTarget.setPointerCapture(e.pointerId)
+    }
+    s.angle.x = d.angle0 + (e.clientX - d.x0) * DEG_PER_PX
+    d.hist.push({ x: e.clientX, t: e.timeStamp })
+    if (d.hist.length > 6) d.hist.shift()
   }
-  const onPointerUp = () => {
-    if (!drag.current) return
-    drag.current = null
-    setTurn((x) => x + Math.round(-dragDeg / STEP))
-    setDragDeg(0)
+  const onPointerUp = (e) => {
+    const s = sim.current
+    const d = s.drag
+    s.drag = null
+    if (!d?.dragging) return
+    const a = d.hist[0]
+    const b = d.hist[d.hist.length - 1]
+    const span = Math.max(b.t - a.t, 1)
+    const recent = e.timeStamp - b.t < 80 // a pause before release kills the flick
+    const v = recent ? ((b.x - a.x) / span) * 1000 * DEG_PER_PX : 0 // deg/s
+    const landing = s.angle.x + project(v)
+    s.turn = Math.round(-landing / STEP)
+    s.angle.v = v // hand the finger's velocity to the spring
+    s.damping = Math.abs(v) > 120 ? 0.8 : 1 // a little overshoot only after a real flick
+    s.elapsed = 0
   }
 
-  const rotation = -turn * STEP + dragDeg
-  const dragging = dragDeg !== 0
+  const item = wheelItems[active]
 
   return (
     <section
@@ -119,8 +213,8 @@ export default function HeroRing() {
       </p>
 
       <div className="relative grid h-full grid-rows-[auto_1fr] px-5 pt-8 pb-24 md:grid-cols-[minmax(0,46%)_1fr] md:grid-rows-1 md:items-center md:px-8 md:pt-0">
-        {/* Copy */}
-        <div key={active} className="relative z-10 animate-[fadeUp_600ms_var(--ease-smooth)_both]">
+        {/* Copy: small blurred rise for an in-place swap */}
+        <div key={active} className="relative z-10 animate-[text-swap_450ms_var(--ease-smooth)_both]">
           <p className="flex items-center gap-3 font-mono text-[10px] tracking-[0.2em] text-muted uppercase">
             {pad(active + 1)} / {pad(N)}
             <span className="h-px w-8 bg-line" />
@@ -134,7 +228,7 @@ export default function HeroRing() {
             <Magnet>
               <Link
                 to={`/shop/${item.slug}`}
-                className="group inline-flex items-center gap-3 rounded-full bg-text py-1.5 pr-1.5 pl-5 text-sm font-medium text-bg transition-transform active:scale-95"
+                className="group inline-flex items-center gap-3 rounded-full bg-text py-1.5 pr-1.5 pl-5 text-sm font-medium text-bg transition-transform duration-100 active:scale-[0.97]"
               >
                 Shop {item.label.toLowerCase()}
                 <span
@@ -155,7 +249,9 @@ export default function HeroRing() {
 
         {/* 3D ring */}
         <div
-          className="relative h-full touch-pan-y select-none [perspective:1600px]"
+          className="relative h-full cursor-grab touch-pan-y select-none [perspective:1600px] active:cursor-grabbing"
+          onPointerEnter={() => (sim.current.hovering = true)}
+          onPointerLeave={() => (sim.current.hovering = false)}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
@@ -177,41 +273,49 @@ export default function HeroRing() {
               }}
             />
             {/* ring of cards */}
-            <div
-              className="[transform-style:preserve-3d]"
-              style={{
-                transform: `translateZ(calc(var(--r) * -1)) rotateY(${rotation}deg)`,
-                transition: dragging ? 'none' : 'transform 1.2s var(--ease-smooth)',
-              }}
-            >
+            <div ref={ringRef} className="[transform-style:preserve-3d]" style={{ transform: 'translateZ(calc(var(--r) * -1))' }}>
               {wheelItems.map((w, i) => {
-                const d = Math.abs(mod(i - active + N / 2, N) - N / 2) // 0 = front
+                const front = i === active
                 return (
                   <div
                     key={w.slug}
-                    className="absolute -top-[9.5rem] -left-[7rem] h-[19rem] w-[14rem] overflow-hidden rounded-[1.75rem] border-2 transition-[opacity,border-color,box-shadow] duration-700 [backface-visibility:hidden] md:-top-[15rem] md:-left-[11.5rem] md:h-[30rem] md:w-[23rem]"
-                    style={{
-                      transform: `rotateY(${i * STEP}deg) translateZ(var(--r))`,
-                      borderColor: d === 0 ? w.color : 'rgb(255 255 255 / 0.08)',
-                      boxShadow: d === 0 ? `0 0 40px ${w.color}40` : 'none',
-                      opacity: Math.max(0.12, 1 - d * 0.42),
-                      // mirror reflection on the platform
-                      WebkitBoxReflect: 'below 6px linear-gradient(transparent 62%, rgb(255 255 255 / 0.22))',
-                    }}
+                    ref={(el) => (cardRefs.current[i] = el)}
+                    className="absolute -top-[9.5rem] -left-[7rem] h-[19rem] w-[14rem] [backface-visibility:hidden] md:-top-[15rem] md:-left-[11.5rem] md:h-[30rem] md:w-[23rem]"
+                    style={{ transform: `rotateY(${i * STEP}deg) translateZ(var(--r))` }}
                   >
-                    <img src={w.image} alt={w.label} draggable="false" className="h-full w-full object-cover" />
-                    {/* reflective sheen that slides with the cursor */}
+                    <div
+                      className="relative h-full w-full overflow-hidden rounded-[1.75rem] border-2 transition-[border-color,box-shadow] duration-700"
+                      style={{
+                        borderColor: front ? w.color : 'rgb(255 255 255 / 0.08)',
+                        boxShadow: front ? `0 0 40px ${w.color}40` : 'none',
+                      }}
+                    >
+                      <img src={w.image} alt={w.label} draggable="false" className="h-full w-full object-cover" />
+                      {/* reflective sheen that slides with the cursor (plain alpha, no blend mode) */}
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0"
+                        style={{
+                          backgroundImage:
+                            'linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.22) 47%, rgb(255 255 255 / 0.04) 53%, transparent 65%)',
+                          backgroundSize: '250% 100%',
+                          backgroundPosition: 'var(--sheen) 0',
+                        }}
+                      />
+                      <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-white/20 ring-inset" />
+                    </div>
+                    {/* mirror reflection on the platform: a flipped, faded copy (cheaper than box-reflect) */}
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 mix-blend-screen"
+                      className="pointer-events-none absolute top-full left-0 mt-1.5 h-2/5 w-full overflow-hidden rounded-[1.75rem] opacity-25"
                       style={{
-                        backgroundImage:
-                          'linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.28) 47%, rgb(255 255 255 / 0.05) 53%, transparent 65%)',
-                        backgroundSize: '250% 100%',
-                        backgroundPosition: 'var(--sheen) 0',
+                        transform: 'scaleY(-1)',
+                        maskImage: 'linear-gradient(to top, black, transparent 70%)',
+                        WebkitMaskImage: 'linear-gradient(to top, black, transparent 70%)',
                       }}
-                    />
-                    <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-white/20 ring-inset" />
+                    >
+                      <img src={w.image} alt="" draggable="false" className="absolute bottom-0 h-[250%] w-full object-cover" />
+                    </div>
                   </div>
                 )
               })}
@@ -224,7 +328,7 @@ export default function HeroRing() {
         </div>
       </div>
 
-      {/* Category tabs: equal widths, pushed left; the active line fills over 7 s */}
+      {/* Category tabs: equal widths, pushed left; the active line fills over 7 s (pauses with the timer) */}
       <div role="tablist" className="absolute bottom-6 left-5 z-10 hidden md:left-8 md:flex">
         {wheelItems.map((w, i) => (
           <button
@@ -232,16 +336,10 @@ export default function HeroRing() {
             role="tab"
             aria-selected={i === active}
             onClick={() => goTo(i)}
-            className={`relative w-32 pt-3 pr-4 text-left transition-colors xl:w-36 ${i === active ? 'text-text' : 'text-muted/60 hover:text-muted'}`}
+            className={`relative w-32 pt-3 pr-4 text-left transition-[color,transform] duration-100 active:scale-[0.97] xl:w-36 ${i === active ? 'text-text' : 'text-muted/60 hover:text-muted'}`}
           >
             <span className="absolute top-0 right-4 left-0 h-px bg-line" />
-            {i === active && (
-              <span
-                key={turn}
-                className="absolute top-0 left-0 h-px"
-                style={{ backgroundColor: w.color, animation: `tab-progress-inset ${INTERVAL}ms linear both` }}
-              />
-            )}
+            <span ref={(el) => (barRefs.current[i] = el)} className="absolute top-0 left-0 h-px" style={{ backgroundColor: w.color, width: 0 }} />
             <span className="block font-mono text-[10px]">{pad(i + 1)}</span>
             <span className="text-[13px]">{w.label}</span>
           </button>

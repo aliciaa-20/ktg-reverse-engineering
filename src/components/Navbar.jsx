@@ -59,7 +59,7 @@ export default function Navbar() {
         shopOpen
           ? 'border-b border-black/5 bg-white text-ink'
           : scrolled
-            ? 'border-b border-line bg-bg/70 text-text backdrop-blur-xl'
+            ? 'border-b border-line bg-bg/85 text-text backdrop-blur-md'
             : 'border-b border-transparent text-text'
       }`}
     >
@@ -99,7 +99,7 @@ export default function Navbar() {
             <ShoppingBag size={18} />
             <Badge n={bag.length} />
           </button>
-          <Magnet padding={40} strength={4} className="ml-1 hidden sm:inline-block">
+          <Magnet padding={40} strength={7} className="ml-1 hidden sm:inline-block">
             <button className={`rounded-full px-4 py-1.5 text-[13px] font-medium ${shopOpen ? 'bg-ink text-white' : 'bg-text text-bg'} transition-transform active:scale-95`}>
               Sign in
             </button>

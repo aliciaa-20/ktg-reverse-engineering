@@ -19,8 +19,11 @@ export default function ShopMenu({ open, setOpen, linkClass }) {
       </NavLink>
 
       <div
-        className={`absolute top-full -left-4 pt-4 transition-[opacity,transform] duration-250 ease-[var(--ease-smooth)] ${
-          open ? 'translate-y-0 opacity-100' : 'pointer-events-none -translate-y-1.5 opacity-0'
+        // grows out of the "Shop" trigger (top-left origin); opens slower than it closes
+        className={`absolute top-full -left-4 origin-top-left pt-4 transition-[opacity,transform] ease-[var(--ease-smooth)] ${
+          open
+            ? 'translate-y-0 scale-100 opacity-100 duration-250'
+            : 'pointer-events-none -translate-y-1 scale-[0.96] opacity-0 duration-150'
         }`}
       >
         <div className="grid w-[40rem] grid-cols-[1fr_15rem] gap-2 rounded-card border border-black/5 bg-white p-2 text-ink shadow-2xl">

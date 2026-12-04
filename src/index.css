@@ -45,3 +45,8 @@ body {
   to { transform: translateY(200%); }
 }
 @keyframes tab-progress-inset { from { width: 0; } to { width: calc(100% - 1rem); } }
+/* in-place text swap: small rise + soft blur cross-fade */
+@keyframes text-swap {
+  from { opacity: 0; transform: translateY(6px); filter: blur(6px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
