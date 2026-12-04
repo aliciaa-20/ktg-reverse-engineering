@@ -6,10 +6,10 @@ Kept current by `/push-update`. Status: ✅ done · 🟡 partial · ❌ missing.
 | Screen | Route | Layout | Visual fidelity | Responsive | Owner |
 |---|---|---|---|---|---|
 | Home | / | ✅ | ✅ all home sections built | 🟡 inferred | A |
-| Shop / category | /shop, /shop/:category | ❌ stub | ❌ | ❌ | B |
-| New in | /new-in | ❌ stub | ❌ | ❌ | B |
-| PC builder | /pc-builder | ❌ stub | ❌ | ❌ | B |
-| Offers | /offers | ❌ stub | ❌ | ❌ | B |
+| Shop / category | /shop?category= | ✅ | 🟡 | 🟡 | A |
+| New in | /new-in → /shop?newArrival=true | ✅ | 🟡 | 🟡 | A |
+| PC builder | /pc-builder | ✅ | ✅ | 🟡 | A |
+| Offers | /offers | ✅ | ✅ | ✅ | A |
 
 ## Shared components
 | Component | Used on | Status |
@@ -51,6 +51,12 @@ Kept current by `/push-update`. Status: ✅ done · 🟡 partial · ❌ missing.
 | Home | The Edit: tabs switch product sets + CTA text; wishlist hearts; "+" expands to Add and adds to bag (navbar count updates) | ✅ |
 | Home | Product cards (whole tile): hover lift + shadow, spring tilt, crossfade to second image with zoom-out | ✅ |
 | Footer | Back to top (smooth scroll) | ✅ |
+| Offers | Copy Code on each promo card (clipboard + "Copied!" state) | ✅ |
+| PC builder | 8 steps, all parts start unchosen; pick a part per step; green check per chosen step | ✅ |
+| PC builder | Compatibility: CPU/board socket, board/memory type, board size vs case, GPU length, cooler capacity/height/radiator, PSU 20% headroom; clashing parts dimmed with reason | ✅ |
+| PC builder | Live power use, parts total, build adjustment, final price; "All parts work together"; Add PC to Cart enabled only for a valid full build; Start again resets | ✅ |
+| PC builder | Three.js model: parts drop in as chosen, Open up slider explodes it (case back, parts forward), zoom/reset, drag to rotate | ✅ |
+| PC builder | Part chips under the slider | 🟡 labels only |
 
 ## Performance
 - Hero loop, particles and auto-advance pause when off-screen or tab hidden; no per-frame layout reads; magnet positions cached
@@ -59,4 +65,5 @@ Kept current by `/push-update`. Status: ✅ done · 🟡 partial · ❌ missing.
 
 ## Known gaps
 - Order of manifesto vs departments unconfirmed
-- Sections below the home hero, footer
+- PC builder: build adjustment formula inferred from one total; part chips not interactive
+- Shop: fine visual details unconfirmed

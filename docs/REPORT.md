@@ -17,6 +17,7 @@ Nexora is a recreated e-commerce storefront for smartphones, laptops, headphones
 | Lucide React | Icon set (navigation, product actions, perks, contact) |
 | Custom spring physics (`src/lib/spring.js`) | Ring rotation, magnetic buttons and card tilt (damping/response springs) |
 | Canvas 2D | Interactive particle field in the hero |
+| Three.js | 3D model of the custom PC build, with an exploded "open up" view |
 | Playwright | Automated screenshots and interaction checks during development |
 | Netlify | Continuous deployment from GitHub |
 | Claude Code | AI coding assistant for implementation, refactoring and debugging |
@@ -55,6 +56,7 @@ The category colours carry through the whole experience: the hero label, the CTA
 6. **Interactions and dynamics.** Cursor follower with contextual labels, magnetic buttons, card tilt and lift, image swaps, holographic sheen, slot-machine countdown, copy-to-clipboard code, auto-hiding navbar.
 7. **Motion refinement.** Spring physics, interruptible and flickable ring, anchored menus, press feedback (Apple fluid-interface principles).
 8. **Performance and stability.** Paused off-screen animation loops, cheaper reflections, cached measurements, crash fixes on route changes.
+9. **Inner pages.** Shop catalogue with filters (New In reuses it), Offers page with promo codes, and the PC Builder: parts data with compatibility rules first, then the step list, part cards and live price summary, then the Three.js model with its exploded view.
 
 ## 4. React Bits components
 
@@ -100,4 +102,6 @@ These components follow React Bits patterns. We re-implemented each in-house so 
 | Pinned scroll section crashed React when leaving the home page | Wrapped the pinned section and moved GSAP setup and cleanup into a layout effect, so the pin is undone before React removes the DOM |
 | A blank screen in development | Traced to an effect returning `window.scrollTo`'s result as its cleanup; fixed and re-tested across every route |
 | Hosting deploy limits | Added a build-skip rule for documentation-only commits and batched deployments |
+| Keeping a custom PC build valid | Every part carries its specs (socket, memory type, size, wattage); each choice is checked against the parts already picked, clashing parts are dimmed with the reason, and checkout stays disabled until all eight parts fit together |
+| A 3D model without slowing the site | Three.js loads only on the PC Builder page, and the scene redraws only while something is moving |
 | Two developers editing one codebase | File ownership rules, per-laptop dev logs and rebase-before-push |

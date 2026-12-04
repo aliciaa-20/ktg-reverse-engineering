@@ -1,8 +1,9 @@
 [
   { "path": "/", "name": "home" },
   { "path": "/shop", "name": "shop" },
-  { "path": "/shop/smartphones", "name": "shop-smartphones" },
-  { "path": "/new-in", "name": "new-in" },
+  { "path": "/shop?category=smartphones", "name": "shop-smartphones" },
+  { "path": "/shop?category=laptops", "name": "shop-laptops" },
+  { "path": "/shop?newArrival=true", "name": "new-in" },
   { "path": "/pc-builder", "name": "pc-builder" },
   { "path": "/offers", "name": "offers" }
 ]

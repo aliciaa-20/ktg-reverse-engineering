@@ -38,7 +38,7 @@ export default function Testimonials() {
                   onFocus={() => setActive(i)}
                   onClick={() => setActive(i)}
                   aria-pressed={i === active}
-                  className={`flex items-center gap-3 text-sm transition-colors ${i === active ? 'text-ink' : 'text-ink-muted hover:text-ink'}`}
+                  className={`flex items-center gap-3 text-sm transition-[color,transform] duration-100 active:scale-[0.97] ${i === active ? 'text-ink' : 'text-ink-muted hover:text-ink'}`}
                 >
                   <span
                     className={`grid h-8 w-8 place-items-center rounded-full text-xs font-semibold text-white transition-colors duration-300 ${

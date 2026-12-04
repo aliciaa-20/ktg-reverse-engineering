@@ -5,7 +5,9 @@ import { categories } from '../data/products.js'
 import { categoryIcons } from '../data/categoryIcons.js'
 import { wheelItems } from '../data/heroWheel.js'
 
-const descFor = (slug) => wheelItems.find((w) => w.slug === slug)?.desc
+const wheelFor = (slug) => wheelItems.find((w) => w.slug === slug)
+const descFor = (slug) => wheelFor(slug)?.desc
+const colorFor = (slug) => wheelFor(slug)?.color ?? '#0b0b0f'
 
 // Mega menu: category list on the left, preview card of the hovered category on the right.
 export default function ShopMenu({ open, setOpen, linkClass }) {
@@ -35,18 +37,27 @@ export default function ShopMenu({ open, setOpen, linkClass }) {
                 return (
                   <li key={c.slug}>
                     <Link
-                      to={`/shop/${c.slug}`}
+                      to={`/shop?category=${c.slug}`}
                       onMouseEnter={() => setHovered(i)}
                       onClick={() => setOpen(false)}
                       className={`flex items-start gap-3 rounded-xl p-2 transition-colors ${hovered === i ? 'bg-paper' : ''}`}
                     >
-                      <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-paper text-ink">
+                      {/* each category keeps its own colour: tinted square, coloured icon */}
+                      <span
+                        className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg"
+                        style={{ color: colorFor(c.slug), backgroundColor: `${colorFor(c.slug)}1f` }}
+                      >
                         <Icon size={15} />
                       </span>
                       <span>
                         <span className="block text-sm font-medium">{c.name}</span>
                         <span className="block text-xs text-ink-muted">{descFor(c.slug)}</span>
                       </span>
+                      <ArrowUpRight
+                        size={14}
+                        aria-hidden="true"
+                        className={`mt-1 ml-auto shrink-0 text-ink-muted transition-opacity duration-200 ${hovered === i ? 'opacity-100' : 'opacity-0'}`}
+                      />
                     </Link>
                   </li>
                 )
@@ -55,7 +66,7 @@ export default function ShopMenu({ open, setOpen, linkClass }) {
           </div>
 
           <Link
-            to={`/shop/${preview.slug}`}
+            to={`/shop?category=${preview.slug}`}
             onClick={() => setOpen(false)}
             className="group relative isolate flex flex-col justify-end overflow-hidden rounded-[1.25rem] bg-ink p-4 text-white"
           >

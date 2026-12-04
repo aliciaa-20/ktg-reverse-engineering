@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { Search, Heart, ShoppingBag, Menu, X } from 'lucide-react'
 import { useShop } from '../store/ShopContext.jsx'
 import Logo from './Logo.jsx'
@@ -7,7 +7,7 @@ import ShopMenu from './ShopMenu.jsx'
 import Magnet from './Magnet.jsx'
 
 const links = [
-  { to: '/new-in', label: 'New In' },
+  { to: '/shop?newArrival=true', label: 'New In' },
   { to: '/pc-builder', label: 'PC Builder' },
   { to: '/offers', label: 'Offers' },
 ]
@@ -33,8 +33,9 @@ export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [shopOpen, setShopOpen] = useState(false)
   const [hidden, setHidden] = useState(false)
-  // light (white) bar when the Shop menu is open or once the page is scrolled
-  const light = shopOpen || scrolled
+  const { pathname } = useLocation()
+  // light (white) bar when the Shop menu is open, once the page is scrolled, or on the light inner pages
+  const light = shopOpen || scrolled || pathname !== '/'
   const linkClass = makeLinkClass(light)
   const searchRef = useRef(null)
 
@@ -109,11 +110,11 @@ export default function Navbar() {
             />
             <kbd className="rounded-md border border-line px-1.5 font-mono text-[10px] text-muted">/</kbd>
           </label>
-          <button aria-label="Wishlist" className="relative p-2">
+          <button aria-label="Wishlist" className="relative p-2 transition-transform duration-100 active:scale-90">
             <Heart size={18} />
             <Badge n={wishlist.length} />
           </button>
-          <button aria-label="Bag" className="relative p-2">
+          <button aria-label="Bag" className="relative p-2 transition-transform duration-100 active:scale-90">
             <ShoppingBag size={18} />
             <Badge n={bag.length} />
           </button>
@@ -122,7 +123,7 @@ export default function Navbar() {
               Sign in
             </button>
           </Magnet>
-          <button aria-label="Menu" className="p-2 md:hidden" onClick={() => setOpen((o) => !o)}>
+          <button aria-label="Menu" className="p-2 transition-transform duration-100 active:scale-90 md:hidden" onClick={() => setOpen((o) => !o)}>
             {open ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
@@ -130,7 +131,7 @@ export default function Navbar() {
 
       {/* Mobile menu (inferred) */}
       {open && (
-        <div className="border-t border-line bg-bg px-6 py-5 md:hidden">
+        <div className="origin-top animate-[menu-down_250ms_var(--ease-smooth)_both] border-t border-line bg-bg px-6 py-5 md:hidden">
           <ul className="flex flex-col gap-4">
             {[{ to: '/shop', label: 'Shop' }, ...links].map((l) => (
               <li key={l.to}>

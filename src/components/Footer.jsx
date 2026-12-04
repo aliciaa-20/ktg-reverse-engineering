@@ -6,7 +6,7 @@ import SectionLabel from './SectionLabel.jsx'
 import Magnet from './Magnet.jsx'
 
 const columns = [
-  { title: 'Shop', links: categories.map((c) => ({ label: c.name, to: `/shop/${c.slug}` })) },
+  { title: 'Shop', links: categories.map((c) => ({ label: c.name, to: `/shop?category=${c.slug}` })) },
   {
     title: 'Account',
     links: ['Profile', 'Orders', 'Wishlist', 'Cart', 'Sign in', 'Create account'].map((l) => ({ label: l, to: '#' })),
@@ -138,7 +138,7 @@ export default function Footer() {
         <p>© 2026 Nexora Technologies Pvt. Ltd.</p>
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="flex items-center gap-1.5 tracking-[0.2em] uppercase transition-colors hover:text-text"
+          className="flex items-center gap-1.5 tracking-[0.2em] uppercase transition-[color,transform] duration-100 hover:text-text active:scale-[0.97]"
         >
           Back to top <ArrowUp size={12} />
         </button>

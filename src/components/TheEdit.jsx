@@ -53,7 +53,7 @@ export default function TheEdit() {
       <div className="mt-12 flex justify-center">
         <Magnet>
           <Link
-            to={tab.key === 'new' ? '/new-in' : '/shop'}
+            to={tab.key === 'new' ? '/shop?newArrival=true' : '/shop'}
             className="flex items-center gap-3 rounded-full border border-black/10 bg-white py-1.5 pr-1.5 pl-5 text-sm font-medium transition-transform duration-100 active:scale-[0.97]"
           >
             {tab.cta}

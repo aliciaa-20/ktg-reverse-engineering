@@ -1,14 +1,15 @@
 import { useState } from 'react'
 import { Heart, Plus, Check, Star } from 'lucide-react'
 import { useShop } from '../store/ShopContext.jsx'
-import { formatPrice } from '../data/products.js'
+import { formatPrice, isNew } from '../data/products.js'
 import useTilt from '../lib/useTilt.js'
 
 // Product tile: image with wishlist heart; brand, rating, name, price (+ struck MRP);
 // black "+" button that widens to "Add" on hover and adds to the bag.
 // Hover: the image card lifts with a shadow, tilts with the pointer, and crossfades
 // to a second shot of the product with a slight zoom-out.
-export default function ProductCard({ product: p }) {
+// solid = always-white card (catalogue grid); default is transparent until hover (home)
+export default function ProductCard({ product: p, solid = false }) {
   const { wishlist, toggleWishlist, addToBag } = useShop()
   const [added, setAdded] = useState(false)
   const liked = wishlist.includes(p.id)
@@ -26,9 +27,13 @@ export default function ProductCard({ product: p }) {
       data-cursor="view"
       onPointerMove={tilt.onPointerMove}
       onPointerLeave={tilt.onPointerLeave}
-      className="group/card -m-3 flex flex-col rounded-[1.6rem] bg-transparent p-3 shadow-[0_0_0_rgb(0_0_0_/_0)] transition-[background-color,box-shadow] duration-300 hover:bg-white hover:shadow-[0_28px_48px_-18px_rgb(11_11_15_/_0.35)]"
+      onPointerDown={tilt.onPointerDown}
+      onPointerUp={tilt.onPointerUp}
+      onPointerCancel={tilt.onPointerCancel}
+      className={`group/card flex flex-col ${solid ? 'overflow-hidden rounded-[1.4rem] bg-paper' : '-m-3 rounded-[1.6rem] bg-transparent p-3 shadow-[0_0_0_rgb(0_0_0_/_0)]'} transition-[background-color,box-shadow] duration-300 hover:bg-white hover:shadow-[0_28px_48px_-18px_rgb(11_11_15_/_0.35)]`}
     >
-      <div className="relative aspect-[4/5] overflow-hidden rounded-[1.1rem] bg-black/5">
+      {/* solid: the image fills the card edge to edge; the card's rounded corners clip it */}
+      <div className={`relative aspect-[4/5] overflow-hidden bg-black/5 ${solid ? '' : 'rounded-[1.1rem]'}`}>
         <img
           src={p.image}
           alt={p.name}
@@ -45,6 +50,11 @@ export default function ProductCard({ product: p }) {
             className="absolute inset-0 h-full w-full scale-110 object-cover opacity-0 transition-[opacity,transform] duration-500 ease-[var(--ease-smooth)] group-hover/card:scale-100 group-hover/card:opacity-100"
           />
         )}
+        {solid && isNew(p) && (
+          <span className="absolute top-3 left-3 rounded-full bg-white/90 px-2 py-0.5 font-mono text-[9px] font-semibold tracking-[0.15em] text-ink shadow-sm">
+            NEW
+          </span>
+        )}
         <button
           data-cursor=""
           aria-label={liked ? 'Remove from wishlist' : 'Add to wishlist'}
@@ -56,7 +66,7 @@ export default function ProductCard({ product: p }) {
         </button>
       </div>
 
-      <div className="mt-4 flex items-start justify-between gap-3 px-2">
+      <div className={`mt-4 flex items-start justify-between gap-3 ${solid ? 'px-4' : 'px-2'}`}>
         <div className="min-w-0">
           <p className="font-mono text-[10px] tracking-[0.2em] text-ink-muted uppercase">{p.brand}</p>
           <h3 className="mt-1 truncate text-[15px] font-medium text-ink">{p.name}</h3>
@@ -67,7 +77,7 @@ export default function ProductCard({ product: p }) {
         </p>
       </div>
 
-      <div className="mt-3 flex items-end justify-between px-2 pb-2">
+      <div className={`mt-3 flex items-end justify-between ${solid ? 'px-4 pb-4' : 'px-2 pb-2'}`}>
         <div>
           <p className="text-lg font-semibold tracking-tight text-ink">{formatPrice(p.price)}</p>
           {/* MRP line always reserved so prices and buttons align across cards */}

@@ -13,7 +13,7 @@ const ORDER = ['iphone-16-pro-max', 'macbook-pro-16', 'ipad-pro-m4', 'sony-bravi
 const items = ORDER.map((id) => byTag('spotlight').find((p) => p.id === id)).filter(Boolean)
 
 function SpotlightCard({ p, index }) {
-  const slug = p.category === 'tv' ? '' : `/${p.category}`
+  const slug = p.category === 'tv' ? '' : `?category=${p.category}`
   return (
     <article data-cursor="open" className="group relative aspect-[4/5] w-[78vw] shrink-0 overflow-hidden rounded-card bg-surface md:aspect-auto md:h-[64vh] md:w-[36vw]">
       <img src={p.image} alt={p.name} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-smooth)] group-hover:scale-[1.04]" />

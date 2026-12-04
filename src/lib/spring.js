@@ -3,8 +3,13 @@
 export function stepSpring(s, target, dt, response = 0.4, damping = 1) {
   const k = (2 * Math.PI / response) ** 2
   const c = (4 * Math.PI * damping) / response
-  s.v += (-k * (s.x - target) - c * s.v) * dt
-  s.x += s.v * dt
+  // sub-step so stiff (short-response) springs stay stable on slow frames
+  const n = Math.ceil(dt * 240)
+  const h = dt / n
+  for (let i = 0; i < n; i++) {
+    s.v += (-k * (s.x - target) - c * s.v) * h
+    s.x += s.v * h
+  }
 }
 
 export const atRest = (s, target, eps = 0.01) => Math.abs(s.x - target) < eps && Math.abs(s.v) < eps

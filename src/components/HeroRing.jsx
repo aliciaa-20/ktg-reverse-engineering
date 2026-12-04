@@ -333,7 +333,7 @@ export default function HeroRing() {
           <div className="mt-7 flex flex-wrap items-center gap-5">
             <Magnet>
               <Link
-                to={`/shop/${item.slug}`}
+                to={`/shop?category=${item.slug}`}
                 className="group inline-flex items-center gap-3 rounded-full bg-text py-1.5 pr-1.5 pl-5 text-sm font-medium text-bg transition-transform duration-100 active:scale-[0.97]"
               >
                 Shop {item.label.toLowerCase()}

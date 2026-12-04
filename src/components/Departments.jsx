@@ -29,10 +29,13 @@ function DepartmentCard({ c, index }) {
   return (
     <Link
       ref={holo.ref}
-      to={`/shop/${c.slug}`}
+      to={`/shop?category=${c.slug}`}
       data-cursor="explore"
       onPointerMove={holo.onPointerMove}
       onPointerLeave={holo.onPointerLeave}
+      onPointerDown={holo.onPointerDown}
+      onPointerUp={holo.onPointerUp}
+      onPointerCancel={holo.onPointerCancel}
       className={`group relative isolate flex flex-col justify-between overflow-hidden rounded-card bg-ink p-5 text-text [--px:50%] [--py:50%] ${layout[c.slug]}`}
     >
       <img

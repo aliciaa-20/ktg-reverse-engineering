@@ -17,16 +17,21 @@ export const pcImage = img('photo-1593640408182-31c70c8268f5')
 // tags: 'editors' (Editor's picks), 'trending', 'new' (Just landed). mrp = struck-through price.
 // image2 = alternate shot shown on hover (TODO(spec): real second photos of the same product)
 export const products = [
-  { id: 'galaxy-z-fold-6', brand: 'Samsung', name: 'Samsung Galaxy Z Fold 6', category: 'smartphones', price: 164999, mrp: 176999, rating: 4.7, reviews: 214, tags: ['trending'], image: img('photo-1610945265064-0e34e5519bbf'), image2: img('photo-1511707171634-5f897ff02aa9') },
+  { id: 'galaxy-z-fold-6', brand: 'Samsung', name: 'Samsung Galaxy Z Fold 6', category: 'smartphones', price: 164999, mrp: 179999, rating: 4.7, reviews: 134, tags: ['trending'],
+    description: 'Premium foldable with Snapdragon 8 Gen 3 and Galaxy AI',
+    colors: ['Crafted Black', 'Pink', 'Silver Shadow', 'White'], storage: ['256GB', '512GB', '1TB'], stock: 2,
+    details: { Display: '7.6" Dynamic AMOLED 2X (open)', Processor: 'Snapdragon 8 Gen 3', RAM: '12GB', Battery: '4400 mAh' }, image: img('photo-1610945265064-0e34e5519bbf'), image2: img('photo-1511707171634-5f897ff02aa9') },
+  { id: 'iphone-16', brand: 'Apple', name: 'Apple iPhone 16', category: 'smartphones', price: 79900, mrp: 89900, rating: 4.7, reviews: 456, tags: [], newArrival: true, image: img('photo-1592750475338-74b7b21085ab') },
+  { id: 'galaxy-s25-plus', brand: 'Samsung', name: 'Samsung Galaxy S25+', category: 'smartphones', price: 99999, mrp: 109999, rating: 4.7, reviews: 213, tags: [], newArrival: true, image: img('photo-1610945265064-0e34e5519bbf') },
   { id: 'iphone-16-pro', brand: 'Apple', name: 'iPhone 16 Pro', category: 'smartphones', price: 119900, mrp: 129900, rating: 4.8, reviews: 1204, tags: ['editors'], image: img('photo-1592750475338-74b7b21085ab'), image2: img('photo-1727093493864-0bcbd16c7e6d') },
   { id: 'pixel-9', brand: 'Google', name: 'Google Pixel 9', category: 'smartphones', price: 74999, mrp: 79999, rating: 4.6, reviews: 388, tags: ['new'], image: img('photo-1511707171634-5f897ff02aa9'), image2: img('photo-1610945265064-0e34e5519bbf') },
-  { id: 'oneplus-13', brand: 'OnePlus', name: 'OnePlus 13', category: 'smartphones', price: 69999, mrp: 72999, rating: 4.5, reviews: 642, tags: [], image: img('photo-1588058365815-c96ac30ee30f') },
-
-  { id: 'iphone-16-pro-max', brand: 'Apple', name: 'iPhone 16 Pro Max', category: 'smartphones', price: 134900, mrp: 144900, rating: 4.8, reviews: 1630, tags: ['spotlight'], specs: ['Apple A18 Pro', '6.9" Super Retina XDR OLED, 120Hz', '8GB'], image: img('photo-1727093493864-0bcbd16c7e6d') },
+  { id: 'oneplus-13', brand: 'OnePlus', name: 'OnePlus 13', category: 'smartphones', price: 69999, mrp: 72999, rating: 4.7, reviews: 194, tags: [], newArrival: true, image: img('photo-1588058365815-c96ac30ee30f') },
+  { id: 'galaxy-s25-ultra', brand: 'Samsung', name: 'Samsung Galaxy S25 Ultra', category: 'smartphones', price: 129999, mrp: 139999, rating: 4.8, reviews: 287, tags: [], image: img('photo-1511707171634-5f897ff02aa9') },
+  { id: 'iphone-16-pro-max', brand: 'Apple', name: 'iPhone 16 Pro Max', category: 'smartphones', price: 134900, mrp: 144900, rating: 4.8, reviews: 1630, tags: ['spotlight'], newArrival: true, specs: ['Apple A18 Pro', '6.9" Super Retina XDR OLED, 120Hz', '8GB'], image: img('photo-1727093493864-0bcbd16c7e6d') },
 
   { id: 'macbook-pro-16', brand: 'Apple', name: 'MacBook Pro 16"', category: 'laptops', price: 299900, mrp: 309900, rating: 4.9, reviews: 402, tags: ['spotlight'], specs: ['Apple M4 Max', '16.2" Liquid Retina XDR, 120Hz', '36GB'], image: img('photo-1611186871348-b1ce696e52c9') },
   { id: 'macbook-air-m3', brand: 'Apple', name: 'MacBook Air 13" M3', category: 'laptops', price: 114900, mrp: 119900, rating: 4.8, reviews: 932, tags: ['new'], image: img('photo-1517336714731-489689fd1ca8'), image2: img('photo-1611186871348-b1ce696e52c9') },
-  { id: 'xps-14', brand: 'Dell', name: 'Dell XPS 14', category: 'laptops', price: 169990, mrp: 184990, rating: 4.5, reviews: 121, tags: [], image: img('photo-1496181133206-80ce9b88a853') },
+  { id: 'dell-xps-15-2025', brand: 'Dell', name: 'Dell XPS 15 (2025)', category: 'laptops', price: 189999, mrp: 209999, rating: 4.7, reviews: 112, tags: [], image: img('photo-1496181133206-80ce9b88a853') },
 
   { id: 'sony-wf-1000xm5', brand: 'Sony', name: 'Sony WF-1000XM5 TWS', category: 'headphones', price: 23990, mrp: 29990, rating: 4.8, reviews: 1013, tags: ['trending'], image: img('photo-1606220945770-b5b6c2c55bf1'), image2: img('photo-1600294037681-c80b4cb5b434') },
   { id: 'sony-wh-1000xm5', brand: 'Sony', name: 'Sony WH-1000XM5', category: 'headphones', price: 29990, mrp: 34990, rating: 4.7, reviews: 2310, tags: ['spotlight'], specs: ['30h battery', 'Adaptive ANC', 'LDAC Hi-Res'], image: img('photo-1505740420928-5e560c06d30e') },
@@ -55,4 +60,6 @@ export const discountPct = (p) => Math.round((1 - p.price / p.mrp) * 100)
 export const byTag = (tag) => products.filter((p) => p.tags.includes(tag))
 export const categoryName = (slug) => categories.find((c) => c.slug === slug)?.name ?? 'TV & audio'
 export const byCategory = (slug) => products.filter((p) => p.category === slug)
+// "NEW" badge + the New In listing (/shop?newArrival=true)
+export const isNew = (p) => Boolean(p.newArrival) || p.tags.includes('new')
 export const findProduct = (id) => products.find((p) => p.id === id)
