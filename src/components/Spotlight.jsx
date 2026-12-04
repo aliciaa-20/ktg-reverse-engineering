@@ -15,7 +15,7 @@ const items = ORDER.map((id) => byTag('spotlight').find((p) => p.id === id)).fil
 function SpotlightCard({ p, index }) {
   const slug = p.category === 'tv' ? '' : `/${p.category}`
   return (
-    <article className="group relative aspect-[4/5] w-[78vw] shrink-0 overflow-hidden rounded-card bg-surface md:aspect-auto md:h-[64vh] md:w-[36vw]">
+    <article data-cursor="open" className="group relative aspect-[4/5] w-[78vw] shrink-0 overflow-hidden rounded-card bg-surface md:aspect-auto md:h-[64vh] md:w-[36vw]">
       <img src={p.image} alt={p.name} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-smooth)] group-hover:scale-[1.04]" />
       <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black via-black/25 to-transparent" />
       <div className="absolute inset-x-0 top-0 flex items-start justify-between p-5 md:p-6">

@@ -31,7 +31,7 @@ Kept current by `/push-update`. Status: ✅ done · 🟡 partial · ❌ missing.
 | Home | Two-row perks marquee (left / right) with sparkle separators | ✅ |
 | Home | Manifesto word-by-word scroll reveal, stats count up | ✅ |
 | Home | Departments bento grid (6 categories, image zoom on hover, links to category pages) | ✅ |
-| All | Cursor ring grows into filled "EXPLORE" circle over department cards | ✅ |
+| All | Cursor ring grows into a filled labelled circle: EXPLORE (departments), VIEW (The Edit cards), OPEN (Spotlight cards) | ✅ |
 | Footer | Newsletter email validation + success state | ✅ |
 | Home | Spotlight: pinned horizontal strip driven by scroll (intro + cards move together), bottom progress bar, liquid-glass pills; swipeable on mobile | ✅ |
 | All | Glowing gradient scroll-progress line at top of window | ✅ |

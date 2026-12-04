@@ -32,7 +32,7 @@ Divider line between paragraph and stats; vertical dividers between each metric.
 "—— THE DEPARTMENTS" (tiny, accent) · "Six aisles. *Nothing* filler." · right: "Pick a department to see every device we stock in it, with live prices and stock."
 Bento (cards ~15% taller than first pass): Smartphones big on the left; Laptops + Headphones stacked on its right (together = smartphones height); Smartwatches, Tablets, Accessories equal row below.
 Card: photo, dark bottom fade, icon top-left, number top-right, "N DEVICES" mono + bold name; big card has round arrow button. Counts 4/2/5/2/3/7. Links to category page.
-Cursor ring grows into filled #5e61ff "EXPLORE" circle over these cards only.
+Cursor ring grows into filled #5e61ff "EXPLORE" circle over these cards (The Edit cards: "VIEW", Spotlight cards: "OPEN").
 Cards are holo cards: gentle tilt (≤5°), foil tinted with each category's hero colour + glare following the pointer.
 
 ## 5. The edit (light)

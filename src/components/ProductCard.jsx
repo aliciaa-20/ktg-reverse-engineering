@@ -24,6 +24,7 @@ export default function ProductCard({ product: p }) {
     <article className="group/card flex flex-col">
       <div
         ref={tilt.ref}
+        data-cursor="view"
         onPointerMove={tilt.onPointerMove}
         onPointerLeave={tilt.onPointerLeave}
         className="relative aspect-[4/5] overflow-hidden rounded-card bg-black/5 shadow-[0_0_0_rgb(0_0_0_/_0)] transition-shadow duration-300 group-hover/card:shadow-[0_24px_40px_-16px_rgb(11_11_15_/_0.35)]"

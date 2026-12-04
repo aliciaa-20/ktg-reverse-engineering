@@ -1,11 +1,12 @@
 import { useEffect, useRef } from 'react'
 
 // In-site cursor: a filled dot glued to the pointer and an outer ring that chases it.
-// Over [data-cursor="explore"] (department cards) the ring grows into a filled
-// accent circle reading "EXPLORE" and the dot hides. Native cursor stays visible.
+// Over [data-cursor="<word>"] the ring grows into a filled accent circle showing that word
+// (departments: explore, The Edit: view, Spotlight: open) and the dot hides. Native cursor stays visible.
 export default function CursorFollower() {
   const dotRef = useRef(null)
   const ringRef = useRef(null)
+  const labelRef = useRef(null)
 
   useEffect(() => {
     if (!window.matchMedia('(pointer: fine)').matches) return
@@ -18,9 +19,11 @@ export default function CursorFollower() {
       mouse.y = e.clientY
       dotRef.current.style.transform = `translate(${mouse.x}px, ${mouse.y}px) translate(-50%, -50%)`
       dotRef.current.style.opacity = ringRef.current.style.opacity = 1
-      const explore = !!e.target.closest?.('[data-cursor="explore"]')
-      ringRef.current.dataset.explore = explore
-      dotRef.current.dataset.explore = explore
+      // any element with data-cursor="<word>" grows the ring into a filled circle showing that word
+      const label = e.target.closest?.('[data-cursor]')?.dataset.cursor || ''
+      if (label) labelRef.current.textContent = label
+      ringRef.current.dataset.explore = !!label
+      dotRef.current.dataset.explore = !!label
     }
     const onLeave = () => (dotRef.current.style.opacity = ringRef.current.style.opacity = 0)
 
@@ -53,9 +56,10 @@ export default function CursorFollower() {
         data-explore="false"
         className="group absolute top-0 left-0 grid h-9 w-9 place-items-center rounded-full border border-accent opacity-0 transition-[width,height,background-color,opacity] duration-300 ease-[var(--ease-smooth)] data-[explore=true]:h-20 data-[explore=true]:w-20 data-[explore=true]:bg-accent"
       >
-        <span className="font-mono text-[10px] font-medium tracking-wider text-white uppercase opacity-0 transition-opacity duration-200 group-data-[explore=true]:opacity-100">
-          Explore
-        </span>
+        <span
+          ref={labelRef}
+          className="font-mono text-[10px] font-medium tracking-wider text-white uppercase opacity-0 transition-opacity duration-200 group-data-[explore=true]:opacity-100"
+        />
       </div>
       <div
         ref={dotRef}
