@@ -34,7 +34,7 @@ Nexora is a recreated e-commerce storefront for smartphones, laptops, headphones
 | Muted text | `#8A8A96` / `#B4B4BC` |
 | Brand accent | `#5E61FF` |
 | Brand gradient (scroll bar, footer line) | `#5E76FF → #B3B5FF → #FFC533`, 90° |
-| Category colours | Smartphones `#5E61FF` · Laptops `#4089FF` · Headphones `#FFCC4A` · Smartwatches `#66FF99` · Tablets `#FFA6E7` · Accessories `#61DFFF` |
+| Category colours | Smartphones `#5E61FF` · Laptops `#4089FF` · Headphones `#FFCC4A` · Smartwatches `#6DBD73` · Tablets `#D180BB` · Accessories `#61DFFF` |
 
 The category colours carry through the whole experience: the hero label, the CTA arrow, the active card border, the platform glow, the tab progress line and the tinted holographic sheen on the department cards.
 
@@ -63,7 +63,7 @@ These components follow React Bits patterns. We re-implemented each in-house so 
 | React Bits component | Where it is used |
 |---|---|
 | **Magnet** | Hero CTA, Sign in, newsletter submit and section CTAs drift toward the cursor and spring back |
-| **Circular Carousel** | Hero: six product cards on a 3D ring; the camera tilts from level to top-down as the page scrolls |
+| **Circular Carousel** | Hero: six product cards on a 3D ring set left of centre, so cards orbit behind the headline; only the front card stays in focus (the rest blur with distance); the camera tilts from level to top-down as the page scrolls |
 | **Reflective Card** | Hero cards: a sheen that follows the cursor, plus mirror reflections on the platform |
 | **Particles** | Hero background: a depth-layered particle field with cursor parallax |
 | **Holo Card** | Department cards: gentle tilt with a holographic sheen tinted in each category's colour |

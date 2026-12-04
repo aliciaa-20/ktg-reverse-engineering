@@ -96,7 +96,17 @@ export default function HeroRing() {
       }
       cardRefs.current.forEach((el, i) => {
         const d = Math.abs(mod(i - pos + N / 2, N) - N / 2)
-        el.style.opacity = String(Math.max(0.12, 1 - d * 0.42))
+        // only the front card is in focus: others fade and blur with distance
+        const opacity = Math.max(0.15, 1 - d * 0.38).toFixed(2)
+        const blur = `blur(${Math.min(d * 5, 10).toFixed(1)}px)`
+        if (el.dataset.o !== opacity) {
+          el.dataset.o = opacity
+          el.style.opacity = opacity
+        }
+        if (el.dataset.b !== blur) {
+          el.dataset.b = blur
+          el.style.filter = blur
+        }
       })
 
       // auto-advance, paused while hovering/dragging the ring
@@ -208,18 +218,106 @@ export default function HeroRing() {
     >
       <Particles />
 
-      {/* outlined wordmark, centred behind the ring */}
+      {/* outlined wordmark, centred, sitting on the bottom edge */}
       <p
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-10 text-center text-[24vw] leading-none font-semibold tracking-tightest text-transparent select-none md:bottom-14"
+        className="pointer-events-none absolute inset-x-0 -bottom-[0.14em] text-center text-[24vw] leading-none font-semibold tracking-tightest text-transparent select-none"
         style={{ WebkitTextStroke: '1px rgb(255 255 255 / 0.09)' }}
       >
         nexora
       </p>
 
-      <div className="relative grid h-full grid-rows-[auto_1fr] px-5 pt-8 pb-24 md:grid-cols-[minmax(0,46%)_1fr] md:grid-rows-1 md:items-center md:px-8 md:pt-0">
-        {/* Copy: small blurred rise for an in-place swap */}
-        <div key={active} className="relative z-10 animate-[text-swap_450ms_var(--ease-smooth)_both]">
+      {/* 3D ring layer: spans the hero; stage sits left of centre so cards orbit behind the copy */}
+      <div className="absolute inset-0 [perspective:1600px]">
+        <div
+          ref={stageRef}
+          className="absolute top-[72%] left-1/2 [transform-style:preserve-3d] [--half:9.5rem] [--r:15rem] md:top-1/2 md:left-[60%] md:[--half:15rem] md:[--r:30rem]"
+          style={{ transform: 'translate(-50%, -58%) rotateX(-6deg)' }}
+        >
+          {/* mirrored platform */}
+          <div
+            className="absolute top-1/2 left-1/2 h-[calc(var(--r)*2.5)] w-[calc(var(--r)*2.5)] rounded-full transition-[border-color,box-shadow] duration-700"
+            style={{
+              transform: 'translate(-50%, -50%) translateY(var(--half)) translateZ(calc(var(--r) * -1)) rotateX(90deg)',
+              border: `2px solid ${item.color}`,
+              boxShadow: `0 0 60px ${item.color}55, inset 0 0 140px ${item.color}26`,
+              background: 'radial-gradient(closest-side, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0.015) 70%, transparent)',
+            }}
+          />
+          {/* ring of cards */}
+          <div ref={ringRef} className="[transform-style:preserve-3d]" style={{ transform: 'translateZ(calc(var(--r) * -1))' }}>
+            {wheelItems.map((w, i) => {
+              const front = i === active
+              return (
+                <div
+                  key={w.slug}
+                  ref={(el) => (cardRefs.current[i] = el)}
+                  className="absolute -top-[9.5rem] -left-[7rem] h-[19rem] w-[14rem] [backface-visibility:hidden] md:-top-[15rem] md:-left-[11.5rem] md:h-[30rem] md:w-[23rem]"
+                  style={{ transform: `rotateY(${i * STEP}deg) translateZ(var(--r))` }}
+                >
+                  <div
+                    className="relative h-full w-full overflow-hidden rounded-[1.75rem] border-2 transition-[border-color,box-shadow] duration-700"
+                    style={{
+                      borderColor: front ? w.color : 'rgb(255 255 255 / 0.08)',
+                      boxShadow: front ? `0 0 40px ${w.color}40` : 'none',
+                    }}
+                  >
+                    <img src={w.image} alt={w.label} draggable="false" className="h-full w-full object-cover" />
+                    {/* reflective sheen that slides with the cursor (plain alpha, no blend mode) */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0"
+                      style={{
+                        backgroundImage:
+                          'linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.22) 47%, rgb(255 255 255 / 0.04) 53%, transparent 65%)',
+                        backgroundSize: '250% 100%',
+                        backgroundPosition: 'var(--sheen) 0',
+                      }}
+                    />
+                    <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-white/20 ring-inset" />
+                  </div>
+                  {/* mirror reflection on the platform: a flipped, faded copy (cheaper than box-reflect) */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-full left-0 mt-1.5 h-2/5 w-full overflow-hidden rounded-[1.75rem] opacity-25"
+                    style={{
+                      transform: 'scaleY(-1)',
+                      maskImage: 'linear-gradient(to top, black, transparent 70%)',
+                      WebkitMaskImage: 'linear-gradient(to top, black, transparent 70%)',
+                    }}
+                  >
+                    <img src={w.image} alt="" draggable="false" className="absolute bottom-0 h-[250%] w-full object-cover" />
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      </div>
+
+      {/* heavy black shade on the left so the cards orbiting behind the title fall into darkness */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 left-0 hidden w-[62%] md:block"
+        style={{ background: 'linear-gradient(90deg, #07070a 0%, rgb(7 7 10 / 0.92) 45%, rgb(7 7 10 / 0.6) 72%, transparent 100%)' }}
+      />
+
+      {/* drag / hover hit area around the stage */}
+      <div
+        className="absolute top-[45%] right-0 bottom-24 left-0 cursor-grab touch-pan-y select-none active:cursor-grabbing md:top-0 md:left-[42%]"
+        onPointerEnter={() => (sim.current.hovering = true)}
+        onPointerLeave={() => (sim.current.hovering = false)}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerCancel={onPointerUp}
+      />
+
+      {/* Copy: above the ring and the shade */}
+      <div className="pointer-events-none relative z-10 flex h-full px-5 pt-8 md:items-center md:px-8 md:pt-0">
+        <div key={active} className="pointer-events-auto relative max-w-full animate-[text-swap_450ms_var(--ease-smooth)_both] md:max-w-[46%]">
+          {/* heavy soft black shadow directly behind the title block */}
+          <div aria-hidden="true" className="absolute -inset-x-16 -inset-y-12 -z-10 hidden rounded-full bg-[#07070a]/80 blur-3xl md:block" />
           <p className="flex items-center gap-3 font-mono text-[10px] tracking-[0.2em] text-muted uppercase">
             {pad(active + 1)} / {pad(N)}
             <span className="h-px w-8 bg-line" />
@@ -251,87 +349,11 @@ export default function HeroRing() {
             </Link>
           </div>
         </div>
-
-        {/* 3D ring */}
-        <div
-          className="relative h-full cursor-grab touch-pan-y select-none [perspective:1600px] active:cursor-grabbing"
-          onPointerEnter={() => (sim.current.hovering = true)}
-          onPointerLeave={() => (sim.current.hovering = false)}
-          onPointerDown={onPointerDown}
-          onPointerMove={onPointerMove}
-          onPointerUp={onPointerUp}
-          onPointerCancel={onPointerUp}
-        >
-          <div
-            ref={stageRef}
-            className="absolute top-1/2 left-1/2 [transform-style:preserve-3d] [--half:9.5rem] [--r:15rem] md:[--half:15rem] md:[--r:30rem]"
-            style={{ transform: 'translate(-50%, -58%) rotateX(-6deg)' }}
-          >
-            {/* mirrored platform */}
-            <div
-              className="absolute top-1/2 left-1/2 h-[calc(var(--r)*2.5)] w-[calc(var(--r)*2.5)] rounded-full transition-[border-color,box-shadow] duration-700"
-              style={{
-                transform: 'translate(-50%, -50%) translateY(var(--half)) translateZ(calc(var(--r) * -1)) rotateX(90deg)',
-                border: `2px solid ${item.color}`,
-                boxShadow: `0 0 60px ${item.color}55, inset 0 0 140px ${item.color}26`,
-                background: 'radial-gradient(closest-side, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0.015) 70%, transparent)',
-              }}
-            />
-            {/* ring of cards */}
-            <div ref={ringRef} className="[transform-style:preserve-3d]" style={{ transform: 'translateZ(calc(var(--r) * -1))' }}>
-              {wheelItems.map((w, i) => {
-                const front = i === active
-                return (
-                  <div
-                    key={w.slug}
-                    ref={(el) => (cardRefs.current[i] = el)}
-                    className="absolute -top-[9.5rem] -left-[7rem] h-[19rem] w-[14rem] [backface-visibility:hidden] md:-top-[15rem] md:-left-[11.5rem] md:h-[30rem] md:w-[23rem]"
-                    style={{ transform: `rotateY(${i * STEP}deg) translateZ(var(--r))` }}
-                  >
-                    <div
-                      className="relative h-full w-full overflow-hidden rounded-[1.75rem] border-2 transition-[border-color,box-shadow] duration-700"
-                      style={{
-                        borderColor: front ? w.color : 'rgb(255 255 255 / 0.08)',
-                        boxShadow: front ? `0 0 40px ${w.color}40` : 'none',
-                      }}
-                    >
-                      <img src={w.image} alt={w.label} draggable="false" className="h-full w-full object-cover" />
-                      {/* reflective sheen that slides with the cursor (plain alpha, no blend mode) */}
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-0"
-                        style={{
-                          backgroundImage:
-                            'linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.22) 47%, rgb(255 255 255 / 0.04) 53%, transparent 65%)',
-                          backgroundSize: '250% 100%',
-                          backgroundPosition: 'var(--sheen) 0',
-                        }}
-                      />
-                      <div aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-white/20 ring-inset" />
-                    </div>
-                    {/* mirror reflection on the platform: a flipped, faded copy (cheaper than box-reflect) */}
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute top-full left-0 mt-1.5 h-2/5 w-full overflow-hidden rounded-[1.75rem] opacity-25"
-                      style={{
-                        transform: 'scaleY(-1)',
-                        maskImage: 'linear-gradient(to top, black, transparent 70%)',
-                        WebkitMaskImage: 'linear-gradient(to top, black, transparent 70%)',
-                      }}
-                    >
-                      <img src={w.image} alt="" draggable="false" className="absolute bottom-0 h-[250%] w-full object-cover" />
-                    </div>
-                  </div>
-                )
-              })}
-            </div>
-          </div>
-
-          <p className="absolute bottom-2 left-1/2 flex -translate-x-1/2 items-center gap-2 font-mono text-[10px] tracking-[0.25em] text-muted uppercase md:hidden">
-            <MousePointer2 size={12} /> Drag the ring
-          </p>
-        </div>
       </div>
+
+      <p className="pointer-events-none absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 font-mono text-[10px] tracking-[0.25em] text-muted uppercase md:hidden">
+        <MousePointer2 size={12} /> Drag the ring
+      </p>
 
       {/* Category tabs: equal widths, pushed left; the active line fills over 7 s (pauses with the timer) */}
       <div role="tablist" className="absolute bottom-6 left-5 z-10 hidden md:left-8 md:flex">

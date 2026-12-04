@@ -22,12 +22,12 @@ export const wheelItems = [
     desc: 'Quiet when you want it. Detail when you need it.',
   },
   {
-    slug: 'smartwatches', label: 'Smartwatches', color: '#66ff99', image: image('smartwatches'),
+    slug: 'smartwatches', label: 'Smartwatches', color: '#6dbd73', image: image('smartwatches'),
     headline: [[['sans', 'Time,']], [['serif', 're-imagined']]],
     desc: 'Health sensors and notifications, on your wrist.',
   },
   {
-    slug: 'tablets', label: 'Tablets', color: '#ffa6e7', image: image('tablets'),
+    slug: 'tablets', label: 'Tablets', color: '#d180bb', image: image('tablets'),
     headline: [[['sans', 'Canvas meets']], [['serif', 'compute']]],
     desc: 'A sketchbook, a studio and a second screen',
   },
