@@ -65,7 +65,7 @@ export default function Departments() {
             Six aisles. <span className="font-drama font-normal tracking-normal italic">Nothing</span> filler.
           </h2>
         </div>
-        <p className="max-w-xs text-sm text-ink-muted md:text-right">
+        <p className="max-w-xs text-sm text-ink-muted">
           Pick a department to see every device we stock in it, with live prices and stock.
         </p>
       </div>

@@ -46,9 +46,9 @@ export default function CursorFollower() {
       <div
         ref={ringRef}
         data-explore="false"
-        className="group absolute top-0 left-0 grid h-9 w-9 place-items-center rounded-full border border-accent opacity-0 transition-[width,height,background-color,opacity] duration-300 ease-[var(--ease-smooth)] data-[explore=true]:h-16 data-[explore=true]:w-16 data-[explore=true]:bg-accent"
+        className="group absolute top-0 left-0 grid h-9 w-9 place-items-center rounded-full border border-accent opacity-0 transition-[width,height,background-color,opacity] duration-300 ease-[var(--ease-smooth)] data-[explore=true]:h-20 data-[explore=true]:w-20 data-[explore=true]:bg-accent"
       >
-        <span className="font-mono text-[9px] font-medium tracking-wider text-white uppercase opacity-0 transition-opacity duration-200 group-data-[explore=true]:opacity-100">
+        <span className="font-mono text-[10px] font-medium tracking-wider text-white uppercase opacity-0 transition-opacity duration-200 group-data-[explore=true]:opacity-100">
           Explore
         </span>
       </div>

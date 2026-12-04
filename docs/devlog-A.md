@@ -8,3 +8,4 @@ One line per push: `HH:MM | stage | what changed | problem hit (if any)`
 11:46 | S3 | Diff pass: hero now timed (7 s per category, tab progress line) instead of scroll-pinned; bigger headline, full-width layout (smaller left margin), square logo, manifesto weight matches hero | had assumed scroll-driven from first description
 11:56 | S3 | Cursor: replaced blue arrow with dot + chasing ring follower (rAF lerp), native cursor kept | photo showed the follower, misread as a blue arrow
 11:58 | S2 | Departments bento section (6 category cards, counts, icons), cursor EXPLORE state over cards, MagSafe image for accessories | none
+12:01 | S3 | Diff: EXPLORE circle 64->80px; departments description left-aligned in the right column | none
