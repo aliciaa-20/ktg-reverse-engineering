@@ -59,7 +59,7 @@ Sealed & genuine · Express by default · 7-day replacement · Humans on call ("
 "—— AUTHORISED PARTNERS" · right: "Tap a brand to filter the catalogue". Slow marquee of huge outlined brand names (Sony, Dell, Apple, Samsung…) separated by accent dots; hovered brand fills solid black; click → /shop?brand=x.
 
 ## 9. Customers
-Left: "—— CUSTOMERS" + names with initial avatars (Priya Mehta, Arjun Sharma, Rahul Verma); active = black avatar/text. Right: accent ” mark, big quote, "—— Name  BOUGHT …". Hover/click swaps the quote (fade).
+Left: "—— CUSTOMERS" + names with initial avatars (Priya Mehta, Arjun Sharma, Rahul Verma); active = black avatar/text. Right: small outlined "99" quote icon (accent), big quote, "—— Name  BOUGHT …". Hover/click swaps the quote (fade).
 
 ## Navbar scroll behaviour
 Hides while scrolling down; reappears as a white bar when scrolling up; dark/transparent at the very top.
