@@ -30,7 +30,7 @@ Divider line between paragraph and stats; vertical dividers between each metric.
 
 ## 4. Departments (light) — order vs manifesto: TODO(spec)
 "—— THE DEPARTMENTS" (tiny, accent) · "Six aisles. *Nothing* filler." · right: "Pick a department to see every device we stock in it, with live prices and stock."
-Bento: Smartphones big on the left; Laptops + Headphones stacked on its right (together = smartphones height); Smartwatches, Tablets, Accessories equal row below.
+Bento (cards ~15% taller than first pass): Smartphones big on the left; Laptops + Headphones stacked on its right (together = smartphones height); Smartwatches, Tablets, Accessories equal row below.
 Card: photo, dark bottom fade, icon top-left, number top-right, "N DEVICES" mono + bold name; big card has round arrow button. Counts 4/2/5/2/3/7. Links to category page.
 Cursor ring grows into filled #5e61ff "EXPLORE" circle over these cards only.
 Cards are holo cards: gentle tilt (≤5°), foil tinted with each category's hero colour + glare following the pointer.
@@ -38,7 +38,7 @@ Cards are holo cards: gentle tilt (≤5°), foil tinted with each category's her
 ## 5. The edit (light)
 "—— THE EDIT" · "What people are *actually* buying" · tab pills top right: Editor's picks / Trending / Just landed (active = black).
 4 equal product cards: image with wishlist heart top-right; brand (mono), rating ★ (reviews), name, price + struck MRP; black "+" bottom-right expands to "Add" on hover.
-Centred CTA "See all <tab>" with black arrow circle. Trending = Galaxy Z Fold 6, Sony WF-1000XM5, Apple Watch Series 10, Bose QC45.
+Centred CTA "See all <tab>" with black circle, arrow pointing top-right. Card hover: lifts with shadow, tilts with the pointer, image crossfades to a second shot with slight zoom-out. Trending = Galaxy Z Fold 6, Sony WF-1000XM5, Apple Watch Series 10, Bose QC45.
 
 ## 6. Spotlight (dark)
 "—— SPOTLIGHT" · "Built to be *held.*" (held in lavender serif italic) · bottom-left: "The devices our team reaches for first. Scroll to move through them — each opens with full specs and live stock."

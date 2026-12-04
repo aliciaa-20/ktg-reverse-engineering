@@ -1,10 +1,9 @@
-import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import { categoryIcons as icons } from '../data/categoryIcons.js'
 import { categories } from '../data/products.js'
 import SectionLabel from './SectionLabel.jsx'
-import { stepSpring, atRest, frameDt } from '../lib/spring.js'
+import useTilt from '../lib/useTilt.js'
 import { wheelItems } from '../data/heroWheel.js'
 
 // each department's holo tint = its hero colour
@@ -13,68 +12,20 @@ const tint = Object.fromEntries(wheelItems.map((w) => [w.slug, w.color]))
 // Bento: smartphones big on the left (2 rows); laptops + headphones stacked on its right;
 // smartwatches, tablets, accessories as three equal cards below.
 const layout = {
-  smartphones: 'md:col-span-7 md:row-span-2 min-h-80',
-  laptops: 'md:col-span-5 min-h-48',
-  headphones: 'md:col-span-5 min-h-48',
-  smartwatches: 'md:col-span-4 min-h-56',
-  tablets: 'md:col-span-4 min-h-56',
-  accessories: 'md:col-span-4 min-h-56',
+  smartphones: 'md:col-span-7 md:row-span-2 min-h-[23rem]',
+  laptops: 'md:col-span-5 min-h-56',
+  headphones: 'md:col-span-5 min-h-56',
+  smartwatches: 'md:col-span-4 min-h-64',
+  tablets: 'md:col-span-4 min-h-64',
+  accessories: 'md:col-span-4 min-h-64',
 }
 
 const TILT = 5 // max degrees: a gentle holo tilt
 
-// Holo tilt toward the pointer, on springs so it eases in and settles back flat on leave.
-// The foil/glare position is set from the pointer directly (CSS vars).
-function useHoloTilt() {
-  const ref = useRef(null)
-  const st = useRef({ rx: { x: 0, v: 0 }, ry: { x: 0, v: 0 }, tx: 0, ty: 0, raf: 0, last: 0 })
-
-  useEffect(() => () => cancelAnimationFrame(st.current.raf), [])
-
-  const frame = (now) => {
-    const s = st.current
-    const dt = frameDt(now, s.last || now)
-    s.last = now
-    stepSpring(s.rx, s.tx, dt, 0.4, 1)
-    stepSpring(s.ry, s.ty, dt, 0.4, 1)
-    ref.current.style.transform = `perspective(1000px) rotateX(${s.rx.x.toFixed(2)}deg) rotateY(${s.ry.x.toFixed(2)}deg)`
-    if (atRest(s.rx, s.tx) && atRest(s.ry, s.ty)) {
-      s.raf = 0
-      return
-    }
-    s.raf = requestAnimationFrame(frame)
-  }
-  const kick = () => {
-    const s = st.current
-    if (!s.raf) {
-      s.last = 0
-      s.raf = requestAnimationFrame(frame)
-    }
-  }
-
-  const onPointerMove = (e) => {
-    const el = ref.current
-    const r = el.getBoundingClientRect()
-    const x = (e.clientX - r.left) / r.width
-    const y = (e.clientY - r.top) / r.height
-    el.style.setProperty('--px', `${x * 100}%`)
-    el.style.setProperty('--py', `${y * 100}%`)
-    st.current.tx = (0.5 - y) * TILT
-    st.current.ty = (x - 0.5) * TILT
-    kick()
-  }
-  const onPointerLeave = () => {
-    st.current.tx = 0
-    st.current.ty = 0
-    kick()
-  }
-  return { ref, onPointerMove, onPointerLeave }
-}
-
 function DepartmentCard({ c, index }) {
   const Icon = icons[c.slug]
   const big = c.slug === 'smartphones'
-  const holo = useHoloTilt()
+  const holo = useTilt({ max: TILT })
   return (
     <Link
       ref={holo.ref}

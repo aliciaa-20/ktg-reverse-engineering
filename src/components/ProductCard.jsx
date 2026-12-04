@@ -2,13 +2,17 @@ import { useState } from 'react'
 import { Heart, Plus, Check, Star } from 'lucide-react'
 import { useShop } from '../store/ShopContext.jsx'
 import { formatPrice } from '../data/products.js'
+import useTilt from '../lib/useTilt.js'
 
 // Product tile: image with wishlist heart; brand, rating, name, price (+ struck MRP);
 // black "+" button that widens to "Add" on hover and adds to the bag.
+// Hover: the image card lifts with a shadow, tilts with the pointer, and crossfades
+// to a second shot of the product with a slight zoom-out.
 export default function ProductCard({ product: p }) {
   const { wishlist, toggleWishlist, addToBag } = useShop()
   const [added, setAdded] = useState(false)
   const liked = wishlist.includes(p.id)
+  const tilt = useTilt({ max: 6, lift: 8 })
 
   const add = () => {
     addToBag(p.id)
@@ -18,13 +22,28 @@ export default function ProductCard({ product: p }) {
 
   return (
     <article className="group/card flex flex-col">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-card bg-black/5">
+      <div
+        ref={tilt.ref}
+        onPointerMove={tilt.onPointerMove}
+        onPointerLeave={tilt.onPointerLeave}
+        className="relative aspect-[4/5] overflow-hidden rounded-card bg-black/5 shadow-[0_0_0_rgb(0_0_0_/_0)] transition-shadow duration-300 group-hover/card:shadow-[0_24px_40px_-16px_rgb(11_11_15_/_0.35)]"
+      >
         <img
           src={p.image}
           alt={p.name}
           loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-smooth)] group-hover/card:scale-[1.03]"
+          className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-500 ease-[var(--ease-smooth)] ${
+            p.image2 ? 'group-hover/card:opacity-0' : 'group-hover/card:scale-[1.03]'
+          }`}
         />
+        {p.image2 && (
+          <img
+            src={p.image2}
+            alt=""
+            loading="lazy"
+            className="absolute inset-0 h-full w-full scale-110 object-cover opacity-0 transition-[opacity,transform] duration-500 ease-[var(--ease-smooth)] group-hover/card:scale-100 group-hover/card:opacity-100"
+          />
+        )}
         <button
           aria-label={liked ? 'Remove from wishlist' : 'Add to wishlist'}
           aria-pressed={liked}
@@ -49,7 +68,10 @@ export default function ProductCard({ product: p }) {
       <div className="mt-3 flex items-end justify-between">
         <div>
           <p className="text-lg font-semibold tracking-tight text-ink">{formatPrice(p.price)}</p>
-          {p.mrp > p.price && <p className="text-xs text-ink-muted line-through">{formatPrice(p.mrp)}</p>}
+          {/* MRP line always reserved so prices and buttons align across cards */}
+          <p className={`text-xs text-ink-muted line-through ${p.mrp > p.price ? '' : 'invisible'}`} aria-hidden={p.mrp <= p.price}>
+            {formatPrice(p.mrp)}
+          </p>
         </div>
         <button
           onClick={add}

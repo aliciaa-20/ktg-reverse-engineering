@@ -18,3 +18,4 @@ One line per push: `HH:MM | stage | what changed | problem hit (if any)`
 13:08 | S2 | Launch offer section: dark card, live countdown, copy NEXORA10 code, Start shopping; SectionLabel light tone | none
 13:15 | S3 | Diff: Spotlight cards enlarged to reference size, intro column scrolls with the strip, liquid-glass category pill, bottom progress bar | none
 13:25 | S2 | Launch offer restyled (navy gradient, rolling digits, divider), perks row, partners marquee, testimonials, auto-hiding light navbar | none
+13:35 | S3 | Departments ~15% taller; Edit cards lift/tilt/shadow and swap to a second image; up-right CTA arrow; shared useTilt hook; aligned price rows | cards without MRP misaligned the add buttons; reserved the MRP line

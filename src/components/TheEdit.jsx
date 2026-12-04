@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { byTag } from '../data/products.js'
 import SectionLabel from './SectionLabel.jsx'
 import ProductCard from './ProductCard.jsx'
@@ -58,7 +58,7 @@ export default function TheEdit() {
           >
             {tab.cta}
             <span className="grid h-8 w-8 place-items-center rounded-full bg-ink text-white">
-              <ArrowRight size={15} />
+              <ArrowUpRight size={15} />
             </span>
           </Link>
         </Magnet>

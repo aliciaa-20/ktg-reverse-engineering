@@ -15,30 +15,31 @@ export const categories = [
 export const pcImage = img('photo-1593640408182-31c70c8268f5')
 
 // tags: 'editors' (Editor's picks), 'trending', 'new' (Just landed). mrp = struck-through price.
+// image2 = alternate shot shown on hover (TODO(spec): real second photos of the same product)
 export const products = [
-  { id: 'galaxy-z-fold-6', brand: 'Samsung', name: 'Samsung Galaxy Z Fold 6', category: 'smartphones', price: 164999, mrp: 176999, rating: 4.7, reviews: 214, tags: ['trending'], image: img('photo-1610945265064-0e34e5519bbf') },
-  { id: 'iphone-16-pro', brand: 'Apple', name: 'iPhone 16 Pro', category: 'smartphones', price: 119900, mrp: 129900, rating: 4.8, reviews: 1204, tags: ['editors'], image: img('photo-1592750475338-74b7b21085ab') },
-  { id: 'pixel-9', brand: 'Google', name: 'Google Pixel 9', category: 'smartphones', price: 74999, mrp: 79999, rating: 4.6, reviews: 388, tags: ['new'], image: img('photo-1511707171634-5f897ff02aa9') },
+  { id: 'galaxy-z-fold-6', brand: 'Samsung', name: 'Samsung Galaxy Z Fold 6', category: 'smartphones', price: 164999, mrp: 176999, rating: 4.7, reviews: 214, tags: ['trending'], image: img('photo-1610945265064-0e34e5519bbf'), image2: img('photo-1511707171634-5f897ff02aa9') },
+  { id: 'iphone-16-pro', brand: 'Apple', name: 'iPhone 16 Pro', category: 'smartphones', price: 119900, mrp: 129900, rating: 4.8, reviews: 1204, tags: ['editors'], image: img('photo-1592750475338-74b7b21085ab'), image2: img('photo-1727093493864-0bcbd16c7e6d') },
+  { id: 'pixel-9', brand: 'Google', name: 'Google Pixel 9', category: 'smartphones', price: 74999, mrp: 79999, rating: 4.6, reviews: 388, tags: ['new'], image: img('photo-1511707171634-5f897ff02aa9'), image2: img('photo-1610945265064-0e34e5519bbf') },
   { id: 'oneplus-13', brand: 'OnePlus', name: 'OnePlus 13', category: 'smartphones', price: 69999, mrp: 72999, rating: 4.5, reviews: 642, tags: [], image: img('photo-1588058365815-c96ac30ee30f') },
 
   { id: 'iphone-16-pro-max', brand: 'Apple', name: 'iPhone 16 Pro Max', category: 'smartphones', price: 134900, mrp: 144900, rating: 4.8, reviews: 1630, tags: ['spotlight'], specs: ['Apple A18 Pro', '6.9" Super Retina XDR OLED, 120Hz', '8GB'], image: img('photo-1727093493864-0bcbd16c7e6d') },
 
   { id: 'macbook-pro-16', brand: 'Apple', name: 'MacBook Pro 16"', category: 'laptops', price: 299900, mrp: 309900, rating: 4.9, reviews: 402, tags: ['spotlight'], specs: ['Apple M4 Max', '16.2" Liquid Retina XDR, 120Hz', '36GB'], image: img('photo-1611186871348-b1ce696e52c9') },
-  { id: 'macbook-air-m3', brand: 'Apple', name: 'MacBook Air 13" M3', category: 'laptops', price: 114900, mrp: 119900, rating: 4.8, reviews: 932, tags: ['new'], image: img('photo-1517336714731-489689fd1ca8') },
+  { id: 'macbook-air-m3', brand: 'Apple', name: 'MacBook Air 13" M3', category: 'laptops', price: 114900, mrp: 119900, rating: 4.8, reviews: 932, tags: ['new'], image: img('photo-1517336714731-489689fd1ca8'), image2: img('photo-1611186871348-b1ce696e52c9') },
   { id: 'xps-14', brand: 'Dell', name: 'Dell XPS 14', category: 'laptops', price: 169990, mrp: 184990, rating: 4.5, reviews: 121, tags: [], image: img('photo-1496181133206-80ce9b88a853') },
 
-  { id: 'sony-wf-1000xm5', brand: 'Sony', name: 'Sony WF-1000XM5 TWS', category: 'headphones', price: 23990, mrp: 29990, rating: 4.8, reviews: 1013, tags: ['trending'], image: img('photo-1606220945770-b5b6c2c55bf1') },
+  { id: 'sony-wf-1000xm5', brand: 'Sony', name: 'Sony WF-1000XM5 TWS', category: 'headphones', price: 23990, mrp: 29990, rating: 4.8, reviews: 1013, tags: ['trending'], image: img('photo-1606220945770-b5b6c2c55bf1'), image2: img('photo-1600294037681-c80b4cb5b434') },
   { id: 'sony-wh-1000xm5', brand: 'Sony', name: 'Sony WH-1000XM5', category: 'headphones', price: 29990, mrp: 34990, rating: 4.7, reviews: 2310, tags: ['spotlight'], specs: ['30h battery', 'Adaptive ANC', 'LDAC Hi-Res'], image: img('photo-1505740420928-5e560c06d30e') },
-  { id: 'airpods-pro-2', brand: 'Apple', name: 'AirPods Pro (2nd gen)', category: 'headphones', price: 24900, mrp: 26900, rating: 4.7, reviews: 3120, tags: ['new'], image: img('photo-1600294037681-c80b4cb5b434') },
+  { id: 'airpods-pro-2', brand: 'Apple', name: 'AirPods Pro (2nd gen)', category: 'headphones', price: 24900, mrp: 26900, rating: 4.7, reviews: 3120, tags: ['new'], image: img('photo-1600294037681-c80b4cb5b434'), image2: img('photo-1606220945770-b5b6c2c55bf1') },
   { id: 'marshall-major-v', brand: 'Marshall', name: 'Marshall Major V', category: 'headphones', price: 14999, mrp: 16999, rating: 4.4, reviews: 287, tags: [], image: img('photo-1484704849700-f032a568e944') },
 
-  { id: 'apple-watch-s10', brand: 'Apple', name: 'Apple Watch Series 10', category: 'smartwatches', price: 45900, mrp: 49900, rating: 4.8, reviews: 940, tags: ['trending', 'spotlight'], specs: ['S10 SiP', '46mm Always-On OLED', 'ECG + SpO2'], image: img('photo-1546868871-7041f2a55e12') },
-  { id: 'bose-qc45', brand: 'Bose', name: 'Bose QuietComfort 45', category: 'headphones', price: 32990, mrp: 35900, rating: 4.6, reviews: 1192, tags: ['trending'], image: img('photo-1546435770-a3e426bf472b') },
-  { id: 'apple-watch-ultra-2', brand: 'Apple', name: 'Apple Watch Ultra 2', category: 'smartwatches', price: 89900, mrp: 89900, rating: 4.9, reviews: 410, tags: ['editors'], image: img('photo-1579586337278-3befd40fd17a') },
+  { id: 'apple-watch-s10', brand: 'Apple', name: 'Apple Watch Series 10', category: 'smartwatches', price: 45900, mrp: 49900, rating: 4.8, reviews: 940, tags: ['trending', 'spotlight'], specs: ['S10 SiP', '46mm Always-On OLED', 'ECG + SpO2'], image: img('photo-1546868871-7041f2a55e12'), image2: img('photo-1579586337278-3befd40fd17a') },
+  { id: 'bose-qc45', brand: 'Bose', name: 'Bose QuietComfort 45', category: 'headphones', price: 32990, mrp: 35900, rating: 4.6, reviews: 1192, tags: ['trending'], image: img('photo-1546435770-a3e426bf472b'), image2: img('photo-1484704849700-f032a568e944') },
+  { id: 'apple-watch-ultra-2', brand: 'Apple', name: 'Apple Watch Ultra 2', category: 'smartwatches', price: 89900, mrp: 89900, rating: 4.9, reviews: 410, tags: ['editors'], image: img('photo-1579586337278-3befd40fd17a'), image2: img('photo-1546868871-7041f2a55e12') },
 
-  { id: 'ipad-pro-m4', brand: 'Apple', name: 'iPad Pro 11" M4', category: 'tablets', price: 99900, mrp: 99900, rating: 4.9, reviews: 512, tags: ['editors', 'spotlight'], specs: ['Apple M4', '11" Ultra Retina XDR, 120Hz', '8GB'], image: img('photo-1561154464-82e9adf32764') },
-  { id: 'galaxy-tab-s9', brand: 'Samsung', name: 'Samsung Galaxy Tab S9', category: 'tablets', price: 72999, mrp: 83999, rating: 4.6, reviews: 356, tags: ['editors'], image: img('photo-1544244015-0df4b3ffc6b0') },
-  { id: 'ipad-air-m2', brand: 'Apple', name: 'iPad Air 11" M2', category: 'tablets', price: 59900, mrp: 59900, rating: 4.7, reviews: 620, tags: ['new'], image: img('photo-1561154464-82e9adf32764') },
+  { id: 'ipad-pro-m4', brand: 'Apple', name: 'iPad Pro 11" M4', category: 'tablets', price: 99900, mrp: 99900, rating: 4.9, reviews: 512, tags: ['editors', 'spotlight'], specs: ['Apple M4', '11" Ultra Retina XDR, 120Hz', '8GB'], image: img('photo-1561154464-82e9adf32764'), image2: img('photo-1544244015-0df4b3ffc6b0') },
+  { id: 'galaxy-tab-s9', brand: 'Samsung', name: 'Samsung Galaxy Tab S9', category: 'tablets', price: 72999, mrp: 83999, rating: 4.6, reviews: 356, tags: ['editors'], image: img('photo-1544244015-0df4b3ffc6b0'), image2: img('photo-1561154464-82e9adf32764') },
+  { id: 'ipad-air-m2', brand: 'Apple', name: 'iPad Air 11" M2', category: 'tablets', price: 59900, mrp: 59900, rating: 4.7, reviews: 620, tags: ['new'], image: img('photo-1561154464-82e9adf32764'), image2: img('photo-1544244015-0df4b3ffc6b0') },
 
   // TODO(spec): "Sony LED" from the describer, assumed to be a Sony BRAVIA Mini LED TV
   { id: 'sony-bravia-7', brand: 'Sony', name: 'Sony BRAVIA 7 Mini LED', category: 'tv', price: 179990, mrp: 219900, rating: 4.7, reviews: 188, tags: ['spotlight'], specs: ['XR Processor', '55" 4K Mini LED, 120Hz', 'Google TV'], image: img('photo-1593359677879-a4bb92f829d1') },
