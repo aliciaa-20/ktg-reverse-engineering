@@ -35,6 +35,7 @@ Kept current by `/push-update`. Status: ✅ done · 🟡 partial · ❌ missing.
 | Footer | Newsletter email validation + success state | ✅ |
 | Home | Spotlight: pinned horizontal carousel driven by scroll (forward down, back up); swipeable on mobile | ✅ |
 | All | Glowing gradient scroll-progress line at top of window | ✅ |
+| Home | Launch offer: live countdown, copy-to-clipboard code with confirmation | ✅ |
 | Navbar | Shop mega menu on hover (category list + live preview card, navbar turns white); "/" focuses search | ✅ |
 | Home | Scroll prompt line animates top → bottom | ✅ |
 | Home | Hero camera tilts to top-down view on scroll; ring + particles parallax with cursor | ✅ |

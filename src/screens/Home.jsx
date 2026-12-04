@@ -4,6 +4,7 @@ import Manifesto from '../components/Manifesto.jsx'
 import Departments from '../components/Departments.jsx'
 import TheEdit from '../components/TheEdit.jsx'
 import Spotlight from '../components/Spotlight.jsx'
+import LaunchOffer from '../components/LaunchOffer.jsx'
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
       <Departments />
       <TheEdit />
       <Spotlight />
+      <LaunchOffer />
       {/* TODO(spec): remaining home sections between the manifesto and the footer */}
     </>
   )

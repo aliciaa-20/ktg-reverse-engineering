@@ -45,7 +45,11 @@ Centred CTA "See all <tab>" with black arrow circle. Trending = Galaxy Z Fold 6,
 6 equal tall cards: iPhone 16 Pro Max, MacBook Pro 16", iPad Pro, Sony LED (TODO(spec): assumed BRAVIA Mini LED TV), Sony WH-1000XM5, Apple Watch Series 10.
 Card: number, category pill, brand, name, spec chips, price, round white arrow. Section pins; scrolling down slides cards forward 1→6, up slides back.
 
-## 7+. Further sections: TODO(spec)
+## 7. Launch offer (light section, dark rounded card)
+"—— NEXORA LAUNCH SPECIAL" · "10% off" / "*your first device.*" (lavender serif italic) · "Get 10% off on your first order. Minimum order ₹5,000."
+Code chip "NEXORA10" with copy button · "Start shopping →". Right: "OFFER CLOSES IN" countdown boxes DAYS / HRS / MIN / SEC (37 · 03 · 22 · 32 at capture), ticking.
+
+## 8+. Further sections: TODO(spec)
 
 ## Footer (dark)
 "One email a week." / "Only when it's worth it." (serif italic grey) + email field with round submit + caption.
