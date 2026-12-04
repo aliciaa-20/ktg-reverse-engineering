@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom'
 import AnnouncementBar from './AnnouncementBar.jsx'
 import Navbar from './Navbar.jsx'
 import Footer from './Footer.jsx'
+import CursorFollower from './CursorFollower.jsx'
 
 export default function Layout() {
   const { pathname } = useLocation()
@@ -10,6 +11,7 @@ export default function Layout() {
 
   return (
     <div className="flex min-h-screen flex-col">
+      <CursorFollower />
       <AnnouncementBar />
       <Navbar />
       <main className="flex-1">

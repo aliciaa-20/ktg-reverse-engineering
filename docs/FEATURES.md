@@ -18,7 +18,7 @@ Kept current by `/push-update`. Status: ✅ done · 🟡 partial · ❌ missing.
 | Navbar: logo, Shop dropdown, links, search with "/" shortcut, wishlist/bag badges, sign in, sticky blur, mobile menu | all | ✅ |
 | Footer: newsletter with validation, contact, 3 link columns, gradient wordmark | all | ✅ |
 | Bag + wishlist store | all | ✅ |
-| Custom blue arrow cursor | all | ✅ |
+| In-site cursor: dot follows pointer, outer ring chases it (#5e61ff), native cursor kept | all | ✅ |
 
 ## Interactions
 | Screen | Interaction | Status |

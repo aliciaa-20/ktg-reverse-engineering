@@ -5,7 +5,7 @@ Route: `/` · Owner: A · Priority: 1 · Source: describer notes + 4 phone photo
 ## Global
 Dark site (#07070a) with a starfield; announcement bar "• Welcome to NEXORA — UI Reverse Engineering Challenge. Good luck!" (mono, dismissible ×).
 Navbar: rounded-square N logo + "nexora", Shop ▾ (dropdown), New In, PC Builder, Offers · right: search "Search devices, brands..." with "/" key hint, wishlist, bag (blue count badge), white "Sign in" pill.
-Cursor: small blue (#5e61ff) arrow.
+Cursor: native pointer + in-site follower: small filled dot glued to the pointer, outer circle that chases it (#5e61ff).
 
 ## 1. Hero: 3D ring (auto-advances every 7 s; drag / tabs; NOT scroll-driven)
 - Round platform seen from ~30° above, glowing edge in the item colour; portrait product cards stand upright on it; front card active with border in item colour.
