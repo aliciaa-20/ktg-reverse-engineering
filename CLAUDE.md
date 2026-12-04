@@ -66,8 +66,9 @@ Our workflow:
 - `/push-update`: build check, update the submission files, commit, push.
 - `/final-submit`: screenshots, REPORT.md + PDF, submission checklist.
 
-Design skills (`frontend-design` plugin, `ui-ux-pro-max`, `unslop`, `apple-design`): **the spec always wins.** We score on matching the reference, not on good taste. These skills want to pick their own palettes, fonts, copy and motion; never let them change anything the describer described. Use them only to fill gaps the spec leaves open:
+Design skills (`frontend-design` plugin, `ui-ux-pro-max`, `unslop`, `apple-design`, `transitions-dev`, `transitions-polish`): **the spec always wins.** We score on matching the reference, not on good taste. These skills want to pick their own palettes, fonts, copy and motion; never let them change anything the describer described. Use them only to fill gaps the spec leaves open:
 - hover/focus/press states, transitions and modal/drawer motion that the describer could only roughly describe (`apple-design`, `ui-ux-pro-max --stack react`)
+- `transitions-dev`: the first choice when the describer reports a dropdown, modal, accordion, toast, tabs, tooltip or toggle animating. Pick the recipe that matches what they saw, then adjust its timing to their description ("slow fade", "snappy")
 - the inferred mobile layout when zoom isn't allowed (`ui-ux-pro-max`)
 - a polish pass on code quality and consistent spacing in our own components (`frontend-design`)
 - `unslop`: only for its spacing and alignment checks on our code. Never its colour, type, copy or visual passes, and **never** its `snapshot.mjs` (it fetches a live site; pointing it at the reference breaks the event rules).
