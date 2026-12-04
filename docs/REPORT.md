@@ -40,7 +40,7 @@ A complete, working recreation of the Nexora storefront, scored here against eac
 | Home sections | 11: hero ring, perks marquee, Why Nexora, Departments, The Edit, Spotlight, Launch offer, perks row, Authorised partners, Customers, footer |
 | Components | 26 reusable components, 3 motion helpers (`spring.js`, `useTilt.js`, `motion.js`), 5 data modules (catalogue, hero items, category icons, PC parts, deals) |
 | Interactions | 42 working interactions plus 1 partial, each listed in `docs/FEATURES.md` |
-| Verified | 12 page views × 3 widths (1280 / 768 / 375): 0 console errors, 0 horizontal overflow, 0 broken images, 41 of 41 internal links resolve |
+| Verified | 12 page views × 3 widths (1280 / 768 / 375): 0 console errors, 0 horizontal overflow, 0 failed asset loads, 41 of 41 internal links resolve |
 
 ## 1. Technologies and tools
 
@@ -148,7 +148,7 @@ Every push was logged with its time, stage, change and any problem hit (`docs/de
 ![Departments](report/home-departments.png)
 
 - A bento grid of six categories, each showing its product count.
-- On hover the image zooms and the card tilts, with a holographic sheen in that category's colour.
+- On hover the card zooms in and tilts, with a holographic sheen in that category's colour.
 - The cursor becomes an **EXPLORE** circle.
 
 **The Edit.**
@@ -156,7 +156,7 @@ Every push was logged with its time, stage, change and any problem hit (`docs/de
 ![The Edit](report/home-edit.png)
 
 - Tabs switch between Editor's picks, Trending and Just landed, and the CTA text changes with them.
-- Each product card shows a wishlist heart, rating, price, MRP and discount.
+- Each product card shows the brand, a wishlist heart, the rating with its review count, the price and the struck-through MRP.
 - On hover the whole card turns white, lifts and wobbles with the pointer, and crossfades to a second product view with a zoom-out.
 - "+" expands into "Add" and updates the bag count in the navbar. The cursor reads **VIEW**.
 
@@ -197,8 +197,9 @@ Every push was logged with its time, stage, change and any problem hit (`docs/de
 
 - One catalogue page serves every entry point: all products, each category, New In, each brand and each search. The filters live in the URL, so every view can be linked and the browser back button works.
 - Category and brand filters apply instantly. Price range and minimum rating apply on "Apply Filters", and Reset clears everything.
-- Products can be sorted by newest, price or rating, and searched within the page.
-- 12 products per page, with Previous / page numbers / Next.
+- Products can be sorted by newest, price (both directions) or rating, and searched within the page. The navbar search opens this page with the search filled in.
+- White product cards with a NEW badge on new arrivals; the whole card opens the product page.
+- 12 products per page, with Previous / page numbers / Next shown only when there is more than one page.
 
 ![Laptops category](report/shop-category.png)
 
@@ -207,8 +208,9 @@ Every push was logged with its time, stage, change and any problem hit (`docs/de
 ![Product detail](report/product.png)
 
 - Product gallery with thumbnails and a toggle to an interactive 3D view.
-- Colour and storage options, with quantity limited by stock.
-- Estimated delivery date, Add to Cart, Buy Now (straight to the cart) and wishlist.
+- Breadcrumb (Home › Products › category › product), star rating with review count, price with struck-through MRP and a "+ 18% GST at checkout" note.
+- Colour and storage options, with quantity limited by stock and an "In Stock" badge.
+- Estimated delivery date, Add to Cart, Buy Now (straight to the cart), wishlist, and Express Shipping / 1 Year Warranty / Easy Returns tiles.
 - Technical Specifications and Customer Reviews tabs, plus "You may also like" from the same category.
 
 ### PC Builder
@@ -234,16 +236,17 @@ Every push was logged with its time, stage, change and any problem hit (`docs/de
 
 ![Offers](report/offers.png)
 
-- **Offers:** promo cards, each with a Copy Code button and a "Copied!" state.
+- **Offers:** two promo cards (NEXORA10 and FLAT2000) with their minimum order, each with a Copy Code button and a "Copied!" state.
 
 ![Cart](report/cart.png)
 
 - **Cart:**
-  - quantity steppers and remove buttons
+  - one row per product, colour and variant (or PC build), with quantity steppers, a remove button and "Hold again"
   - promo codes: NEXORA10 (10% off, minimum ₹5,000) and FLAT2000 (₹2,000 off, minimum ₹50,000)
   - subtotal, bundle saving, free shipping, 18% GST and the total payable
   - checkout sends signed-out users to sign in and back; signed-in users get a simulated order confirmation
-- **Wishlist:** saved products, kept in browser storage.
+  - an empty state with an Explore Catalogue button
+- **Wishlist:** signed-out visitors are asked to sign in; signed-in users see their saved products in a grid. The bag, wishlist and account are kept in browser storage.
 
 ![Sign in](report/login.png)
 
@@ -251,7 +254,7 @@ Every push was logged with its time, stage, change and any problem hit (`docs/de
   - a demo account or any registered account, with an error on a wrong password
   - registration with field validation
   - a Forgot Password dialog
-  - once signed in, the user's name shows in the navbar
+  - once signed in, the user's name shows in the navbar; clicking it signs out
 
 ### Shared across every page
 
@@ -259,8 +262,8 @@ Every push was logged with its time, stage, change and any problem hit (`docs/de
 - **Navbar:**
   - logo whose accent fill slides up on hover
   - Shop mega-menu that grows from its trigger, with category icons in each category's colour and a live preview card
-  - search, focused with the "/" key
-  - live wishlist and bag counts
+  - search, focused with the "/" key; Enter opens the catalogue with that search
+  - wishlist and bag icons with live counts that open their pages, and a Sign in button that turns blue on hover
   - hides on scroll down and returns as a light bar on scroll up
 - **Scroll progress:** a glowing gradient line at the top of the window.
 - **Cursor:** an in-site dot with a chasing ring. The native cursor stays.
@@ -274,12 +277,13 @@ Every push was logged with its time, stage, change and any problem hit (`docs/de
 | Card focus | Blur steps by distance from the front, with a CSS fade so filters are not recomputed every frame |
 | Camera | Scroll position drives the tilt from 6° to 58°; cursor parallax uses frame-rate-independent easing |
 | Holo / product tilt | Pointer-driven spring tilt. Product cards use an underdamped spring (damping 0.55), so they wobble playfully |
-| Press feedback | Buttons scale to 0.97 the moment they are pressed; big cards sink to 0.98 on a spring and recover on release |
+| Press feedback | Every button, chip and stepper scales down slightly (0.9–0.98, by size) the moment it is pressed; big cards sink to 0.98 on a spring and recover on release |
 | Magnetic buttons | Pulled toward the cursor within a radius; spring return |
 | Spotlight | GSAP ScrollTrigger pin plus scrubbed horizontal translation; responsive set-up with `matchMedia` |
 | Countdown | Each digit is a vertical strip of 0–9 that rolls with a slight overshoot |
 | Marquees | Pure CSS transforms; the partners row pauses on hover |
 | Mega-menu | Scales from its trigger's corner; opens slower than it closes |
+| Logo | An accent fill slides up from the bottom of the N tile on hover and back down on leave |
 
 ## 6. React Bits components
 
@@ -349,7 +353,7 @@ src/
 | Code quality | 5% | One component per file, tokens, data-driven, reusable hooks, clean effects | Section 8 |
 
 **Automated audit (production build):**
-- **Errors and layout:** every page view loaded at 1280, 768 and 375 px and scrolled to the bottom, with 0 console errors, 0 horizontal overflow and 0 broken images.
+- **Errors and layout:** every page view loaded at 1280, 768 and 375 px and scrolled to the bottom, with 0 console errors, 0 horizontal overflow and 0 failed asset loads.
 - **Links:** all 41 internal links resolve to real pages.
 - **Interactions:** tested with scripted pointer input, including card press springs, ring drag, tab switching, the marquee pause on hover, the mobile menu and add to cart.
 
@@ -363,7 +367,8 @@ src/
 | A blank screen in development | Traced to an effect returning `window.scrollTo`'s result as its cleanup; fixed and re-tested on every route |
 | The Spotlight pin distance collapsed to zero | A `1fr` grid column grew to the track's width; fixed with `minmax(0, 1fr)` and restructured so the intro moves with the cards |
 | Keeping a custom PC build valid | Every part carries its specs (socket, memory type, size, wattage, length); each choice is checked only against parts already picked, clashing parts are dimmed with the reason, and checkout stays locked until all eight parts fit together |
-| Three.js doubled the bundle | Lazy-loaded the 3D model only on the PC Builder page |; the scene redraws only while something moves
+| Category links that felt like separate pages | Moved every filter into the address query of one catalogue page, so switching category keeps the scroll position and search text and never reloads the page |
+| Three.js doubled the bundle | Lazy-loaded the 3D model only on the PC Builder page; the scene redraws only while something moves |
 | A hover pause on the partners marquee did nothing | An inline `animation` shorthand reset the play state; moved the animation into a class |
 | The dev server served a stale stylesheet | Verified every change on a fresh production build |
 | Hosting deploy limits during the event | Added a build-skip rule for documentation-only commits and batched deployments |
