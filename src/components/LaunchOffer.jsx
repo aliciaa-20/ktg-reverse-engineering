@@ -23,6 +23,22 @@ function useCountdown(deadline) {
   ]
 }
 
+// Slot-machine digit: a 0-9 strip that rolls to the current value
+function Digit({ d }) {
+  return (
+    <span className="relative inline-block h-[1em] w-[0.62em] overflow-hidden">
+      <span
+        className="absolute inset-x-0 top-0 flex flex-col transition-transform duration-700 ease-[cubic-bezier(0.34,1.36,0.64,1)]"
+        style={{ transform: `translateY(${-d * 10}%)` }}
+      >
+        {Array.from({ length: 10 }, (_, n) => (
+          <span key={n} className="block h-[1em] text-center leading-none">{n}</span>
+        ))}
+      </span>
+    </span>
+  )
+}
+
 function CopyCode() {
   const [copied, setCopied] = useState(false)
   const copy = async () => {
@@ -41,8 +57,8 @@ function CopyCode() {
       className="flex items-center gap-3 rounded-full border border-white/15 bg-white/5 py-1.5 pr-1.5 pl-4 font-mono text-sm tracking-[0.2em] text-white transition-transform duration-100 active:scale-[0.97]"
     >
       {CODE}
-      <span className="grid h-7 w-7 place-items-center rounded-full bg-white/10">
-        {copied ? <Check size={13} className="text-emerald-400" /> : <Copy size={13} />}
+      <span className="grid h-7 w-7 place-items-center rounded-full bg-white text-ink">
+        {copied ? <Check size={13} className="text-emerald-600" /> : <Copy size={13} />}
       </span>
     </button>
   )
@@ -53,19 +69,19 @@ export default function LaunchOffer() {
 
   return (
     <section className="bg-paper px-5 py-16 md:px-8 md:py-24">
-      <div className="relative overflow-hidden rounded-[2rem] bg-ink px-6 py-10 text-white md:px-12 md:py-14">
-        {/* soft accent glow */}
-        <div aria-hidden="true" className="pointer-events-none absolute -top-32 -left-24 h-80 w-80 rounded-full bg-accent/25 blur-3xl" />
-
-        <div className="relative flex flex-col justify-between gap-10 md:flex-row md:items-start">
+      <div
+        className="relative overflow-hidden rounded-[2.25rem] px-6 py-14 text-white md:px-16 md:py-24"
+        style={{ backgroundImage: 'linear-gradient(105deg, #050507 0%, #080a1c 40%, #121758 74%, #252b8c 100%)' }}
+      >
+        <div className="relative flex flex-col justify-between gap-12 md:flex-row md:items-stretch">
           <div>
             <SectionLabel tone="light">Nexora launch special</SectionLabel>
-            <h2 className="mt-5 text-5xl leading-[0.95] font-semibold tracking-tightest md:text-7xl">
+            <h2 className="mt-6 text-6xl leading-[0.92] font-semibold tracking-tightest md:text-8xl">
               10% off
-              <span className="block font-drama font-normal tracking-normal text-[#b3b5ff] italic">your first device.</span>
+              <span className="block font-drama font-normal tracking-normal text-[#c9caff] italic">your first device.</span>
             </h2>
-            <p className="mt-5 text-sm text-white/60">Get 10% off on your first order. Minimum order ₹5,000.</p>
-            <div className="mt-6 flex flex-wrap items-center gap-5">
+            <p className="mt-6 text-sm text-white/65 md:text-base">Get 10% off on your first order. Minimum order ₹5,000.</p>
+            <div className="mt-8 flex flex-wrap items-center gap-6">
               <CopyCode />
               <Magnet>
                 <Link to="/shop" className="group flex items-center gap-2 text-sm font-medium text-white">
@@ -76,15 +92,22 @@ export default function LaunchOffer() {
             </div>
           </div>
 
-          <div>
+          <div className="md:border-l md:border-white/10 md:pl-12">
             <p className="font-mono text-[10px] tracking-[0.2em] text-white/50 uppercase">Offer closes in</p>
-            <div className="mt-3 flex gap-3" role="timer" aria-live="off">
-              {parts.map((p) => (
-                <div key={p.label} className="min-w-16 rounded-2xl border border-white/10 bg-white/5 px-3 py-3 text-center">
-                  <p className="text-3xl font-semibold tracking-tight tabular-nums md:text-4xl">{String(p.value).padStart(2, '0')}</p>
-                  <p className="mt-1 font-mono text-[9px] tracking-[0.2em] text-white/50 uppercase">{p.label}</p>
-                </div>
-              ))}
+            <div className="mt-5 flex gap-8 md:gap-12" role="timer" aria-live="off">
+              {parts.map((p) => {
+                const v = String(p.value).padStart(2, '0')
+                return (
+                  <div key={p.label} className="text-center">
+                    <p className="flex text-5xl font-semibold tracking-tight tabular-nums md:text-7xl" aria-label={`${v} ${p.label}`}>
+                      {[...v].map((ch, i) => (
+                        <Digit key={i} d={Number(ch)} />
+                      ))}
+                    </p>
+                    <p className="mt-3 font-mono text-[10px] tracking-[0.2em] text-white/45 uppercase">{p.label}</p>
+                  </div>
+                )
+              })}
             </div>
           </div>
         </div>

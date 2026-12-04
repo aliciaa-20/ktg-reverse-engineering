@@ -17,3 +17,4 @@ One line per push: `HH:MM | stage | what changed | problem hit (if any)`
 13:05 | S2 | Spotlight section (pinned scroll-driven horizontal carousel, 6 flagship cards with specs), glowing gradient scroll-progress bar, gradient footer line | grid 1fr column took the track's min-content width and collapsed the left column, which also made the pin distance 0; fixed with minmax(0,1fr)
 13:08 | S2 | Launch offer section: dark card, live countdown, copy NEXORA10 code, Start shopping; SectionLabel light tone | none
 13:15 | S3 | Diff: Spotlight cards enlarged to reference size, intro column scrolls with the strip, liquid-glass category pill, bottom progress bar | none
+13:25 | S2 | Launch offer restyled (navy gradient, rolling digits, divider), perks row, partners marquee, testimonials, auto-hiding light navbar | none

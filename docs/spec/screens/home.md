@@ -45,11 +45,24 @@ Centred CTA "See all <tab>" with black arrow circle. Trending = Galaxy Z Fold 6,
 6 equal tall cards: iPhone 16 Pro Max, MacBook Pro 16", iPad Pro, Sony LED (TODO(spec): assumed BRAVIA Mini LED TV), Sony WH-1000XM5, Apple Watch Series 10.
 Cards large (~36vw × 64vh). Card: number, liquid-glass category pill, brand, name, spec chips, price, round white arrow. Section pins; the whole strip (intro column + cards) slides left as you scroll down, back on scroll up; progress bar along the bottom.
 
-## 7. Launch offer (light section, dark rounded card)
-"—— NEXORA LAUNCH SPECIAL" · "10% off" / "*your first device.*" (lavender serif italic) · "Get 10% off on your first order. Minimum order ₹5,000."
-Code chip "NEXORA10" with copy button · "Start shopping →". Right: "OFFER CLOSES IN" countdown boxes DAYS / HRS / MIN / SEC (37 · 03 · 22 · 32 at capture), ticking.
+## 7. Launch offer (light section, big dark card)
+Card gradient black → navy-indigo (left → right). "—— NEXORA LAUNCH SPECIAL" · "10% off" / "*your first device.*" (lavender serif italic) · "Get 10% off on your first order. Minimum order ₹5,000."
+Code chip "NEXORA10" with white round copy button · "Start shopping →". Right (thin divider on its left): "OFFER CLOSES IN" + big digits DAYS / HRS / MIN / SEC without boxes; digits roll like a slot machine as they tick.
 
-## 8+. Further sections: TODO(spec)
+### 7b. Perks row
+Bordered rounded row of 4 cells (icon circle, title, text); hovered cell turns white and its icon fills accent:
+Sealed & genuine · Express by default · 7-day replacement · Humans on call ("Real specialists, 24/7, who can tell you which model to skip.")
+
+## 8. Authorised partners
+"—— AUTHORISED PARTNERS" · right: "Tap a brand to filter the catalogue". Slow marquee of huge outlined brand names (Sony, Dell, Apple, Samsung…) separated by accent dots; hovered brand fills solid black; click → /shop?brand=x.
+
+## 9. Customers
+Left: "—— CUSTOMERS" + names with initial avatars (Priya Mehta, Arjun Sharma, Rahul Verma); active = black avatar/text. Right: accent ” mark, big quote, "—— Name  BOUGHT …". Hover/click swaps the quote (fade).
+
+## Navbar scroll behaviour
+Hides while scrolling down; reappears as a white bar when scrolling up; dark/transparent at the very top.
+
+## 10+. Further sections: none known (footer follows)
 
 ## Footer (dark)
 "One email a week." / "Only when it's worth it." (serif italic grey) + email field with round submit + caption.

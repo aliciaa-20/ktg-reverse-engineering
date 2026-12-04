@@ -32,11 +32,26 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const [shopOpen, setShopOpen] = useState(false)
-  const linkClass = makeLinkClass(shopOpen)
+  const [hidden, setHidden] = useState(false)
+  // light (white) bar when the Shop menu is open or once the page is scrolled
+  const light = shopOpen || scrolled
+  const linkClass = makeLinkClass(light)
   const searchRef = useRef(null)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20)
+    // hide while scrolling down, reappear (light) as soon as the user scrolls up
+    let lastY = window.scrollY
+    let raf = 0
+    const onScroll = () => {
+      if (raf) return
+      raf = requestAnimationFrame(() => {
+        raf = 0
+        const y = window.scrollY
+        setScrolled(y > 20)
+        if (Math.abs(y - lastY) > 4) setHidden(y > lastY && y > 120)
+        lastY = y
+      })
+    }
     // "/" focuses the search, as the kbd hint suggests
     const onKey = (e) => {
       if (e.key === '/' && document.activeElement !== searchRef.current) {
@@ -48,6 +63,7 @@ export default function Navbar() {
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('keydown', onKey)
     return () => {
+      cancelAnimationFrame(raf)
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('keydown', onKey)
     }
@@ -55,17 +71,19 @@ export default function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-40 transition-[background-color,border-color,color] duration-300 ${
+      className={`sticky top-0 z-40 transition-[background-color,border-color,color,transform] duration-300 ease-[var(--ease-smooth)] ${
+        hidden && !shopOpen && !open ? '-translate-y-full' : 'translate-y-0'
+      } ${
         shopOpen
           ? 'border-b border-black/5 bg-white text-ink'
-          : scrolled
-            ? 'border-b border-line bg-bg/85 text-text backdrop-blur-md'
+          : light
+            ? 'border-b border-black/5 bg-white/85 text-ink backdrop-blur-md'
             : 'border-b border-transparent text-text'
       }`}
     >
       <nav className="flex h-16 items-center justify-between gap-6 px-5 md:px-8">
         <div className="flex items-center gap-8">
-          <Logo light={shopOpen} />
+          <Logo light={light} />
           <div className="hidden items-center gap-6 md:flex">
             <ShopMenu open={shopOpen} setOpen={setShopOpen} linkClass={linkClass} />
             {links.map((l) => (
@@ -79,7 +97,7 @@ export default function Navbar() {
         <div className="flex items-center gap-2">
           <label
             className={`hidden w-80 items-center gap-2 rounded-full border px-4 py-2 lg:flex ${
-              shopOpen ? 'border-black/10 bg-paper' : 'border-line bg-white/[0.04]'
+              light ? 'border-black/10 bg-paper' : 'border-line bg-white/[0.04]'
             }`}
           >
             <Search size={15} className="text-muted" />
@@ -100,7 +118,7 @@ export default function Navbar() {
             <Badge n={bag.length} />
           </button>
           <Magnet padding={40} strength={7} className="ml-1 hidden sm:inline-block">
-            <button className={`rounded-full px-4 py-1.5 text-[13px] font-medium ${shopOpen ? 'bg-ink text-white' : 'bg-text text-bg'} transition-transform active:scale-95`}>
+            <button className={`rounded-full px-4 py-1.5 text-[13px] font-medium ${light ? 'bg-ink text-white' : 'bg-text text-bg'} transition-transform active:scale-95`}>
               Sign in
             </button>
           </Magnet>

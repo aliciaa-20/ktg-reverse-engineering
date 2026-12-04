@@ -35,7 +35,11 @@ Kept current by `/push-update`. Status: ✅ done · 🟡 partial · ❌ missing.
 | Footer | Newsletter email validation + success state | ✅ |
 | Home | Spotlight: pinned horizontal strip driven by scroll (intro + cards move together), bottom progress bar, liquid-glass pills; swipeable on mobile | ✅ |
 | All | Glowing gradient scroll-progress line at top of window | ✅ |
-| Home | Launch offer: live countdown, copy-to-clipboard code with confirmation | ✅ |
+| Home | Launch offer: slot-machine rolling countdown, copy-to-clipboard code with confirmation | ✅ |
+| Home | Perks row with hover states | ✅ |
+| Home | Authorised partners marquee: outlined brands fill on hover, pause on hover, click filters shop | ✅ |
+| Home | Customer testimonials: hover/click a name to swap the quote | ✅ |
+| Navbar | Hides on scroll down, returns as a white bar on scroll up | ✅ |
 | Navbar | Shop mega menu on hover (category list + live preview card, navbar turns white); "/" focuses search | ✅ |
 | Home | Scroll prompt line animates top → bottom | ✅ |
 | Home | Hero camera tilts to top-down view on scroll; ring + particles parallax with cursor | ✅ |
