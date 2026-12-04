@@ -47,7 +47,7 @@ Nexora is a full e-commerce storefront for smartphones, laptops, headphones, sma
 | **Git + GitHub** | Version control across two development laptops, rebase-before-push workflow |
 | **Claude Code** | AI pair programmer for implementation, refactoring, debugging and automated verification |
 | **Design skills** (`apple-design`, `frontend-design`, `ui-ux-pro-max`, `transitions-dev`) | Motion principles (interruptible springs, momentum, anchored menus), interaction states, accessibility and responsive patterns |
-| **React Bits** | Interaction patterns re-implemented in-house (section 6) |
+| **[React Bits](https://reactbits.dev/)** | Interaction patterns re-implemented in-house (section 6, with links) |
 
 ## 2. Design system
 
@@ -269,14 +269,14 @@ Every push was logged with its time, stage, change and any problem hit (`docs/de
 
 These components follow React Bits patterns. We re-implemented each one in-house, so they use our design tokens and stay light:
 
-| React Bits component | Where it is used |
+| React Bits component (link) | Where it is used |
 |---|---|
-| **Magnet** | Hero CTA, Sign in, newsletter submit and section CTAs drift toward the cursor and spring back |
-| **Circular Carousel** | Hero: six product cards on a 3D ring set left of centre, so cards orbit behind the headline; only the front card stays in focus |
-| **Reflective Card** | Hero cards: a sheen that follows the cursor, plus mirror reflections on the platform |
-| **Particles** | Hero background: a depth-layered particle field with cursor parallax |
-| **Holo Card** | Department cards (category-tinted sheen) and product cards (pointer wobble, without the rainbow glare) |
-| **Footer (outlined wordmark)** | Outlined "nexora" wordmark in the hero, and the gradient wordmark in the footer |
+| **[Magnet](https://reactbits.dev/c/animations/magnet)** | Hero CTA, Sign in, newsletter submit and section CTAs drift toward the cursor and spring back |
+| **[Circular Carousel](https://reactbits.dev/c/components/circular-carousel)** | Hero: six product cards on a 3D ring set left of centre, so cards orbit behind the headline; only the front card stays in focus |
+| **[Reflective Card](https://reactbits.dev/c/components/reflective-card)** | Hero cards: a sheen that follows the cursor, plus mirror reflections on the platform |
+| **[Particles](https://reactbits.dev/c/backgrounds/particles)** | Hero background: a depth-layered particle field with cursor parallax |
+| **[Holo Card](https://reactbits.dev/c/components/holo-card)** | Department cards (category-tinted sheen) and product cards (pointer wobble, without the rainbow glare) |
+| **[Footer (outlined wordmark)](https://pro.reactbits.dev/docs/blocks/footer/footer-8)** | Outlined "nexora" wordmark in the hero, and the gradient wordmark in the footer |
 
 ## 7. Responsiveness and accessibility
 
