@@ -58,6 +58,7 @@ docs/devlog-A.md, devlog-B.md   one line per push, per laptop
 ## Git workflow
 - `git pull --rebase` before starting work and before every push.
 - Push only through `/push-update`. It builds, updates FEATURES.md, the devlog and README, then pushes.
+- **Netlify deploys cost credits** (the first team ran out after ~20 deploys). Batch work: push about every 15 minutes, not after every small fix. Doc-only pushes are skipped by the `ignore` rule in `netlify.toml`.
 - At the freeze (2:20) Dev A runs `/final-submit`.
 
 ## Skills
