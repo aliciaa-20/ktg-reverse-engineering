@@ -52,7 +52,7 @@ Card gradient black → navy-indigo (left → right). "—— NEXORA LAUNCH SPEC
 Code chip "NEXORA10" with white round copy button · "Start shopping →". Right (thin divider on its left, vertically centred): "OFFER CLOSES IN" + big digits DAYS / HRS / MIN / SEC without boxes; digits roll like a slot machine as they tick.
 
 ### 7b. Perks row
-Bordered rounded row of 4 cells (icon circle, title, text); hovered cell turns white, its icon fills accent and spins 360° clockwise (back anticlockwise on leave):
+Bordered rounded row of 4 cells (icon circle, title, text); hovering the card spins all four icons 360° clockwise (back anticlockwise on leave); the hovered cell turns white and its icon fills accent:
 Sealed & genuine · Express by default · 7-day replacement · Humans on call ("Real specialists, 24/7, who can tell you which model to skip.")
 
 ## 8. Authorised partners (generous top/bottom spacing, as for Customers)
