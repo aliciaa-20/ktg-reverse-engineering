@@ -20,3 +20,4 @@ One line per push: `HH:MM | stage | what changed | problem hit (if any)`
 13:25 | S2 | Launch offer restyled (navy gradient, rolling digits, divider), perks row, partners marquee, testimonials, auto-hiding light navbar | none
 13:35 | S3 | Departments ~15% taller; Edit cards lift/tilt/shadow and swap to a second image; up-right CTA arrow; shared useTilt hook; aligned price rows | cards without MRP misaligned the add buttons; reserved the MRP line
 13:36 | S3 | Cursor label generalised via data-cursor: VIEW on Edit cards, OPEN on Spotlight cards | none
+13:39 | S3 | Diff: Edit product tile is one white card (image + details + add) that lifts/tilts together; buttons opt out of the VIEW cursor | none

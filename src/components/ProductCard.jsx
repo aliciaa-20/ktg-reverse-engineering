@@ -21,14 +21,14 @@ export default function ProductCard({ product: p }) {
   }
 
   return (
-    <article className="group/card flex flex-col">
-      <div
-        ref={tilt.ref}
-        data-cursor="view"
-        onPointerMove={tilt.onPointerMove}
-        onPointerLeave={tilt.onPointerLeave}
-        className="relative aspect-[4/5] overflow-hidden rounded-card bg-black/5 shadow-[0_0_0_rgb(0_0_0_/_0)] transition-shadow duration-300 group-hover/card:shadow-[0_24px_40px_-16px_rgb(11_11_15_/_0.35)]"
-      >
+    <article
+      ref={tilt.ref}
+      data-cursor="view"
+      onPointerMove={tilt.onPointerMove}
+      onPointerLeave={tilt.onPointerLeave}
+      className="group/card flex flex-col rounded-card border border-black/5 bg-white p-3 shadow-[0_0_0_rgb(0_0_0_/_0)] transition-shadow duration-300 hover:shadow-[0_28px_48px_-18px_rgb(11_11_15_/_0.35)]"
+    >
+      <div className="relative aspect-[4/5] overflow-hidden rounded-[1.1rem] bg-black/5">
         <img
           src={p.image}
           alt={p.name}
@@ -46,6 +46,7 @@ export default function ProductCard({ product: p }) {
           />
         )}
         <button
+          data-cursor=""
           aria-label={liked ? 'Remove from wishlist' : 'Add to wishlist'}
           aria-pressed={liked}
           onClick={() => toggleWishlist(p.id)}
@@ -55,7 +56,7 @@ export default function ProductCard({ product: p }) {
         </button>
       </div>
 
-      <div className="mt-4 flex items-start justify-between gap-3">
+      <div className="mt-4 flex items-start justify-between gap-3 px-2">
         <div className="min-w-0">
           <p className="font-mono text-[10px] tracking-[0.2em] text-ink-muted uppercase">{p.brand}</p>
           <h3 className="mt-1 truncate text-[15px] font-medium text-ink">{p.name}</h3>
@@ -66,7 +67,7 @@ export default function ProductCard({ product: p }) {
         </p>
       </div>
 
-      <div className="mt-3 flex items-end justify-between">
+      <div className="mt-3 flex items-end justify-between px-2 pb-2">
         <div>
           <p className="text-lg font-semibold tracking-tight text-ink">{formatPrice(p.price)}</p>
           {/* MRP line always reserved so prices and buttons align across cards */}
@@ -75,6 +76,7 @@ export default function ProductCard({ product: p }) {
           </p>
         </div>
         <button
+          data-cursor=""
           onClick={add}
           aria-label={`Add ${p.name} to bag`}
           className="group/add flex h-9 items-center overflow-hidden rounded-full bg-ink px-2.5 text-sm font-medium text-white transition-[padding] duration-300 hover:px-4 active:scale-95"

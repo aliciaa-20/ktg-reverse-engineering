@@ -38,7 +38,7 @@ Cards are holo cards: gentle tilt (≤5°), foil tinted with each category's her
 ## 5. The edit (light)
 "—— THE EDIT" · "What people are *actually* buying" · tab pills top right: Editor's picks / Trending / Just landed (active = black).
 4 equal product cards: image with wishlist heart top-right; brand (mono), rating ★ (reviews), name, price + struck MRP; black "+" bottom-right expands to "Add" on hover.
-Centred CTA "See all <tab>" with black circle, arrow pointing top-right. Card hover: lifts with shadow, tilts with the pointer, image crossfades to a second shot with slight zoom-out. Trending = Galaxy Z Fold 6, Sony WF-1000XM5, Apple Watch Series 10, Bose QC45.
+Centred CTA "See all <tab>" with black circle, arrow pointing top-right. Each product is one white card (image + brand, rating, name, price, add button). Card hover: the whole card lifts with shadow, tilts with the pointer, cursor shows VIEW; image crossfades to a second shot with slight zoom-out. Trending = Galaxy Z Fold 6, Sony WF-1000XM5, Apple Watch Series 10, Bose QC45.
 
 ## 6. Spotlight (dark)
 "—— SPOTLIGHT" · "Built to be *held.*" (held in lavender serif italic) · bottom-left: "The devices our team reaches for first. Scroll to move through them — each opens with full specs and live stock."
