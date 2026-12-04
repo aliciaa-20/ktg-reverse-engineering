@@ -3,6 +3,7 @@
 Route: `/` · Owner: A · Priority: 1 · Source: describer notes + 4 phone photos
 
 ## Global
+Glowing scroll-progress line fixed at the top of the window, gradient #5E76FF → #B3B5FF (51%) → #FFC533 at 90°.
 Dark site (#07070a) with a starfield; announcement bar "• Welcome to NEXORA — UI Reverse Engineering Challenge. Good luck!" (mono, dismissible ×).
 Navbar: rounded-square N logo; Shop opens a light mega menu (CATEGORIES list with icon + name + one-line description; preview card of hovered category "0X / 06 · Name · Browse collection ↗"), navbar turns white while open; + "nexora", Shop ▾ (dropdown), New In, PC Builder, Offers · right: search "Search devices, brands..." with "/" key hint, wishlist, bag (blue count badge), white "Sign in" pill.
 Cursor: native pointer + in-site follower: small filled dot glued to the pointer, outer circle that chases it (#5e61ff).
@@ -39,7 +40,12 @@ Cards are holo cards: gentle tilt (≤5°), foil tinted with each category's her
 4 equal product cards: image with wishlist heart top-right; brand (mono), rating ★ (reviews), name, price + struck MRP; black "+" bottom-right expands to "Add" on hover.
 Centred CTA "See all <tab>" with black arrow circle. Trending = Galaxy Z Fold 6, Sony WF-1000XM5, Apple Watch Series 10, Bose QC45.
 
-## 6+. Further sections: TODO(spec)
+## 6. Spotlight (dark)
+"—— SPOTLIGHT" · "Built to be *held.*" (held in lavender serif italic) · bottom-left: "The devices our team reaches for first. Scroll to move through them — each opens with full specs and live stock."
+6 equal tall cards: iPhone 16 Pro Max, MacBook Pro 16", iPad Pro, Sony LED (TODO(spec): assumed BRAVIA Mini LED TV), Sony WH-1000XM5, Apple Watch Series 10.
+Card: number, category pill, brand, name, spec chips, price, round white arrow. Section pins; scrolling down slides cards forward 1→6, up slides back.
+
+## 7+. Further sections: TODO(spec)
 
 ## Footer (dark)
 "One email a week." / "Only when it's worth it." (serif italic grey) + email field with round submit + caption.

@@ -72,7 +72,7 @@ function Newsletter() {
 export default function Footer() {
   return (
     <footer className="relative overflow-hidden bg-bg text-text">
-      <div aria-hidden="true" className="h-px bg-gradient-to-r from-transparent via-accent to-transparent" />
+      <div aria-hidden="true" className="h-px bg-brand-gradient shadow-[0_0_14px_rgb(179_181_255_/_0.7)]" />
       <div className="px-5 pt-20 md:px-8">
         <div className="grid gap-10 border-b border-line pb-16 md:grid-cols-2">
           <div>

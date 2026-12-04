@@ -4,6 +4,7 @@ import AnnouncementBar from './AnnouncementBar.jsx'
 import Navbar from './Navbar.jsx'
 import Footer from './Footer.jsx'
 import CursorFollower from './CursorFollower.jsx'
+import ScrollProgress from './ScrollProgress.jsx'
 
 export default function Layout() {
   const { pathname } = useLocation()
@@ -11,6 +12,7 @@ export default function Layout() {
 
   return (
     <div className="flex min-h-screen flex-col">
+      <ScrollProgress />
       <CursorFollower />
       <AnnouncementBar />
       <Navbar />
