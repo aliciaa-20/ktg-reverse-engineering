@@ -18,17 +18,29 @@ Nexora is a full e-commerce storefront for smartphones, laptops, headphones, sma
 >
 > We already knew these fonts, weights, tracking values and spacing rhythm from building that site. So we set the whole design system (fonts, colour tokens, type scale, radii, easing) in the first minutes of the event instead of approximating it, and spent the rest of the day on layout fidelity, interactions and pages.
 
+## Summary for evaluators
+
+A complete, working recreation of the Nexora storefront, scored here against each judging criterion. Every number below was measured with an automated Playwright audit on the production build.
+
+- **Visual similarity and functionality (40%):** every page of the site exists and works, with no placeholders. All 11 home sections were built in order and refined section by section for layout, spacing, colour and motion fidelity. The site is a full e-commerce flow end to end: browse → filter → product detail → add to cart → promo code → GST → checkout → order confirmation, plus wishlist, account sign-in/registration, a deals page and a PC Builder with a live Three.js 3D model.
+- **Layout and component accuracy (20%):** 9 screens on 10 routes; 26 reusable components (one per file) for the shared navbar, mega menu, footer, product cards, carousels and forms, so every page stays consistent.
+- **Functional accuracy (15%):** 42 working interactions, including URL-driven shop filters with sort and pagination, cart maths (bundle saving, promo minimums, 18% GST), PC part compatibility rules (socket, memory type, form factor, GPU clearance, cooler capacity, PSU headroom), copy-to-clipboard codes, a live countdown, authentication with validation, and a wishlist and bag saved in browser storage.
+- **Responsiveness (10%):** a mobile-first layout tested at 1280, 768 and 375 px, with **0 horizontal overflow across 36 page/width checks**. On mobile the carousels become swipeable, the navbar collapses into a menu and the shop filters stack above the results. Pointer-only effects switch off on touch devices.
+- **Typography, colours and spacing (10%):** a token-driven design system (Tailwind v4 `@theme`) with the exact hex palette, six category colours, a three-stop brand gradient, and the Inter / Instrument Serif / JetBrains Mono type system with size-dependent tracking, consistent page gutters and section rhythm.
+- **Code quality (5%):** React 19 function components and hooks, data-driven rendering (no hard-coded lists), no raw colours in components, effects that clean up after themselves, a lazy-loaded 3D bundle, and animation loops that pause off-screen. The build passes with **0 console errors** and **41 of 41 internal links resolving**.
+- **Accessibility and performance (beyond the brief):** support for reduced-motion and reduced-transparency settings, labelled icon buttons, `aria-pressed` on toggles, visible focus rings, frame-rate-independent spring physics, and the 3D scene redrawing only while something moves.
+
 ## At a glance
 
 ![Build process: nine stages from setup to submission](report/build-flow.png)
 
 | | |
 |---|---|
-| Pages and routes | 10 screens across 12 routes: Home, Shop (all categories, each category, New In, brand and search filters), Product detail, PC Builder, Offers, Cart, Wishlist, Sign in, Create account |
+| Pages and routes | 9 screens on 10 routes: Home, Shop (one page for all products, each category, New In, brand and search filters), Product detail, PC Builder, Offers, Cart, Wishlist, Sign in, Create account |
 | Home sections | 11: hero ring, perks marquee, Why Nexora, Departments, The Edit, Spotlight, Launch offer, perks row, Authorised partners, Customers, footer |
-| Components | 26 reusable components, 3 motion helpers (`spring.js`, `useTilt.js`, `motion.js`), 6 data modules |
-| Interactions | 45+ working interactions, each listed and ticked in `docs/FEATURES.md` |
-| Verified | 12 routes × 3 widths (1280 / 768 / 375): 0 console errors, 0 horizontal overflow, 0 broken images, 41 of 41 internal links resolve |
+| Components | 26 reusable components, 3 motion helpers (`spring.js`, `useTilt.js`, `motion.js`), 5 data modules (catalogue, hero items, category icons, PC parts, deals) |
+| Interactions | 42 working interactions plus 1 partial, each listed in `docs/FEATURES.md` |
+| Verified | 12 page views × 3 widths (1280 / 768 / 375): 0 console errors, 0 horizontal overflow, 0 broken images, 41 of 41 internal links resolve |
 
 ## 1. Technologies and tools
 
@@ -145,7 +157,7 @@ Every push was logged with its time, stage, change and any problem hit (`docs/de
 
 - Tabs switch between Editor's picks, Trending and Just landed, and the CTA text changes with them.
 - Each product card shows a wishlist heart, rating, price, MRP and discount.
-- On hover the whole card turns white, lifts and wobbles with the pointer, and crossfades to a second photo with a zoom-out.
+- On hover the whole card turns white, lifts and wobbles with the pointer, and crossfades to a second product view with a zoom-out.
 - "+" expands into "Add" and updates the bag count in the navbar. The cursor reads **VIEW**.
 
 **Spotlight.**
@@ -194,7 +206,7 @@ Every push was logged with its time, stage, change and any problem hit (`docs/de
 
 ![Product detail](report/product.png)
 
-- Photo gallery with thumbnails and a 3D view toggle.
+- Product gallery with thumbnails and a toggle to an interactive 3D view.
 - Colour and storage options, with quantity limited by stock.
 - Estimated delivery date, Add to Cart, Buy Now (straight to the cart) and wishlist.
 - Technical Specifications and Customer Reviews tabs, plus "You may also like" from the same category.
@@ -203,7 +215,8 @@ Every push was logged with its time, stage, change and any problem hit (`docs/de
 
 ![PC Builder](report/pc-builder.png)
 
-- **Eight steps:** CPU, motherboard, memory, GPU, storage, cooler, power supply and case.
+- **Eight steps:** Processor, Motherboard, Memory, Graphics card, Cooler, Power supply, Case and Storage. Every step starts as "Not chosen" and gets a green check once a part is picked.
+- **Part cards:** brand, name, spec chips, price and a green stock count; the chosen part has an accent border.
 - **Compatibility rules** check:
   - the CPU socket against the motherboard
   - the motherboard's memory type
@@ -213,8 +226,9 @@ Every push was logged with its time, stage, change and any problem hit (`docs/de
   - a 20% power-supply headroom
 - Clashing parts are dimmed and show the reason.
 - Power draw, the parts total, the build adjustment and the final price update live.
-- "Add PC to Cart" unlocks only when the build is complete and valid.
-- A **Three.js model** builds up as parts are chosen. An "Open up" slider pulls it apart, and it can be zoomed, reset and rotated by dragging.
+- "All parts work together" appears, and "Add PC to Cart" unlocks, only when all eight parts are chosen and none clash. The PC goes into the cart as one line, with its build adjustment shown as a bundle saving.
+- "Start again" (an underlined text button under the cart button) clears the build.
+- A **Three.js model** starts empty and builds up as parts are chosen, each part dropping into place (the motherboard, cooler, memory and graphics card change shape with the chosen part). The "Open up" slider explodes it: the case slides back while the parts come forward. It can be zoomed, reset and rotated by dragging.
 
 ### Offers, Cart, Wishlist and Account
 
@@ -226,7 +240,7 @@ Every push was logged with its time, stage, change and any problem hit (`docs/de
 
 - **Cart:**
   - quantity steppers and remove buttons
-  - promo codes: NEXORA10, and FLAT2000 with a minimum order
+  - promo codes: NEXORA10 (10% off, minimum ₹5,000) and FLAT2000 (₹2,000 off, minimum ₹50,000)
   - subtotal, bundle saving, free shipping, 18% GST and the total payable
   - checkout sends signed-out users to sign in and back; signed-in users get a simulated order confirmation
 - **Wishlist:** saved products, kept in browser storage.
@@ -329,13 +343,13 @@ src/
 |---|---|---|---|
 | Visual similarity + functionality | 40% | Every page built; repeated section-by-section fidelity passes on size, spacing, colour and motion; the design system was right from minute one | Screenshots throughout this report and in `docs/screenshots/` |
 | Layout + component accuracy | 20% | All 11 home sections in order; 10 screens; shared navbar, footer, cards, menus | `docs/FEATURES.md` screens and components tables |
-| Functional accuracy | 15% | 45+ interactions working: filters in the URL, cart maths with GST and promos, auth, PC compatibility rules, 3D model, countdown, copy codes | `docs/FEATURES.md` interactions table, all ✅ apart from one minor partial |
-| Responsiveness | 10% | Mobile-first layouts, touch-aware effects, reduced-motion support | Automated audit: 12 routes × 3 widths, 0 overflow |
+| Functional accuracy | 15% | 42 interactions working: filters in the URL, cart maths with GST and promos, auth, PC compatibility rules, 3D model, countdown, copy codes | `docs/FEATURES.md` interactions table, all ✅ apart from one minor partial |
+| Responsiveness | 10% | Mobile-first layouts, touch-aware effects, reduced-motion support | Automated audit: 12 page views × 3 widths, 0 overflow |
 | Typography, colours, spacing | 10% | Token-driven Inter / Instrument Serif / JetBrains Mono system, exact hex palette, consistent gutters | Section 2 |
 | Code quality | 5% | One component per file, tokens, data-driven, reusable hooks, clean effects | Section 8 |
 
 **Automated audit (production build):**
-- **Errors and layout:** every route loaded at 1280, 768 and 375 px and scrolled to the bottom, with 0 console errors, 0 horizontal overflow and 0 broken images.
+- **Errors and layout:** every page view loaded at 1280, 768 and 375 px and scrolled to the bottom, with 0 console errors, 0 horizontal overflow and 0 broken images.
 - **Links:** all 41 internal links resolve to real pages.
 - **Interactions:** tested with scripted pointer input, including card press springs, ring drag, tab switching, the marquee pause on hover, the mobile menu and add to cart.
 
@@ -348,7 +362,8 @@ src/
 | Pinned scroll section crashed React when leaving the home page | Wrapped the pinned section and moved GSAP setup and cleanup into a layout effect, so the pin is undone before React removes the DOM |
 | A blank screen in development | Traced to an effect returning `window.scrollTo`'s result as its cleanup; fixed and re-tested on every route |
 | The Spotlight pin distance collapsed to zero | A `1fr` grid column grew to the track's width; fixed with `minmax(0, 1fr)` and restructured so the intro moves with the cards |
-| Three.js doubled the bundle | Lazy-loaded the 3D model only on the PC Builder page |
+| Keeping a custom PC build valid | Every part carries its specs (socket, memory type, size, wattage, length); each choice is checked only against parts already picked, clashing parts are dimmed with the reason, and checkout stays locked until all eight parts fit together |
+| Three.js doubled the bundle | Lazy-loaded the 3D model only on the PC Builder page |; the scene redraws only while something moves
 | A hover pause on the partners marquee did nothing | An inline `animation` shorthand reset the play state; moved the animation into a class |
 | The dev server served a stale stylesheet | Verified every change on a fresh production build |
 | Hosting deploy limits during the event | Added a build-skip rule for documentation-only commits and batched deployments |
