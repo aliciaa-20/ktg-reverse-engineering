@@ -6,7 +6,7 @@ export const categories = [
   { slug: 'smartphones', name: 'Smartphones', count: 4, image: img('photo-1511707171634-5f897ff02aa9') },
   { slug: 'laptops', name: 'Laptops', count: 2, image: img('photo-1496181133206-80ce9b88a853') },
   { slug: 'headphones', name: 'Headphones', count: 5, image: img('photo-1505740420928-5e560c06d30e') },
-  { slug: 'smartwatches', name: 'Smartwatches', count: 2, image: img('photo-1523275335684-37898b6baf30') },
+  { slug: 'smartwatches', name: 'Smartwatches', count: 2, image: img('photo-1546868871-7041f2a55e12') },
   { slug: 'tablets', name: 'Tablets', count: 3, image: img('photo-1544244015-0df4b3ffc6b0') },
   { slug: 'accessories', name: 'Accessories', count: 7, image: img('photo-1615526675159-e248c3021d3f') },
 ]
@@ -14,21 +14,37 @@ export const categories = [
 // Gaming PC photo, for the PC builder page
 export const pcImage = img('photo-1593640408182-31c70c8268f5')
 
-// isNew -> New in page; discount (%) -> Offers page
+// tags: 'editors' (Editor's picks), 'trending', 'new' (Just landed). mrp = struck-through price.
 export const products = [
-  { id: 'nx-phone-pro', name: 'Nexora Phone Pro', category: 'smartphones', price: 89999, discount: 10, isNew: true, image: img('photo-1511707171634-5f897ff02aa9') },
-  { id: 'nx-phone-lite', name: 'Nexora Phone Lite', category: 'smartphones', price: 34999, discount: 0, isNew: false, image: img('photo-1610945265064-0e34e5519bbf') },
-  { id: 'nx-book-14', name: 'NexBook Air 14', category: 'laptops', price: 99999, discount: 0, isNew: true, image: img('photo-1496181133206-80ce9b88a853') },
-  { id: 'nx-book-16', name: 'NexBook Pro 16', category: 'laptops', price: 189999, discount: 8, isNew: false, image: img('photo-1517336714731-489689fd1ca8') },
-  { id: 'nx-studio', name: 'Studio Over-Ear', category: 'headphones', price: 24999, discount: 15, isNew: false, image: img('photo-1505740420928-5e560c06d30e') },
-  { id: 'nx-studio-x', name: 'Studio X Wireless', category: 'headphones', price: 29999, discount: 0, isNew: true, image: img('photo-1546868871-7041f2a55e12') },
-  { id: 'nx-watch-s', name: 'Nexora Watch S', category: 'smartwatches', price: 29999, discount: 0, isNew: true, image: img('photo-1523275335684-37898b6baf30') },
-  { id: 'nx-watch-sport', name: 'Watch Sport', category: 'smartwatches', price: 19999, discount: 12, isNew: false, image: img('photo-1579586337278-3befd40fd17a') },
-  { id: 'nx-tab-11', name: 'NexTab 11', category: 'tablets', price: 54999, discount: 5, isNew: false, image: img('photo-1544244015-0df4b3ffc6b0') },
-  { id: 'nx-charger-65', name: '65W GaN Charger', category: 'accessories', price: 3499, discount: 20, isNew: false, image: img('photo-1583863788434-e58a36330cf0') },
-  { id: 'nx-cable-c', name: 'Braided USB-C Cable', category: 'accessories', price: 999, discount: 0, isNew: true, image: img('photo-1591488320449-011701bb6704') },
-  { id: 'nx-buds', name: 'NexBuds Pro', category: 'accessories', price: 12999, discount: 10, isNew: true, image: img('photo-1606220945770-b5b6c2c55bf1') },
+  { id: 'galaxy-z-fold-6', brand: 'Samsung', name: 'Samsung Galaxy Z Fold 6', category: 'smartphones', price: 164999, mrp: 176999, rating: 4.7, reviews: 214, tags: ['trending'], image: img('photo-1610945265064-0e34e5519bbf') },
+  { id: 'iphone-16-pro', brand: 'Apple', name: 'iPhone 16 Pro', category: 'smartphones', price: 119900, mrp: 129900, rating: 4.8, reviews: 1204, tags: ['editors'], image: img('photo-1592750475338-74b7b21085ab') },
+  { id: 'pixel-9', brand: 'Google', name: 'Google Pixel 9', category: 'smartphones', price: 74999, mrp: 79999, rating: 4.6, reviews: 388, tags: ['new'], image: img('photo-1511707171634-5f897ff02aa9') },
+  { id: 'oneplus-13', brand: 'OnePlus', name: 'OnePlus 13', category: 'smartphones', price: 69999, mrp: 72999, rating: 4.5, reviews: 642, tags: [], image: img('photo-1588058365815-c96ac30ee30f') },
+
+  { id: 'macbook-air-m3', brand: 'Apple', name: 'MacBook Air 13" M3', category: 'laptops', price: 114900, mrp: 119900, rating: 4.8, reviews: 932, tags: ['new'], image: img('photo-1517336714731-489689fd1ca8') },
+  { id: 'xps-14', brand: 'Dell', name: 'Dell XPS 14', category: 'laptops', price: 169990, mrp: 184990, rating: 4.5, reviews: 121, tags: [], image: img('photo-1496181133206-80ce9b88a853') },
+
+  { id: 'sony-wf-1000xm5', brand: 'Sony', name: 'Sony WF-1000XM5 TWS', category: 'headphones', price: 23990, mrp: 29990, rating: 4.8, reviews: 1013, tags: ['trending'], image: img('photo-1606220945770-b5b6c2c55bf1') },
+  { id: 'sony-wh-1000xm5', brand: 'Sony', name: 'Sony WH-1000XM5', category: 'headphones', price: 29990, mrp: 34990, rating: 4.7, reviews: 2310, tags: [], image: img('photo-1505740420928-5e560c06d30e') },
+  { id: 'airpods-pro-2', brand: 'Apple', name: 'AirPods Pro (2nd gen)', category: 'headphones', price: 24900, mrp: 26900, rating: 4.7, reviews: 3120, tags: ['new'], image: img('photo-1600294037681-c80b4cb5b434') },
+  { id: 'marshall-major-v', brand: 'Marshall', name: 'Marshall Major V', category: 'headphones', price: 14999, mrp: 16999, rating: 4.4, reviews: 287, tags: [], image: img('photo-1484704849700-f032a568e944') },
+
+  { id: 'apple-watch-s10', brand: 'Apple', name: 'Apple Watch Series 10', category: 'smartwatches', price: 45900, mrp: 49900, rating: 4.8, reviews: 940, tags: ['trending'], image: img('photo-1546868871-7041f2a55e12') },
+  { id: 'bose-qc45', brand: 'Bose', name: 'Bose QuietComfort 45', category: 'headphones', price: 32990, mrp: 35900, rating: 4.6, reviews: 1192, tags: ['trending'], image: img('photo-1546435770-a3e426bf472b') },
+  { id: 'apple-watch-ultra-2', brand: 'Apple', name: 'Apple Watch Ultra 2', category: 'smartwatches', price: 89900, mrp: 89900, rating: 4.9, reviews: 410, tags: ['editors'], image: img('photo-1579586337278-3befd40fd17a') },
+
+  { id: 'ipad-pro-m4', brand: 'Apple', name: 'iPad Pro 11" M4', category: 'tablets', price: 99900, mrp: 99900, rating: 4.9, reviews: 512, tags: ['editors'], image: img('photo-1561154464-82e9adf32764') },
+  { id: 'galaxy-tab-s9', brand: 'Samsung', name: 'Samsung Galaxy Tab S9', category: 'tablets', price: 72999, mrp: 83999, rating: 4.6, reviews: 356, tags: ['editors'], image: img('photo-1544244015-0df4b3ffc6b0') },
+  { id: 'ipad-air-m2', brand: 'Apple', name: 'iPad Air 11" M2', category: 'tablets', price: 59900, mrp: 59900, rating: 4.7, reviews: 620, tags: ['new'], image: img('photo-1561154464-82e9adf32764') },
+
+  { id: 'gan-65w', brand: 'Anker', name: 'Anker 65W GaN Charger', category: 'accessories', price: 3499, mrp: 4999, rating: 4.6, reviews: 1820, tags: [], image: img('photo-1583863788434-e58a36330cf0') },
+  { id: 'magsafe-charger', brand: 'Apple', name: 'MagSafe Charger', category: 'accessories', price: 4500, mrp: 4900, rating: 4.5, reviews: 930, tags: [], image: img('photo-1615526675159-e248c3021d3f') },
+  { id: 'usb-c-cable', brand: 'Belkin', name: 'Braided USB-C Cable 2m', category: 'accessories', price: 1299, mrp: 1799, rating: 4.4, reviews: 760, tags: [], image: img('photo-1591488320449-011701bb6704') },
+  { id: 'keychron-k2', brand: 'Keychron', name: 'Keychron K2 Keyboard', category: 'accessories', price: 8499, mrp: 9999, rating: 4.6, reviews: 412, tags: [], image: img('photo-1625948515291-69613efd103f') },
 ]
 
 export const formatPrice = (n) => '₹' + n.toLocaleString('en-IN')
-export const salePrice = (p) => Math.round(p.price * (1 - p.discount / 100))
+export const discountPct = (p) => Math.round((1 - p.price / p.mrp) * 100)
+export const byTag = (tag) => products.filter((p) => p.tags.includes(tag))
+export const byCategory = (slug) => products.filter((p) => p.category === slug)
+export const findProduct = (id) => products.find((p) => p.id === id)

@@ -19,6 +19,7 @@ Kept current by `/push-update`. Status: ✅ done · 🟡 partial · ❌ missing.
 | Footer: newsletter with validation, contact with icons, 3 link columns, gradient wordmark, copyright + back to top | all | ✅ |
 | Section label ("—— LABEL", accent) | home, footer | ✅ |
 | Bag + wishlist store | all | ✅ |
+| Product card (wishlist, rating, price + MRP, add to bag) | home, shop pages | ✅ |
 | In-site cursor: dot follows pointer, outer ring chases it (#5e61ff), native cursor kept | all | ✅ |
 
 ## Interactions
@@ -36,7 +37,8 @@ Kept current by `/push-update`. Status: ✅ done · 🟡 partial · ❌ missing.
 | Home | Hero camera tilts to top-down view on scroll; ring + particles parallax with cursor | ✅ |
 | Home | Reflective card sheen follows cursor; mirror reflections on platform | ✅ |
 | Home | Department cards: holo tilt, foil and glare follow pointer | ✅ |
-| All | Magnetic main buttons (hero CTA, Sign in, newsletter) | ✅ |
+| All | Magnetic main buttons (hero CTA, Sign in, newsletter, section CTAs) | ✅ |
+| Home | The Edit: tabs switch product sets + CTA text; wishlist hearts; "+" expands to Add and adds to bag (navbar count updates) | ✅ |
 | Footer | Back to top (smooth scroll) | ✅ |
 
 ## Known gaps

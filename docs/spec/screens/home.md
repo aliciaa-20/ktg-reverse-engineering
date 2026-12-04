@@ -34,7 +34,12 @@ Card: photo, dark bottom fade, icon top-left, number top-right, "N DEVICES" mono
 Cursor ring grows into filled #5e61ff "EXPLORE" circle over these cards only.
 Cards are holo cards: gentle tilt (≤5°), rainbow foil + glare following the pointer.
 
-## 5+. Further sections: TODO(spec)
+## 5. The edit (light)
+"—— THE EDIT" · "What people are *actually* buying" · tab pills top right: Editor's picks / Trending / Just landed (active = black).
+4 equal product cards: image with wishlist heart top-right; brand (mono), rating ★ (reviews), name, price + struck MRP; black "+" bottom-right expands to "Add" on hover.
+Centred CTA "See all <tab>" with black arrow circle. Trending = Galaxy Z Fold 6, Sony WF-1000XM5, Apple Watch Series 10, Bose QC45.
+
+## 6+. Further sections: TODO(spec)
 
 ## Footer (dark)
 "One email a week." / "Only when it's worth it." (serif italic grey) + email field with round submit + caption.

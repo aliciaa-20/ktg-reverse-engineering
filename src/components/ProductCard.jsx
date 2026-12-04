@@ -1,0 +1,67 @@
+import { useState } from 'react'
+import { Heart, Plus, Check, Star } from 'lucide-react'
+import { useShop } from '../store/ShopContext.jsx'
+import { formatPrice } from '../data/products.js'
+
+// Product tile: image with wishlist heart; brand, rating, name, price (+ struck MRP);
+// black "+" button that widens to "Add" on hover and adds to the bag.
+export default function ProductCard({ product: p }) {
+  const { wishlist, toggleWishlist, addToBag } = useShop()
+  const [added, setAdded] = useState(false)
+  const liked = wishlist.includes(p.id)
+
+  const add = () => {
+    addToBag(p.id)
+    setAdded(true)
+    setTimeout(() => setAdded(false), 1200)
+  }
+
+  return (
+    <article className="group/card flex flex-col">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-card bg-black/5">
+        <img
+          src={p.image}
+          alt={p.name}
+          loading="lazy"
+          className="h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-smooth)] group-hover/card:scale-[1.03]"
+        />
+        <button
+          aria-label={liked ? 'Remove from wishlist' : 'Add to wishlist'}
+          aria-pressed={liked}
+          onClick={() => toggleWishlist(p.id)}
+          className="absolute top-3 right-3 grid h-8 w-8 place-items-center rounded-full bg-white/90 text-ink shadow-sm backdrop-blur transition-transform active:scale-90"
+        >
+          <Heart size={15} className={liked ? 'fill-red-500 text-red-500' : ''} />
+        </button>
+      </div>
+
+      <div className="mt-4 flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className="font-mono text-[10px] tracking-[0.2em] text-ink-muted uppercase">{p.brand}</p>
+          <h3 className="mt-1 truncate text-[15px] font-medium text-ink">{p.name}</h3>
+        </div>
+        <p className="flex shrink-0 items-center gap-1 text-xs text-ink-muted">
+          <Star size={12} className="fill-amber-400 text-amber-400" /> {p.rating}
+          <span className="text-ink-muted/70">({p.reviews})</span>
+        </p>
+      </div>
+
+      <div className="mt-3 flex items-end justify-between">
+        <div>
+          <p className="text-lg font-semibold tracking-tight text-ink">{formatPrice(p.price)}</p>
+          {p.mrp > p.price && <p className="text-xs text-ink-muted line-through">{formatPrice(p.mrp)}</p>}
+        </div>
+        <button
+          onClick={add}
+          aria-label={`Add ${p.name} to bag`}
+          className="group/add flex h-9 items-center overflow-hidden rounded-full bg-ink px-2.5 text-sm font-medium text-white transition-[padding] duration-300 hover:px-4 active:scale-95"
+        >
+          {added ? <Check size={16} /> : <Plus size={16} />}
+          <span className="max-w-0 overflow-hidden whitespace-nowrap transition-[max-width,margin] duration-300 group-hover/add:ml-1.5 group-hover/add:max-w-12">
+            {added ? 'Added' : 'Add'}
+          </span>
+        </button>
+      </div>
+    </article>
+  )
+}
