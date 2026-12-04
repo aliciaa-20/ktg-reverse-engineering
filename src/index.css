@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+/*
+  Design tokens. Owner: Dev A. Source: docs/spec/01-tokens.md.
+  Every colour, font, radius and shadow used in components comes from here,
+  e.g. bg-primary, text-muted, font-heading, rounded-card.
+*/
+@theme {
+  --color-bg: #ffffff;
+  --color-surface: #f9fafb;
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-text: #111827;
+  --color-muted: #6b7280;
+  --color-border: #e5e7eb;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 0.75rem;
+  --shadow-card: 0 1px 3px rgb(0 0 0 / 0.08);
+}
+
+body {
+  @apply bg-bg text-text font-sans antialiased;
+}
