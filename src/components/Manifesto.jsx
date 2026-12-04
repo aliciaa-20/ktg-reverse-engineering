@@ -57,7 +57,7 @@ export default function Manifesto() {
           <span className="h-px w-8 bg-ink-muted" /> Why Nexora {/* TODO(spec): label text */}
         </p>
         <div>
-          <p className="manifesto-text text-3xl leading-[1.15] font-medium tracking-tight md:text-[2.6rem]">
+          <p className="manifesto-text text-3xl leading-[1.1] font-semibold tracking-tightest md:text-[2.75rem]">
             {text.split(' ').map((w, i) => (
               <span key={i} className="manifesto-word">{w} </span>
             ))}

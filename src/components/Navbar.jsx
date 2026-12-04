@@ -79,7 +79,7 @@ export default function Navbar() {
         scrolled ? 'border-b border-line bg-bg/70 backdrop-blur-xl' : 'border-b border-transparent'
       }`}
     >
-      <nav className="mx-auto flex h-16 max-w-[90rem] items-center justify-between gap-6 px-6">
+      <nav className="flex h-16 items-center justify-between gap-6 px-5 md:px-8">
         <div className="flex items-center gap-8">
           <Logo />
           <div className="hidden items-center gap-6 md:flex">

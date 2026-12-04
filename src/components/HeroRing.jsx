@@ -1,15 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, MousePointer2 } from 'lucide-react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { wheelItems } from '../data/heroWheel.js'
-
-gsap.registerPlugin(ScrollTrigger)
 
 const N = wheelItems.length
 const STEP = 360 / N
+const INTERVAL = 7000 // each category shows for 7 s
 const pad = (n) => String(n).padStart(2, '0')
+const mod = (a, n) => ((a % n) + n) % n
 
 // Deterministic starfield
 function useStars(count) {
@@ -22,7 +20,7 @@ function useStars(count) {
 
 function Headline({ lines }) {
   return (
-    <h1 className="text-5xl leading-[0.95] font-semibold tracking-tightest text-text md:text-7xl">
+    <h1 className="text-6xl leading-[0.95] font-semibold tracking-tightest text-text md:text-7xl xl:text-8xl">
       {lines.map((line, li) => (
         <span key={li} className="block">
           {line.map(([kind, text], si) =>
@@ -38,66 +36,49 @@ function Headline({ lines }) {
   )
 }
 
-// Pinned hero. A 3D ring (platform seen from ~30° above) carries upright portrait cards.
-// Scroll, drag or click a tab to turn it; the front card is the active item.
+// Hero: a 3D ring (platform seen from ~30° above) carrying upright portrait cards.
+// Advances one category every 7 s; drag the ring or click a tab to jump (the timer restarts).
 export default function HeroRing() {
-  const sectionRef = useRef(null)
-  const ringRef = useRef(null)
-  const cardRefs = useRef([])
-  const stRef = useRef(null)
-  const [active, setActive] = useState(0)
+  const [turn, setTurn] = useState(0) // unbounded, so the ring always spins forward
+  const [dragDeg, setDragDeg] = useState(0)
+  const drag = useRef(null)
   const stars = useStars(90)
 
+  const active = mod(turn, N)
+  const item = wheelItems[active]
+
+  // Auto-advance; restarts whenever the active item changes
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      stRef.current = ScrollTrigger.create({
-        trigger: sectionRef.current,
-        start: 'top top',
-        end: `+=${(N - 1) * 80}%`,
-        pin: true,
-        scrub: 0.8,
-        snap: { snapTo: 1 / (N - 1), duration: { min: 0.2, max: 0.5 }, ease: 'power2.inOut' },
-        onUpdate: (self) => {
-          const pos = self.progress * (N - 1)
-          ringRef.current.style.transform = `translateZ(calc(var(--r) * -1)) rotateY(${-pos * STEP}deg)`
-          cardRefs.current.forEach((el, i) => {
-            // angular distance from the front, 0..N/2
-            const d = Math.abs(((i - pos + N / 2) % N + N) % N - N / 2)
-            el.style.opacity = String(Math.max(0.12, 1 - d * 0.42))
-          })
-          setActive(Math.round(pos))
-        },
-      })
-    }, sectionRef)
-    return () => ctx.revert()
-  }, [])
+    if (drag.current) return
+    const t = setTimeout(() => setTurn((x) => x + 1), INTERVAL)
+    return () => clearTimeout(t)
+  }, [turn])
 
   const goTo = (i) => {
-    const st = stRef.current
-    if (!st) return
-    window.scrollTo({ top: st.start + (i / (N - 1)) * (st.end - st.start), behavior: 'smooth' })
+    const delta = mod(i - active + N / 2, N) - N / 2 // shortest way round
+    setTurn((x) => x + delta)
   }
 
-  // Drag the ring: horizontal drag scrolls the page, so scroll stays the single source of truth
-  const drag = useRef(null)
   const onPointerDown = (e) => {
     drag.current = { x: e.clientX }
     e.currentTarget.setPointerCapture(e.pointerId)
   }
   const onPointerMove = (e) => {
     if (!drag.current) return
-    const dx = e.clientX - drag.current.x
-    drag.current.x = e.clientX
-    const st = stRef.current
-    const perStep = (st.end - st.start) / (N - 1)
-    window.scrollBy(0, (-dx / 260) * perStep)
+    setDragDeg((e.clientX - drag.current.x) * 0.25)
   }
-  const onPointerUp = () => (drag.current = null)
+  const onPointerUp = () => {
+    if (!drag.current) return
+    drag.current = null
+    setTurn((x) => x + Math.round(-dragDeg / STEP))
+    setDragDeg(0)
+  }
 
-  const item = wheelItems[active]
+  const rotation = -turn * STEP + dragDeg
+  const dragging = dragDeg !== 0
 
   return (
-    <section ref={sectionRef} className="relative h-screen overflow-hidden bg-bg">
+    <section className="relative h-[calc(100svh-6rem)] min-h-[40rem] overflow-hidden bg-bg">
       {/* stars */}
       <div aria-hidden="true" className="absolute inset-0">
         {stars.map((s, i) => (
@@ -109,7 +90,7 @@ export default function HeroRing() {
         ))}
       </div>
 
-      <div className="relative mx-auto grid h-full max-w-[90rem] grid-rows-[auto_1fr] px-6 pt-10 md:grid-cols-[minmax(0,34rem)_1fr] md:grid-rows-1 md:items-center">
+      <div className="relative grid h-full grid-rows-[auto_1fr] px-5 pt-8 pb-24 md:grid-cols-[minmax(0,40%)_1fr] md:grid-rows-1 md:items-center md:px-8 md:pt-0">
         {/* Copy */}
         <div key={active} className="relative z-10 animate-[fadeUp_600ms_var(--ease-smooth)_both]">
           <p className="flex items-center gap-3 font-mono text-[10px] tracking-[0.2em] text-muted uppercase">
@@ -120,21 +101,21 @@ export default function HeroRing() {
           <div className="mt-5">
             <Headline lines={item.headline} />
           </div>
-          <p className="mt-6 max-w-xs text-sm text-muted">{item.desc}</p>
-          <div className="mt-8 flex items-center gap-5">
+          <p className="mt-6 max-w-sm text-base text-muted">{item.desc}</p>
+          <div className="mt-8 flex flex-wrap items-center gap-5">
             <Link
               to={`/shop/${item.slug}`}
-              className="group inline-flex items-center gap-3 rounded-full bg-text py-1.5 pr-1.5 pl-5 text-[13px] font-medium text-bg transition-transform hover:scale-[1.03] active:scale-95"
+              className="group inline-flex items-center gap-3 rounded-full bg-text py-1.5 pr-1.5 pl-5 text-sm font-medium text-bg transition-transform hover:scale-[1.03] active:scale-95"
             >
               Shop {item.label.toLowerCase()}
               <span
-                className="grid h-7 w-7 place-items-center rounded-full text-bg transition-transform group-hover:translate-x-0.5"
+                className="grid h-8 w-8 place-items-center rounded-full text-bg transition-transform group-hover:translate-x-0.5"
                 style={{ backgroundColor: item.color }}
               >
-                <ArrowRight size={14} />
+                <ArrowRight size={15} />
               </span>
             </Link>
-            <Link to="/shop" className="text-[13px] text-muted transition-colors hover:text-text">
+            <Link to="/shop" className="text-sm text-muted transition-colors hover:text-text">
               Browse all {N} categories
             </Link>
           </div>
@@ -163,32 +144,40 @@ export default function HeroRing() {
               }}
             />
             {/* ring of cards */}
-            <div ref={ringRef} className="[transform-style:preserve-3d]" style={{ transform: 'translateZ(calc(var(--r) * -1))' }}>
-              {wheelItems.map((w, i) => (
-                <div
-                  key={w.slug}
-                  ref={(el) => (cardRefs.current[i] = el)}
-                  className="absolute -top-[9.5rem] -left-[7rem] h-[19rem] [backface-visibility:hidden] w-[14rem] overflow-hidden rounded-[1.75rem] border-2 transition-[border-color] duration-500 md:-top-[12rem] md:-left-[9rem] md:h-[24rem] md:w-[18rem]"
-                  style={{
-                    transform: `rotateY(${i * STEP}deg) translateZ(var(--r))`,
-                    borderColor: i === active ? w.color : 'transparent',
-                    opacity: i === 0 ? 1 : 0.3,
-                  }}
-                >
-                  <img src={w.image} alt={w.label} draggable="false" className="h-full w-full object-cover" />
-                </div>
-              ))}
+            <div
+              className="[transform-style:preserve-3d]"
+              style={{
+                transform: `translateZ(calc(var(--r) * -1)) rotateY(${rotation}deg)`,
+                transition: dragging ? 'none' : 'transform 1.2s var(--ease-smooth)',
+              }}
+            >
+              {wheelItems.map((w, i) => {
+                const d = Math.abs(mod(i - active + N / 2, N) - N / 2) // 0 = front
+                return (
+                  <div
+                    key={w.slug}
+                    className="absolute -top-[9.5rem] -left-[7rem] h-[19rem] w-[14rem] overflow-hidden rounded-[1.75rem] border-2 transition-[opacity,border-color] duration-700 [backface-visibility:hidden] md:-top-[12rem] md:-left-[9rem] md:h-[24rem] md:w-[18rem]"
+                    style={{
+                      transform: `rotateY(${i * STEP}deg) translateZ(var(--r))`,
+                      borderColor: d === 0 ? w.color : 'transparent',
+                      opacity: Math.max(0.12, 1 - d * 0.42),
+                    }}
+                  >
+                    <img src={w.image} alt={w.label} draggable="false" className="h-full w-full object-cover" />
+                  </div>
+                )
+              })}
             </div>
           </div>
 
-          <p className="absolute bottom-24 left-1/2 flex -translate-x-1/2 items-center gap-2 font-mono text-[10px] tracking-[0.25em] text-muted uppercase md:bottom-10">
+          <p className="absolute bottom-2 left-1/2 flex -translate-x-1/2 items-center gap-2 font-mono text-[10px] tracking-[0.25em] text-muted uppercase">
             <MousePointer2 size={12} /> Drag the ring
           </p>
         </div>
       </div>
 
-      {/* Category tabs */}
-      <div role="tablist" className="absolute bottom-6 left-6 z-10 hidden gap-8 md:flex">
+      {/* Category tabs; the active line fills over the 7 s interval */}
+      <div role="tablist" className="absolute bottom-6 left-5 z-10 hidden gap-8 md:left-8 md:flex">
         {wheelItems.map((w, i) => (
           <button
             key={w.slug}
@@ -197,17 +186,21 @@ export default function HeroRing() {
             onClick={() => goTo(i)}
             className={`relative pt-3 text-left transition-colors ${i === active ? 'text-text' : 'text-muted/60 hover:text-muted'}`}
           >
-            <span
-              className="absolute top-0 left-0 h-px transition-[width] duration-500"
-              style={{ width: i === active ? '100%' : 0, backgroundColor: w.color }}
-            />
+            <span className="absolute top-0 left-0 h-px w-full bg-line" />
+            {i === active && (
+              <span
+                key={turn}
+                className="absolute top-0 left-0 h-px"
+                style={{ backgroundColor: w.color, animation: `tab-progress ${INTERVAL}ms linear both` }}
+              />
+            )}
             <span className="block font-mono text-[10px]">{pad(i + 1)}</span>
             <span className="text-[13px]">{w.label}</span>
           </button>
         ))}
       </div>
 
-      <div className="absolute right-6 bottom-6 hidden items-center gap-3 font-mono text-[10px] tracking-[0.25em] text-muted uppercase md:flex">
+      <div className="absolute right-8 bottom-6 hidden items-center gap-3 font-mono text-[10px] tracking-[0.25em] text-muted uppercase md:flex">
         <span className="h-8 w-px bg-line" /> Scroll
       </div>
     </section>

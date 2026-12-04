@@ -69,7 +69,7 @@ export default function Footer() {
   return (
     <footer className="relative overflow-hidden bg-bg text-text">
       <div aria-hidden="true" className="h-px bg-gradient-to-r from-transparent via-accent to-transparent" />
-      <div className="mx-auto max-w-[90rem] px-6 pt-20">
+      <div className="px-5 pt-20 md:px-8">
         <div className="grid gap-10 border-b border-line pb-16 md:grid-cols-2">
           <div>
             <p className="flex items-center gap-3 font-mono text-[10px] tracking-[0.2em] text-muted uppercase">

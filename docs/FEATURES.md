@@ -23,7 +23,7 @@ Kept current by `/push-update`. Status: ✅ done · 🟡 partial · ❌ missing.
 ## Interactions
 | Screen | Interaction | Status |
 |---|---|---|
-| Home | 3D product ring: turns on scroll (pinned, snaps per item), drag to rotate, click category tabs | ✅ |
+| Home | 3D product ring: auto-advances every 7 s with tab progress line, drag to rotate, click category tabs | ✅ |
 | Home | Copy, colours and active card swap per item | ✅ |
 | Home | Two-row perks marquee (left / right) with sparkle separators | ✅ |
 | Home | Manifesto word-by-word scroll reveal, stats count up | ✅ |
