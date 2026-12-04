@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Copy, Check, ArrowRight } from 'lucide-react'
 import SectionLabel from './SectionLabel.jsx'
-import Magnet from './Magnet.jsx'
 
 const CODE = 'NEXORA10'
 // Countdown starts at the value seen on the reference (37d 03h 22m 32s) and ticks down.
@@ -83,12 +82,12 @@ export default function LaunchOffer() {
             <p className="mt-6 text-sm text-white/65 md:text-base">Get 10% off on your first order. Minimum order ₹5,000.</p>
             <div className="mt-8 flex flex-wrap items-center gap-6">
               <CopyCode />
-              <Magnet>
-                <Link to="/shop" className="group flex items-center gap-2 text-sm font-medium text-white">
-                  Start shopping
-                  <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
-                </Link>
-              </Magnet>
+              <Link to="/shop" className="group relative flex items-center gap-2 py-1 text-sm font-medium text-white">
+                Start shopping
+                <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
+                {/* underline draws in from the left on hover (same as the hero link) */}
+                <span className="absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-current transition-transform duration-300 ease-[var(--ease-smooth)] group-hover:scale-x-100" />
+              </Link>
             </div>
           </div>
 
