@@ -36,7 +36,7 @@ Kept current by `/push-update`. Status: ✅ done · 🟡 partial · ❌ missing.
 | Home | Spotlight: pinned horizontal strip driven by scroll (intro + cards move together), bottom progress bar, liquid-glass pills; swipeable on mobile | ✅ |
 | All | Glowing gradient scroll-progress line at top of window | ✅ |
 | Home | Launch offer: slot-machine rolling countdown, copy-to-clipboard code with confirmation | ✅ |
-| Home | Perks row with hover states | ✅ |
+| Home | Perks row: hover fills icon and spins it 360° (reverses on leave) | ✅ |
 | Home | Authorised partners marquee: outlined brands fill on hover, pause on hover, click filters shop | ✅ |
 | Home | Customer testimonials: hover/click a name to swap the quote | ✅ |
 | Navbar | Hides on scroll down, returns as a white bar on scroll up | ✅ |

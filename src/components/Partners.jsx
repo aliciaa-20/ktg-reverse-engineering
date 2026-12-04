@@ -8,7 +8,7 @@ const brands = ['Sony', 'Dell', 'Apple', 'Samsung', 'Google', 'OnePlus', 'Bose',
 export default function Partners() {
   const row = [...brands, ...brands]
   return (
-    <section className="overflow-hidden bg-paper pb-20 md:pb-28">
+    <section className="overflow-hidden bg-paper py-20 md:py-36">
       <div className="flex items-end justify-between px-5 md:px-8">
         <SectionLabel>Authorised partners</SectionLabel>
         <p className="hidden text-xs text-ink-muted md:block">Tap a brand to filter the catalogue</p>

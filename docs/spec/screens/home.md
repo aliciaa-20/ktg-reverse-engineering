@@ -38,7 +38,7 @@ Cards are holo cards: gentle tilt (≤5°), foil tinted with each category's her
 ## 5. The edit (light)
 "—— THE EDIT" · "What people are *actually* buying" · tab pills top right: Editor's picks / Trending / Just landed (active = black).
 4 equal product cards: image with wishlist heart top-right; brand (mono), rating ★ (reviews), name, price + struck MRP; black "+" bottom-right expands to "Add" on hover.
-Centred CTA "See all <tab>" with black circle, arrow pointing top-right. Each product is one white card (image + brand, rating, name, price, add button). Card hover: the whole card lifts with shadow, tilts with the pointer, cursor shows VIEW; image crossfades to a second shot with slight zoom-out. Trending = Galaxy Z Fold 6, Sony WF-1000XM5, Apple Watch Series 10, Bose QC45.
+Centred CTA "See all <tab>" with black circle, arrow pointing top-right. Each product is one card (image + brand, rating, name, price, add button), no background at rest. Card hover: the whole card turns white and lifts with shadow, "+" expands to "Add", tilts with the pointer, cursor shows VIEW; image crossfades to a second shot with slight zoom-out. Trending = Galaxy Z Fold 6, Sony WF-1000XM5, Apple Watch Series 10, Bose QC45.
 
 ## 6. Spotlight (dark)
 "—— SPOTLIGHT" · "Built to be *held.*" (held in lavender serif italic) · bottom-left: "The devices our team reaches for first. Scroll to move through them — each opens with full specs and live stock."
@@ -50,10 +50,10 @@ Card gradient black → navy-indigo (left → right). "—— NEXORA LAUNCH SPEC
 Code chip "NEXORA10" with white round copy button · "Start shopping →". Right (thin divider on its left): "OFFER CLOSES IN" + big digits DAYS / HRS / MIN / SEC without boxes; digits roll like a slot machine as they tick.
 
 ### 7b. Perks row
-Bordered rounded row of 4 cells (icon circle, title, text); hovered cell turns white and its icon fills accent:
+Bordered rounded row of 4 cells (icon circle, title, text); hovered cell turns white, its icon fills accent and spins 360° clockwise (back anticlockwise on leave):
 Sealed & genuine · Express by default · 7-day replacement · Humans on call ("Real specialists, 24/7, who can tell you which model to skip.")
 
-## 8. Authorised partners
+## 8. Authorised partners (generous top/bottom spacing, as for Customers)
 "—— AUTHORISED PARTNERS" · right: "Tap a brand to filter the catalogue". Slow marquee of huge outlined brand names (Sony, Dell, Apple, Samsung…) separated by accent dots; hovered brand fills solid black; click → /shop?brand=x.
 
 ## 9. Customers

@@ -16,7 +16,7 @@ export default function PerksRow() {
             key={title}
             className={`group p-6 transition-colors hover:bg-white md:p-8 ${i > 0 ? 'border-t border-black/10 sm:border-t-0 lg:border-l' : ''} ${i === 1 || i === 3 ? 'sm:border-l' : ''} ${i >= 2 ? 'sm:border-t lg:border-t-0' : ''}`}
           >
-            <span className="grid h-9 w-9 place-items-center rounded-full border border-black/10 text-ink transition-[color,background-color,border-color,transform] duration-300 group-hover:scale-110 group-hover:border-accent group-hover:bg-accent group-hover:text-white">
+            <span className="grid h-9 w-9 place-items-center rounded-full border border-black/10 text-ink transition-[color,background-color,border-color,transform] duration-700 ease-[var(--ease-smooth)] group-hover:rotate-[360deg] group-hover:border-accent group-hover:bg-accent group-hover:text-white">
               <Icon size={16} />
             </span>
             <h3 className="mt-6 text-lg font-semibold tracking-tight text-ink">{title}</h3>

@@ -25,7 +25,7 @@ export default function Testimonials() {
   const c = customers[active]
 
   return (
-    <section className="bg-paper px-5 pb-24 md:px-8 md:pb-32">
+    <section className="bg-paper px-5 py-20 md:px-8 md:py-36">
       <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,3fr)]">
         <div>
           <SectionLabel>Customers</SectionLabel>

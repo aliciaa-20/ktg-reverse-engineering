@@ -26,7 +26,7 @@ export default function ProductCard({ product: p }) {
       data-cursor="view"
       onPointerMove={tilt.onPointerMove}
       onPointerLeave={tilt.onPointerLeave}
-      className="group/card flex flex-col rounded-card border border-black/5 bg-white p-3 shadow-[0_0_0_rgb(0_0_0_/_0)] transition-shadow duration-300 hover:shadow-[0_28px_48px_-18px_rgb(11_11_15_/_0.35)]"
+      className="group/card -m-3 flex flex-col rounded-[1.6rem] bg-transparent p-3 shadow-[0_0_0_rgb(0_0_0_/_0)] transition-[background-color,box-shadow] duration-300 hover:bg-white hover:shadow-[0_28px_48px_-18px_rgb(11_11_15_/_0.35)]"
     >
       <div className="relative aspect-[4/5] overflow-hidden rounded-[1.1rem] bg-black/5">
         <img
@@ -79,10 +79,10 @@ export default function ProductCard({ product: p }) {
           data-cursor=""
           onClick={add}
           aria-label={`Add ${p.name} to bag`}
-          className="group/add flex h-9 items-center overflow-hidden rounded-full bg-ink px-2.5 text-sm font-medium text-white transition-[padding] duration-300 hover:px-4 active:scale-95"
+          className="flex h-9 items-center overflow-hidden rounded-full bg-ink px-2.5 text-sm font-medium text-white transition-[padding] duration-300 group-hover/card:px-4 active:scale-95"
         >
           {added ? <Check size={16} /> : <Plus size={16} />}
-          <span className="max-w-0 overflow-hidden whitespace-nowrap transition-[max-width,margin] duration-300 group-hover/add:ml-1.5 group-hover/add:max-w-12">
+          <span className="max-w-0 overflow-hidden whitespace-nowrap transition-[max-width,margin] duration-300 group-hover/card:ml-1.5 group-hover/card:max-w-12">
             {added ? 'Added' : 'Add'}
           </span>
         </button>
