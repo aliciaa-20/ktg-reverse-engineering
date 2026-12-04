@@ -102,9 +102,9 @@ export default function Spotlight() {
         </div>
       </div>
 
-      {/* progress bar along the bottom */}
-      <div aria-hidden="true" className="absolute right-8 bottom-8 left-8 hidden h-px bg-white/10 md:block">
-        <div ref={barRef} className="h-full origin-left bg-white/70" style={{ transform: 'scaleX(0)' }} />
+      {/* purple progress bar just under the cards (cards are 64vh tall, centred) */}
+      <div aria-hidden="true" className="absolute top-[calc(50%+32vh+2rem)] right-8 left-8 hidden h-0.5 rounded-full bg-white/10 md:block">
+        <div ref={barRef} className="h-full origin-left rounded-full bg-accent" style={{ transform: 'scaleX(0)' }} />
       </div>
     </section>
     </div>

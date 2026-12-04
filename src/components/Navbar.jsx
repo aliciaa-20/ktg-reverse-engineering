@@ -79,7 +79,7 @@ export default function Navbar() {
         shopOpen
           ? 'border-b border-black/5 bg-white text-ink'
           : light
-            ? 'border-b border-black/5 bg-white/85 text-ink backdrop-blur-md'
+            ? 'border-b border-black/5 bg-white/85 text-ink backdrop-blur-md solid-chrome:bg-white solid-chrome:backdrop-blur-none'
             : 'border-b border-transparent text-text'
       }`}
     >

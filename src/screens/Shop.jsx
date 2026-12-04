@@ -22,7 +22,7 @@ const brands = [...new Set(products.map((p) => p.brand))].sort()
 
 function Radio({ name, checked, onChange, children }) {
   return (
-    <label className={`flex cursor-pointer items-center gap-2.5 py-2 text-[13px] lg:py-1 transition-colors ${checked ? 'font-medium text-accent' : 'text-ink/70 hover:text-ink'}`}>
+    <label className={`flex cursor-pointer items-center gap-2.5 py-2 text-[13px] active:opacity-60 lg:py-1 transition-colors ${checked ? 'font-medium text-accent' : 'text-ink/70 hover:text-ink'}`}>
       <input type="radio" name={name} checked={checked} onChange={onChange} className="peer sr-only" />
       <span className={`grid h-3.5 w-3.5 place-items-center rounded-full border ring-accent/40 ring-offset-1 peer-focus-visible:ring-2 ${checked ? 'border-accent' : 'border-ink/30'}`}>
         {checked && <span className="h-2 w-2 rounded-full bg-accent" />}
@@ -42,7 +42,7 @@ function Group({ title, children }) {
 }
 
 function Pagination({ page, pages, onChange }) {
-  const step = 'flex h-10 items-center gap-1 rounded-lg border border-black/5 bg-paper px-3.5 text-sm font-medium transition-colors hover:border-black/15 disabled:pointer-events-none disabled:opacity-40'
+  const step = 'flex h-10 items-center gap-1 rounded-lg border border-black/5 bg-paper px-3.5 text-sm font-medium transition-[border-color,transform] duration-100 hover:border-black/15 active:scale-95 disabled:pointer-events-none disabled:opacity-40'
   return (
     <nav aria-label="Pagination" className="mt-12 flex items-center justify-center gap-2">
       <button className={step} disabled={page === 1} onClick={() => onChange(page - 1)}>
@@ -53,7 +53,7 @@ function Pagination({ page, pages, onChange }) {
           key={n}
           aria-current={n === page ? 'page' : undefined}
           onClick={() => onChange(n)}
-          className={`h-10 w-10 rounded-lg text-sm font-medium transition-colors ${
+          className={`h-10 w-10 rounded-lg text-sm font-medium transition-[color,background-color,border-color,transform] duration-100 active:scale-95 ${
             n === page ? 'bg-ink text-white' : 'border border-black/5 bg-paper hover:border-black/15'
           }`}
         >
@@ -176,7 +176,7 @@ export default function Shop() {
             <button
               onClick={() => setFiltersOpen((o) => !o)}
               aria-expanded={filtersOpen}
-              className="flex items-center justify-center gap-2 rounded-lg border border-black/5 bg-paper py-2.5 text-sm font-medium lg:hidden"
+              className="flex items-center justify-center gap-2 rounded-lg border border-black/5 bg-paper py-2.5 text-sm font-medium transition-transform duration-100 active:scale-[0.98] lg:hidden"
             >
               <SlidersHorizontal size={15} /> Filters
             </button>

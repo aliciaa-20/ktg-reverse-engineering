@@ -77,7 +77,7 @@ function Gallery({ p }) {
             key={key}
             onClick={() => setMode(key)}
             aria-pressed={mode === key}
-            className={`flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
+            className={`flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-[color,background-color,transform] duration-150 active:scale-95 ${
               mode === key ? 'bg-ink text-white' : 'bg-white text-ink/70 hover:text-ink'
             }`}
           >
@@ -95,7 +95,7 @@ function Gallery({ p }) {
               setMode('photos')
             }}
             aria-label={`Photo ${i + 1}`}
-            className={`h-20 w-20 overflow-hidden rounded-xl border-2 transition-colors ${active === i ? 'border-ink' : 'border-transparent opacity-80 hover:opacity-100'}`}
+            className={`h-20 w-20 overflow-hidden rounded-xl border-2 transition-[border-color,opacity,transform] duration-150 active:scale-95 ${active === i ? 'border-ink' : 'border-transparent opacity-80 hover:opacity-100'}`}
           >
             <img src={src} alt="" className="h-full w-full object-cover" />
           </button>
@@ -163,7 +163,7 @@ function BuyBox({ p }) {
               key={c}
               onClick={() => setColor(c)}
               aria-pressed={color === c}
-              className={`rounded-lg border px-3.5 py-2 text-sm font-medium transition-colors ${
+              className={`rounded-lg border px-3.5 py-2 text-sm font-medium transition-[color,background-color,border-color,transform] duration-150 active:scale-95 ${
                 color === c ? 'border-accent bg-accent/10 text-accent' : 'border-black/10 text-ink/80 hover:border-black/25'
               }`}
             >
@@ -182,7 +182,7 @@ function BuyBox({ p }) {
                 key={s}
                 onClick={() => setSize(s)}
                 aria-pressed={size === s}
-                className={`rounded-lg border px-3.5 py-2 text-sm font-semibold transition-colors ${
+                className={`rounded-lg border px-3.5 py-2 text-sm font-semibold transition-[color,background-color,border-color,transform] duration-150 active:scale-95 ${
                   size === s ? 'border-accent bg-accent text-white' : 'border-black/10 text-ink/80 hover:border-black/25'
                 }`}
               >
@@ -197,11 +197,11 @@ function BuyBox({ p }) {
         <div>
           <Label name="Quantity" />
           <div className="flex items-center rounded-lg border border-black/10">
-            <button onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Decrease quantity" className="grid h-10 w-10 place-items-center text-ink/70 hover:text-ink">
+            <button onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Decrease quantity" className="grid h-10 w-10 place-items-center text-ink/70 transition-transform duration-100 hover:text-ink active:scale-90">
               <Minus size={14} />
             </button>
             <span className="w-8 text-center text-sm font-medium" aria-live="polite">{qty}</span>
-            <button onClick={() => setQty((q) => Math.min(stock, q + 1))} aria-label="Increase quantity" className="grid h-10 w-10 place-items-center text-ink/70 hover:text-ink">
+            <button onClick={() => setQty((q) => Math.min(stock, q + 1))} aria-label="Increase quantity" className="grid h-10 w-10 place-items-center text-ink/70 transition-transform duration-100 hover:text-ink active:scale-90">
               <Plus size={14} />
             </button>
           </div>
@@ -259,7 +259,7 @@ function InfoTabs({ p }) {
             role="tab"
             aria-selected={tab === t.key}
             onClick={() => setTab(t.key)}
-            className={`-mb-px border-b-2 pb-3 text-sm font-medium transition-colors md:text-base ${
+            className={`-mb-px border-b-2 pb-3 text-sm font-medium transition-[color,border-color,transform] duration-150 active:scale-[0.97] md:text-base ${
               tab === t.key ? 'border-accent text-accent' : 'border-transparent text-ink/70 hover:text-ink'
             }`}
           >

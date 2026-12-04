@@ -15,8 +15,8 @@ export default function Partners() {
       </div>
       <div className="group/marquee mt-8 flex">
         <ul
-          className="flex shrink-0 items-center gap-10 pr-10 group-hover/marquee:[animation-play-state:paused] md:gap-14 md:pr-14"
-          style={{ animation: 'marquee-left 45s linear infinite' }}
+          // animation lives in a class: an inline `animation` would override the hover pause
+          className="flex shrink-0 animate-[marquee-left_45s_linear_infinite] items-center gap-10 pr-10 group-hover/marquee:[animation-play-state:paused] md:gap-14 md:pr-14"
         >
           {row.map((b, i) => (
             <li key={i} className="flex items-center gap-10 md:gap-14">

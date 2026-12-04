@@ -7,14 +7,15 @@ import useTilt from '../lib/useTilt.js'
 
 // Product tile: image with wishlist heart; brand, rating, name, price (+ struck MRP);
 // black "+" button that widens to "Add" on hover and adds to the bag.
-// Hover: the image card lifts with a shadow, tilts with the pointer, and crossfades
+// Hover: the card lifts with a shadow, wobbles with the pointer, and crossfades
 // to a second shot of the product with a slight zoom-out.
 // solid = always-white card (catalogue grid); default is transparent until hover (home)
 export default function ProductCard({ product: p, solid = false }) {
   const { wishlist, toggleWishlist, addToBag } = useShop()
   const [added, setAdded] = useState(false)
   const liked = wishlist.includes(p.id)
-  const tilt = useTilt({ max: 6, lift: 8 })
+  // Holo Card tilt (no glare): a stronger tilt on an underdamped spring, so the card wobbles
+  const tilt = useTilt({ max: 14, lift: 8, damping: 0.55 })
 
   const add = () => {
     // quick add uses the default colour and storage

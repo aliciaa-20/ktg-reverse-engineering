@@ -16,7 +16,7 @@ function ResetDialog({ onClose }) {
   }
 
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 px-5 backdrop-blur-[2px]" onClick={onClose}>
+    <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 px-5 backdrop-blur-[2px] solid-chrome:bg-black/60 solid-chrome:backdrop-blur-none" onClick={onClose}>
       <form
         role="dialog"
         aria-modal="true"
@@ -47,7 +47,7 @@ function ResetDialog({ onClose }) {
           </>
         )}
         <div className="mt-5 flex justify-end gap-2">
-          <button type="button" onClick={onClose} className="rounded-full px-4 py-2 text-sm font-medium text-ink/70 hover:bg-paper">
+          <button type="button" onClick={onClose} className="rounded-full px-4 py-2 text-sm font-medium text-ink/70 transition-transform duration-100 hover:bg-paper active:scale-95">
             {sent ? 'Close' : 'Cancel'}
           </button>
           {!sent && (

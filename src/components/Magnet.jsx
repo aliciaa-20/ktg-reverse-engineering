@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { stepSpring, atRest, frameDt } from '../lib/spring.js'
+import { prefersReducedMotion } from '../lib/motion.js'
 
 // Magnetic wrapper: when the pointer comes within `padding` px, the element is pulled
 // gently toward it (offset / strength) and springs back when the pointer leaves.
@@ -9,7 +10,7 @@ export default function Magnet({ children, padding = 70, strength = 5, className
   const ref = useRef(null)
 
   useEffect(() => {
-    if (!window.matchMedia('(pointer: fine)').matches) return
+    if (!window.matchMedia('(pointer: fine)').matches || prefersReducedMotion()) return
     const el = ref.current
     const sx = { x: 0, v: 0 }
     const sy = { x: 0, v: 0 }

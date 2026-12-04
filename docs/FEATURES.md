@@ -75,6 +75,11 @@ Kept current by `/push-update`. Status: ✅ done · 🟡 partial · ❌ missing.
 | Cart | Checkout: signed out → sign in and back; signed in → order placed (simulated) | ✅ |
 | Auth | Sign in with demo or registered account, error on wrong password; register with validation; Forgot Password dialog | ✅ |
 
+## Accessibility and motion
+- Reduced motion: keyframe animations stop; pointer tilt, lift and magnetic pull switch off (glare and colour feedback stay)
+- Reduced transparency: blurred navbar and dialog backdrop become solid
+- Instant press feedback on every control (buttons, chips, steppers, tabs, pagination, filters)
+
 ## Performance
 - Hero loop, particles and auto-advance pause when off-screen or tab hidden; no per-frame layout reads; magnet positions cached
 - Cheap mirror reflections (flipped masked copy instead of box-reflect), no blend modes on hero cards, lighter navbar blur

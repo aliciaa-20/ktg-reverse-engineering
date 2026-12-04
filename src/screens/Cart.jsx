@@ -61,15 +61,15 @@ function Line({ line }) {
       </div>
       <div className="flex items-center gap-4 self-end sm:self-center">
         <div className="flex items-center rounded-lg border border-black/10 bg-white">
-          <button onClick={() => setQty(line.key, line.qty - 1)} disabled={line.qty === 1} aria-label={`Decrease ${line.name}`} className="grid h-9 w-9 place-items-center text-ink/70 hover:text-ink disabled:opacity-30">
+          <button onClick={() => setQty(line.key, line.qty - 1)} disabled={line.qty === 1} aria-label={`Decrease ${line.name}`} className="grid h-9 w-9 place-items-center text-ink/70 transition-transform duration-100 hover:text-ink active:scale-90 disabled:opacity-30">
             <Minus size={14} />
           </button>
           <span className="w-7 text-center text-sm font-medium" aria-live="polite">{line.qty}</span>
-          <button onClick={() => setQty(line.key, line.qty + 1)} aria-label={`Increase ${line.name}`} className="grid h-9 w-9 place-items-center text-ink/70 hover:text-ink">
+          <button onClick={() => setQty(line.key, line.qty + 1)} aria-label={`Increase ${line.name}`} className="grid h-9 w-9 place-items-center text-ink/70 transition-transform duration-100 hover:text-ink active:scale-90">
             <Plus size={14} />
           </button>
         </div>
-        <button onClick={() => removeFromBag(line.key)} aria-label={`Remove ${line.name}`} className="grid h-9 w-9 place-items-center rounded-lg text-danger transition-colors hover:bg-danger/10">
+        <button onClick={() => removeFromBag(line.key)} aria-label={`Remove ${line.name}`} className="grid h-9 w-9 place-items-center rounded-lg text-danger transition-[background-color,transform] duration-100 hover:bg-danger/10 active:scale-90">
           <Trash2 size={17} />
         </button>
       </div>

@@ -58,6 +58,7 @@ The category colours carry through the whole experience: the hero label, the CTA
 8. **Performance and stability.** Paused off-screen animation loops, cheaper reflections, cached measurements, crash fixes on route changes.
 9. **Inner pages.** Shop catalogue with filters (New In reuses it), Offers page with promo codes, and the PC Builder: parts data with compatibility rules first, then the step list, part cards and live price summary, then the Three.js model with its exploded view.
 10. **Shopping flow.** One catalogue page driven by query filters with pagination; product detail pages; a bag that keeps colour, variant and quantity per line; the cart with promo codes, bundle saving and GST; wishlist; sign in, reset password and create account, all kept in the browser between visits.
+11. **Final pass.** Fresh product and category visuals across the home page in the same moody, product-first style; an accessibility pass for reduced motion and reduced transparency; press feedback on every control.
 
 ## 4. React Bits components
 
@@ -89,6 +90,7 @@ These components follow React Bits patterns. We re-implemented each in-house so 
 
 ## 6. Responsiveness and code quality
 
+- **Accessibility:** respects the system's reduced-motion setting (tilt, lift and magnetic pull switch off; animations stop) and reduced-transparency setting (blurred bars become solid); every control responds the moment it is pressed.
 - **Layout:** mobile-first. Grids collapse to one or two columns, the Spotlight becomes a swipe carousel, the navbar collapses to a menu, and pointer-only effects switch off on touch devices.
 - **Structure:**
   - One component per file in `src/components/`.

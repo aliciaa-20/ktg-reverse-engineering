@@ -14,11 +14,26 @@ const DRAG_THRESHOLD = 10 // px before a press becomes a drag
 const pad = (n) => String(n).padStart(2, '0')
 const mod = (a, n) => ((a % n) + n) % n
 
+// One line of copy that rolls up into place inside its own clipped slot, like a drum turning.
+// Padding keeps italic descenders from being clipped.
+function WheelLine({ delay = 0, className = '', children }) {
+  return (
+    <span className="-mb-[0.15em] block overflow-hidden pb-[0.15em] [perspective:40em]">
+      <span
+        className={`block origin-[50%_100%] animate-[wheel-up_750ms_var(--ease-smooth)_both] ${className}`}
+        style={{ animationDelay: `${delay}ms` }}
+      >
+        {children}
+      </span>
+    </span>
+  )
+}
+
 function Headline({ lines }) {
   return (
     <h1 className="text-5xl leading-[0.95] font-semibold tracking-tightest text-text md:text-6xl xl:text-7xl">
       {lines.map((line, li) => (
-        <span key={li} className="block md:whitespace-nowrap">
+        <WheelLine key={li} delay={80 + li * 90} className="md:whitespace-nowrap">
           {line.map(([kind, text], si) =>
             kind === 'serif' ? (
               <span key={si} className="font-drama text-[1.08em] font-normal tracking-normal italic">{text}</span>
@@ -26,7 +41,7 @@ function Headline({ lines }) {
               <span key={si}>{text}</span>
             ),
           )}
-        </span>
+        </WheelLine>
       ))}
     </h1>
   )
@@ -97,7 +112,9 @@ export default function HeroRing() {
       cardRefs.current.forEach((el, i) => {
         const d = Math.abs(mod(i - pos + N / 2, N) - N / 2)
         // only the front card is in focus: others fade and blur with distance
-        const opacity = Math.max(0.15, 1 - d * 0.38).toFixed(2)
+        // cards swinging round to the left (behind the title) also sink into darkness
+        const side = Math.sin(((i - pos) * STEP * Math.PI) / 180)
+        const opacity = (Math.max(0.15, 1 - d * 0.38) * (side < 0 ? 1 + side * 0.8 : 1)).toFixed(2)
         // blur by whole steps from the front; the CSS transition fades it, so the filter
         // isn't recomputed on every frame while the ring turns
         const blur = `blur(${Math.min(Math.round(d) * 4, 8)}px)`
@@ -236,14 +253,15 @@ export default function HeroRing() {
           className="absolute top-[72%] left-1/2 [transform-style:preserve-3d] [--ch:19rem] [--cw:14rem] [--half:calc(var(--ch)/2)] [--r:15rem] md:top-[46%] md:left-[62%] md:[--ch:min(36rem,68vh)] md:[--cw:calc(var(--ch)*0.75)] md:[--r:calc(var(--cw)*1.15)]"
           style={{ transform: 'translate(-50%, -58%) rotateX(-6deg)' }}
         >
-          {/* mirrored platform */}
+          {/* lit platform: a disc filled with the category colour, brightest toward the rim,
+              edged with a thin dashed line and a soft outer glow */}
           <div
-            className="absolute top-1/2 left-1/2 h-[calc(var(--r)*2.4)] w-[calc(var(--r)*2.4)] rounded-full transition-[border-color,box-shadow] duration-700"
+            className="absolute top-1/2 left-1/2 h-[calc(var(--r)*2.6)] w-[calc(var(--r)*2.6)] rounded-full transition-[background,border-color,box-shadow] duration-700"
             style={{
               transform: 'translate(-50%, -50%) translateY(var(--half)) translateZ(calc(var(--r) * -1)) rotateX(90deg)',
-              border: `2px solid ${item.color}`,
-              boxShadow: `0 0 60px ${item.color}55, inset 0 0 140px ${item.color}26`,
-              background: 'radial-gradient(closest-side, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0.015) 70%, transparent)',
+              border: `1.5px dashed ${item.color}cc`,
+              boxShadow: `0 0 70px ${item.color}30, inset 0 0 90px ${item.color}40`,
+              background: `radial-gradient(closest-side, ${item.color}0a 0%, ${item.color}14 60%, ${item.color}30 88%, ${item.color}55 100%)`,
             }}
           />
           {/* ring of cards */}
@@ -297,13 +315,6 @@ export default function HeroRing() {
         </div>
       </div>
 
-      {/* heavy black shade on the left so the cards orbiting behind the title fall into darkness */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 hidden w-[62%] md:block"
-        style={{ background: 'linear-gradient(90deg, #07070a 0%, rgb(7 7 10 / 0.92) 45%, rgb(7 7 10 / 0.6) 72%, transparent 100%)' }}
-      />
-
       {/* drag / hover hit area around the stage */}
       <div
         className="absolute top-[45%] right-0 bottom-24 left-0 cursor-grab touch-pan-y select-none active:cursor-grabbing md:top-0 md:left-[42%]"
@@ -320,17 +331,24 @@ export default function HeroRing() {
         <div className="relative max-w-full md:max-w-[46%]">
         {/* heavy soft black shadow behind the title block (static: not re-rendered on each swap) */}
         <div aria-hidden="true" className="absolute -inset-x-16 -inset-y-12 hidden rounded-full bg-[#07070a]/80 blur-3xl md:block" />
-        <div key={active} className="pointer-events-auto relative animate-[text-swap_450ms_var(--ease-smooth)_both]">
-          <p className="flex items-center gap-3 font-mono text-[10px] tracking-[0.2em] text-muted uppercase">
-            {pad(active + 1)} / {pad(N)}
-            <span className="h-px w-8 bg-line" />
-            <span style={{ color: item.color }}>{item.label}</span>
-          </p>
+        <div key={active} className="pointer-events-auto relative">
+          <WheelLine>
+            <span className="flex items-center gap-3 font-mono text-[10px] tracking-[0.2em] text-muted uppercase">
+              {pad(active + 1)} / {pad(N)}
+              <span className="h-px w-8 bg-line" />
+              <span style={{ color: item.color }}>{item.label}</span>
+            </span>
+          </WheelLine>
           <div className="mt-5">
             <Headline lines={item.headline} />
           </div>
-          <p className="mt-5 max-w-sm text-sm text-muted">{item.desc}</p>
-          <div className="mt-7 flex flex-wrap items-center gap-5">
+          <p className="mt-5 max-w-sm text-sm text-muted">
+            <WheelLine delay={80 + item.headline.length * 90}>{item.desc}</WheelLine>
+          </p>
+          <div
+            className="mt-7 flex animate-[text-swap_450ms_var(--ease-smooth)_both] flex-wrap items-center gap-5"
+            style={{ animationDelay: `${170 + item.headline.length * 90}ms` }}
+          >
             <Magnet>
               <Link
                 to={`/shop?category=${item.slug}`}

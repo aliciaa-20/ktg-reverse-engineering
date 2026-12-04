@@ -7,7 +7,7 @@ Recreation of the reference website for the KTG UI Reverse Engineering Challenge
 - **Report:** [docs/REPORT.md](docs/REPORT.md)
 
 ## Motion and performance
-Motion follows Apple's fluid-interface principles: spring physics, interruptible animations, flick momentum and anchored menus. Every animation loop pauses when off-screen.
+Motion follows Apple's fluid-interface principles: spring physics, interruptible animations, flick momentum and anchored menus. Every animation loop pauses when off-screen. The site respects the system's reduced-motion and reduced-transparency settings, and every control responds the moment it is pressed.
 
 ## Tech stack
 Vite · React 19 · React Router · Tailwind CSS v4 · GSAP (ScrollTrigger) · Lucide icons · Netlify · Claude Code (AI coding assistant)
