@@ -13,6 +13,7 @@ Cursor: native pointer + in-site follower: small filled dot glued to the pointer
 - Left (small left margin, block vertically centred, large headline): "0X / 06 —— CATEGORY" (category in item colour, mono), white headline (bold sans + serif italic), grey description, white pill "Shop <category>" with coloured arrow circle, link "Browse all 6 categories".
 - Tabs 01–06 spread along the bottom (active white, coloured progress line); bottom-right "DRAG THE RING" and "SCROLL" with a line segment animating top→bottom.
 - Huge outlined "nexora" wordmark, centred, sitting on the bottom edge of the hero.
+- Front card ≈ one third of the viewport width and ~70% of its height (scales with viewport height); headline ~28% of the width.
 - Stage sits left of centre: cards orbiting left pass behind the headline under a heavy black shade; non-front cards are Gaussian-blurred so only the current category is in focus.
 - Camera almost level at the top; tilts toward a top-down view as the user scrolls past the hero.
 - Cards are reflective (sheen follows cursor) and mirror-reflected on the platform; ring + particle field move with the cursor.

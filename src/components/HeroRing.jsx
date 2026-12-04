@@ -16,7 +16,7 @@ const mod = (a, n) => ((a % n) + n) % n
 
 function Headline({ lines }) {
   return (
-    <h1 className="text-6xl leading-[0.95] font-semibold tracking-tightest text-text md:text-7xl xl:text-8xl">
+    <h1 className="text-5xl leading-[0.95] font-semibold tracking-tightest text-text md:text-6xl xl:text-7xl">
       {lines.map((line, li) => (
         <span key={li} className="block md:whitespace-nowrap">
           {line.map(([kind, text], si) =>
@@ -231,12 +231,12 @@ export default function HeroRing() {
       <div className="absolute inset-0 [perspective:1600px]">
         <div
           ref={stageRef}
-          className="absolute top-[72%] left-1/2 [transform-style:preserve-3d] [--half:9.5rem] [--r:15rem] md:top-1/2 md:left-[60%] md:[--half:15rem] md:[--r:30rem]"
+          className="absolute top-[72%] left-1/2 [transform-style:preserve-3d] [--ch:19rem] [--cw:14rem] [--half:calc(var(--ch)/2)] [--r:15rem] md:top-[46%] md:left-[62%] md:[--ch:min(36rem,68vh)] md:[--cw:calc(var(--ch)*0.75)] md:[--r:calc(var(--cw)*1.15)]"
           style={{ transform: 'translate(-50%, -58%) rotateX(-6deg)' }}
         >
           {/* mirrored platform */}
           <div
-            className="absolute top-1/2 left-1/2 h-[calc(var(--r)*2.5)] w-[calc(var(--r)*2.5)] rounded-full transition-[border-color,box-shadow] duration-700"
+            className="absolute top-1/2 left-1/2 h-[calc(var(--r)*2.4)] w-[calc(var(--r)*2.4)] rounded-full transition-[border-color,box-shadow] duration-700"
             style={{
               transform: 'translate(-50%, -50%) translateY(var(--half)) translateZ(calc(var(--r) * -1)) rotateX(90deg)',
               border: `2px solid ${item.color}`,
@@ -252,7 +252,7 @@ export default function HeroRing() {
                 <div
                   key={w.slug}
                   ref={(el) => (cardRefs.current[i] = el)}
-                  className="absolute -top-[9.5rem] -left-[7rem] h-[19rem] w-[14rem] [backface-visibility:hidden] md:-top-[15rem] md:-left-[11.5rem] md:h-[30rem] md:w-[23rem]"
+                  className="absolute top-[calc(var(--ch)/-2)] left-[calc(var(--cw)/-2)] h-[var(--ch)] w-[var(--cw)] [backface-visibility:hidden]"
                   style={{ transform: `rotateY(${i * STEP}deg) translateZ(var(--r))` }}
                 >
                   <div
@@ -326,8 +326,8 @@ export default function HeroRing() {
           <div className="mt-5">
             <Headline lines={item.headline} />
           </div>
-          <p className="mt-6 max-w-sm text-base text-muted">{item.desc}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-5">
+          <p className="mt-5 max-w-sm text-sm text-muted">{item.desc}</p>
+          <div className="mt-7 flex flex-wrap items-center gap-5">
             <Magnet>
               <Link
                 to={`/shop/${item.slug}`}
