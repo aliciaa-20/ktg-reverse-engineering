@@ -1,46 +1,21 @@
 # Design tokens
 
-Filled during S1 Recon. Dev A copies these into `@theme` in `src/index.css` and the font link into `index.html`.
+Starting guess = Desants "Midnight Ember" preset (same fonts per user). Describer to confirm the ❓ rows.
 
 ## Colours
-| Role | Description from describer | Hex we picked |
+| Role | Description | Hex we picked |
 |---|---|---|
-| page background | | |
-| surface (cards, panels) | | |
-| primary (buttons, links) | | |
-| primary hover | | |
-| secondary / accent | | |
-| text | | |
-| muted text | | |
-| border / divider | | |
-| success / warning / error | | |
-| gradients | | |
+| page background | ivory? ❓ (or dark?) | #FAF8F5 |
+| dark / primary | obsidian | #0D0D12 |
+| accent | ❓ orange (Ember) / gold (Luxe) / other | #E86A17 |
+| text dark | slate | #2A2A35 |
 
-Light or dark theme overall:
+## Typography (same as Desants)
+- Headings: Inter, bold, tight tracking
+- Drama: Playfair Display italic (big contrasting words)
+- Data / labels: JetBrains Mono
+- Hero wheel: each product's text uses a **different font** ❓ which ones
 
-## Typography
-| Use | Font shape | Weight | Size guess | Notes (caps, letter-spacing) |
-|---|---|---|---|---|
-| H1 / hero | | | | |
-| H2 / section title | | | | |
-| H3 / card title | | | | |
-| body | | | | |
-| small / caption | | | | |
-| button | | | | |
-| nav link | | | | |
-
-Google Font picked:
-
-## Shape and spacing
-- Corner radius (buttons / cards / inputs):
-- Shadows:
-- Borders:
-- Content max width (fraction of screen):
-- Section vertical spacing (tight / normal / roomy):
-- Gap between cards:
-
-## Motion
-- Hover transitions, animations on load, scroll effects:
-
-## Breakpoints seen (zoom, if allowed)
-- 
+## Shape
+- Containers rounded-[2rem]–[3rem]; buttons pill; noise overlay 0.05
+- Buttons: scale(1.03) on hover, sliding background span

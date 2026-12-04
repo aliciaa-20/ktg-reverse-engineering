@@ -7,10 +7,14 @@ Recreation of the reference website for the KTG UI Reverse Engineering Challenge
 - **Report:** [docs/REPORT.md](docs/REPORT.md)
 
 ## Tech stack
-Vite · React 19 · React Router · Tailwind CSS v4 · Netlify · Claude Code (AI coding assistant)
+Vite · React 19 · React Router · Tailwind CSS v4 · GSAP (ScrollTrigger) · Lucide icons · Netlify · Claude Code (AI coding assistant)
 
 ## Features implemented
 _Updated on every push from [docs/FEATURES.md](docs/FEATURES.md)._
+
+- **Home:** pinned scroll hero with a rotating product wheel (phones, laptops, headphones, smartwatches, chargers); copy and typeface change per product
+- **Navigation:** floating pill navbar with search, wishlist and bag counters, sign in, mobile menu
+- **Catalogue:** shared product data for six categories; shop, new in, PC builder and offers pages in progress
 
 ## Screenshots
 _Added at submission (docs/screenshots/)._

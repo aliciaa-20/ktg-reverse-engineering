@@ -1,12 +1,20 @@
-import { Outlet } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Outlet, useLocation } from 'react-router-dom'
+import Navbar from './Navbar.jsx'
+import Footer from './Footer.jsx'
 
-// Shared shell: navbar + footer go here once the spec describes them.
 export default function Layout() {
+  const { pathname } = useLocation()
+  useEffect(() => window.scrollTo(0, 0), [pathname])
+
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="flex min-h-screen flex-col">
+      <div className="noise-overlay" aria-hidden="true" />
+      <Navbar />
       <main className="flex-1">
         <Outlet />
       </main>
+      <Footer />
     </div>
   )
 }

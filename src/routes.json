@@ -1,3 +1,8 @@
 [
-  { "path": "/", "name": "home" }
+  { "path": "/", "name": "home" },
+  { "path": "/shop", "name": "shop" },
+  { "path": "/shop/smartphones", "name": "shop-smartphones" },
+  { "path": "/new-in", "name": "new-in" },
+  { "path": "/pc-builder", "name": "pc-builder" },
+  { "path": "/offers", "name": "offers" }
 ]
