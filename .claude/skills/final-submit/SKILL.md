@@ -38,7 +38,7 @@ Stage by stage (S1–S5) with times, drawn from both devlogs. A few bullets each
 From FEATURES.md, grouped by screen; include interactions and responsive behaviour. Say honestly what is partial.
 
 ## Challenges faced
-From the "problem" column of the devlogs plus the structural ones (no DevTools or screenshots of the reference, estimating colours/fonts/spacing by eye, responsive behaviour inferred because the session is locked to fullscreen, keeping two laptops in sync). Each with how we handled it.
+From the "problem" column of the devlogs plus the structural ones (no DevTools on the viewing laptop, estimating colours/fonts/spacing by eye, responsive behaviour inferred because the session is locked to fullscreen, keeping two laptops in sync). Each with how we handled it.
 
 ## Screenshots
 Desktop screenshot of each screen, plus one mobile, with image links: `![Home – desktop](screenshots/home-desktop.png)`.

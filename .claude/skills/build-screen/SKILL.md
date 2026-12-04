@@ -7,7 +7,7 @@ description: Build or update one screen of the recreated site from its spec (doc
 
 Argument: the screen name, matching `docs/spec/screens/<screen>.md`. If none is given, ask which one.
 
-Never open or fetch the reference site. The spec and any photos the user pastes are the only sources.
+Never open or fetch the reference site. The spec and the user's notes are the only sources.
 
 ## Steps
 

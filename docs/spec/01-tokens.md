@@ -1,6 +1,6 @@
 # Design tokens
 
-Starting guess = Desants "Midnight Ember" preset (same fonts per user). Describer to confirm the ❓ rows.
+Initial tokens (later refined; see src/index.css for the final values).
 
 ## Colours
 | Role | Description | Hex we picked |

@@ -89,9 +89,9 @@ export default function Footer() {
 
         <div className="grid gap-10 py-16 sm:grid-cols-2 md:grid-cols-4">
           <div className="space-y-2.5 text-xs text-text/85">
-            <p className="flex items-center gap-2"><MapPin size={13} className="text-muted" /> NEXORA HQ, Koramangala, Bangalore 560034</p>
-            <p className="flex items-center gap-2"><Phone size={13} className="text-muted" /> +91 1800-NEXORA</p>
-            <p className="flex items-center gap-2"><Mail size={13} className="text-muted" /> support@nexora.com</p>
+            <p className="flex items-center gap-2"><MapPin size={13} className="text-accent" /> NEXORA HQ, Koramangala, Bangalore 560034</p>
+            <p className="flex items-center gap-2"><Phone size={13} className="text-accent" /> +91 1800-NEXORA</p>
+            <p className="flex items-center gap-2"><Mail size={13} className="text-accent" /> support@nexora.com</p>
             <div className="flex gap-4 pt-3">
               {socials.map((s) => (
                 <a key={s.label} href="#" aria-label={s.label} className="text-muted transition-colors hover:text-text">

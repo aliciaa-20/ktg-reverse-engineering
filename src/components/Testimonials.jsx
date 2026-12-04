@@ -54,7 +54,16 @@ export default function Testimonials() {
         </div>
 
         <figure key={active} className="animate-[text-swap_450ms_var(--ease-smooth)_both]">
-          <span aria-hidden="true" className="font-drama text-6xl leading-none text-accent">”</span>
+          <svg aria-hidden="true" width="44" height="36" viewBox="0 0 44 36" fill="none" className="text-accent">
+            {/* outlined "99"-style closing quote */}
+            <path
+              d="M4 4h12v12c0 8-4 14-12 16M26 4h12v12c0 8-4 14-12 16"
+              stroke="currentColor"
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
           <blockquote className="mt-2 max-w-4xl text-3xl leading-[1.1] font-semibold tracking-tightest text-ink md:text-[2.75rem]">
             {c.quote}
           </blockquote>

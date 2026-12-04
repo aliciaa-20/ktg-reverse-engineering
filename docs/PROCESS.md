@@ -18,7 +18,7 @@ The login screen says the session ends **permanently** on any of these: Esc (eve
 ### On the day, before logging in
 - [ ] Quit every other app (Task Manager if needed). Do not disturb on.
 - [ ] Charger plugged in.
-- [ ] Ask the organisers: (1) may we take **phone photos** of the screen? (2) is **Ctrl+scroll zoom** allowed? Write the answers in the team chat.
+- [ ] Ask the organisers whether **Ctrl+scroll zoom** is allowed. Write the answer in the team chat.
 - [ ] Log in only when both devs are ready to type (one login only).
 
 ### While the session is live
@@ -37,12 +37,12 @@ The login screen says the session ends **permanently** on any of these: Esc (eve
 | Dev A | Types the global specs, owns tokens/layout/shared components/routes, builds A-screens |
 | Dev B | Types screen specs, builds B-screens |
 
-**Channel:** the describer speaks and a dev types straight into the spec file. If the devs are busy, the describer types on their phone into the team chat and a dev pastes it in. If phone photos are allowed, they go in the chat and get pasted into Claude with the spec.
+**Channel:** the describer speaks and a dev types straight into the spec file. If the devs are busy, the describer types on their phone into the team chat and a dev pastes it in.
 
 ## 3. Timeline (10:00–3:00)
 | Time | Stage | Describer | Dev A | Dev B |
 |---|---|---|---|---|
-| 10:00–10:10 | Briefing | Ask the photo and zoom questions; run the checklist; log in | `git pull`, `npm run dev` | Same |
+| 10:00–10:10 | Briefing | Ask the zoom question; run the checklist; log in | `git pull`, `npm run dev` | Same |
 | 10:10–10:30 | **S1 Recon** | Click through every screen once. Dictate the sitemap, then tokens | Type `00-sitemap.md`, `01-tokens.md`; set `@theme` + font; push | Type screen specs as they're dictated |
 | 10:30–12:15 | **S2 Breadth** | Dictate screen specs in priority order | Layout (nav/footer), shared components, A-screens | B-screens |
 | 12:15–1:45 | **S3 Fidelity** | Diff passes, screen by screen | Apply diffs | Apply diffs |

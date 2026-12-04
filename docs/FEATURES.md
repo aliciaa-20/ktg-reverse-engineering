@@ -5,7 +5,7 @@ Kept current by `/push-update`. Status: ✅ done · 🟡 partial · ❌ missing.
 ## Screens
 | Screen | Route | Layout | Visual fidelity | Responsive | Owner |
 |---|---|---|---|---|---|
-| Home | / | ✅ | 🟡 hero, marquee, manifesto, footer from photos; later sections pending | 🟡 inferred | A |
+| Home | / | ✅ | ✅ all home sections built | 🟡 inferred | A |
 | Shop / category | /shop, /shop/:category | ❌ stub | ❌ | ❌ | B |
 | New in | /new-in | ❌ stub | ❌ | ❌ | B |
 | PC builder | /pc-builder | ❌ stub | ❌ | ❌ | B |
