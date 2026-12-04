@@ -43,7 +43,7 @@ Centred CTA "See all <tab>" with black arrow circle. Trending = Galaxy Z Fold 6,
 ## 6. Spotlight (dark)
 "—— SPOTLIGHT" · "Built to be *held.*" (held in lavender serif italic) · bottom-left: "The devices our team reaches for first. Scroll to move through them — each opens with full specs and live stock."
 6 equal tall cards: iPhone 16 Pro Max, MacBook Pro 16", iPad Pro, Sony LED (TODO(spec): assumed BRAVIA Mini LED TV), Sony WH-1000XM5, Apple Watch Series 10.
-Card: number, category pill, brand, name, spec chips, price, round white arrow. Section pins; scrolling down slides cards forward 1→6, up slides back.
+Cards large (~36vw × 64vh). Card: number, liquid-glass category pill, brand, name, spec chips, price, round white arrow. Section pins; the whole strip (intro column + cards) slides left as you scroll down, back on scroll up; progress bar along the bottom.
 
 ## 7. Launch offer (light section, dark rounded card)
 "—— NEXORA LAUNCH SPECIAL" · "10% off" / "*your first device.*" (lavender serif italic) · "Get 10% off on your first order. Minimum order ₹5,000."

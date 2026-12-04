@@ -33,7 +33,7 @@ Kept current by `/push-update`. Status: ✅ done · 🟡 partial · ❌ missing.
 | Home | Departments bento grid (6 categories, image zoom on hover, links to category pages) | ✅ |
 | All | Cursor ring grows into filled "EXPLORE" circle over department cards | ✅ |
 | Footer | Newsletter email validation + success state | ✅ |
-| Home | Spotlight: pinned horizontal carousel driven by scroll (forward down, back up); swipeable on mobile | ✅ |
+| Home | Spotlight: pinned horizontal strip driven by scroll (intro + cards move together), bottom progress bar, liquid-glass pills; swipeable on mobile | ✅ |
 | All | Glowing gradient scroll-progress line at top of window | ✅ |
 | Home | Launch offer: live countdown, copy-to-clipboard code with confirmation | ✅ |
 | Navbar | Shop mega menu on hover (category list + live preview card, navbar turns white); "/" focuses search | ✅ |

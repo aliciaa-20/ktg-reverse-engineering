@@ -15,29 +15,30 @@ const items = ORDER.map((id) => byTag('spotlight').find((p) => p.id === id)).fil
 function SpotlightCard({ p, index }) {
   const slug = p.category === 'tv' ? '' : `/${p.category}`
   return (
-    <article className="group relative h-[min(34rem,70vh)] w-[min(24rem,80vw)] shrink-0 overflow-hidden rounded-card bg-surface">
+    <article className="group relative aspect-[4/5] w-[78vw] shrink-0 overflow-hidden rounded-card bg-surface md:aspect-auto md:h-[64vh] md:w-[36vw]">
       <img src={p.image} alt={p.name} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-smooth)] group-hover:scale-[1.04]" />
-      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
-      <div className="absolute inset-x-0 top-0 flex items-start justify-between p-5">
+      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black via-black/25 to-transparent" />
+      <div className="absolute inset-x-0 top-0 flex items-start justify-between p-5 md:p-6">
         <span className="font-mono text-[10px] text-white/70">{String(index + 1).padStart(2, '0')}</span>
-        <span className="rounded-full bg-white/10 px-3 py-1 font-mono text-[10px] tracking-[0.2em] text-white uppercase backdrop-blur-md">
+        {/* liquid-glass pill */}
+        <span className="rounded-full border border-white/25 bg-white/10 px-3 py-1.5 font-mono text-[10px] tracking-[0.2em] text-white uppercase shadow-[inset_0_1px_0_rgb(255_255_255_/_0.35),0_8px_24px_rgb(0_0_0_/_0.25)] backdrop-blur-xl backdrop-saturate-150">
           {categoryName(p.category)}
         </span>
       </div>
-      <div className="absolute inset-x-0 bottom-0 p-5">
+      <div className="absolute inset-x-0 bottom-0 p-5 md:p-6">
         <p className="font-mono text-[10px] tracking-[0.2em] text-white/70 uppercase">{p.brand}</p>
-        <h3 className="mt-1 text-3xl font-semibold tracking-tightest text-white md:text-4xl">{p.name}</h3>
+        <h3 className="mt-1 text-3xl font-semibold tracking-tightest text-white md:text-5xl">{p.name}</h3>
         <ul className="mt-3 flex flex-wrap gap-1.5">
           {p.specs.map((s) => (
-            <li key={s} className="rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] text-white/80">{s}</li>
+            <li key={s} className="rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] text-white/80 backdrop-blur-sm">{s}</li>
           ))}
         </ul>
         <div className="mt-5 flex items-center justify-between">
-          <p className="text-xl font-semibold tracking-tight text-white">{formatPrice(p.price)}</p>
+          <p className="text-xl font-semibold tracking-tight text-white md:text-2xl">{formatPrice(p.price)}</p>
           <Link
             to={`/shop${slug}`}
             aria-label={`View ${p.name}`}
-            className="grid h-10 w-10 place-items-center rounded-full bg-white text-ink transition-transform duration-200 group-hover:translate-x-0.5 active:scale-[0.97]"
+            className="grid h-11 w-11 place-items-center rounded-full bg-white text-ink transition-transform duration-200 group-hover:translate-x-0.5 active:scale-[0.97]"
           >
             <ArrowRight size={16} />
           </Link>
@@ -47,16 +48,18 @@ function SpotlightCard({ p, index }) {
   )
 }
 
-// Pinned on desktop: scrolling down slides the cards forward (1 -> 6), scrolling up slides them back.
+// Pinned on desktop: the whole strip (intro column + cards) slides left as you scroll down,
+// and back as you scroll up; a bar along the bottom shows progress.
 export default function Spotlight() {
   const sectionRef = useRef(null)
   const trackRef = useRef(null)
+  const barRef = useRef(null)
 
   useEffect(() => {
     const mm = gsap.matchMedia()
     mm.add('(min-width: 768px)', () => {
       const track = trackRef.current
-      const distance = () => Math.max(track.scrollWidth - track.parentElement.clientWidth, 0)
+      const distance = () => Math.max(track.scrollWidth - window.innerWidth, 0)
       gsap.to(track, {
         x: () => -distance(),
         ease: 'none',
@@ -67,6 +70,7 @@ export default function Spotlight() {
           pin: true,
           scrub: 0.6,
           invalidateOnRefresh: true,
+          onUpdate: (self) => (barRef.current.style.transform = `scaleX(${self.progress})`),
         },
       })
     })
@@ -75,27 +79,29 @@ export default function Spotlight() {
 
   return (
     <section ref={sectionRef} className="relative overflow-hidden bg-bg text-text md:h-screen">
-      <div className="grid h-full gap-10 px-5 py-20 md:grid-cols-[30%_minmax(0,1fr)] md:px-8 md:py-24">
-        <div className="flex flex-col justify-between">
-          <div>
-            <SectionLabel>Spotlight</SectionLabel>
-            <h2 className="mt-4 text-5xl font-semibold tracking-tightest md:text-6xl">
-              Built to be <span className="font-drama font-normal tracking-normal text-[#b3b5ff] italic">held.</span>
-            </h2>
+      <div className="overflow-x-auto md:h-full md:overflow-visible">
+        <div ref={trackRef} className="flex h-full w-max items-center gap-6 px-5 py-20 will-change-transform md:px-8 md:py-0">
+          {/* intro column travels with the cards */}
+          <div className="flex w-[78vw] shrink-0 flex-col justify-between self-stretch md:h-[64vh] md:w-[30vw] md:self-center md:pr-10">
+            <div>
+              <SectionLabel>Spotlight</SectionLabel>
+              <h2 className="mt-4 text-5xl font-semibold tracking-tightest md:text-6xl">
+                Built to be <span className="font-drama font-normal tracking-normal text-[#b3b5ff] italic">held.</span>
+              </h2>
+            </div>
+            <p className="mt-6 max-w-xs text-sm text-muted">
+              The devices our team reaches for first. Scroll to move through them — each opens with full specs and live stock.
+            </p>
           </div>
-          <p className="max-w-xs text-sm text-muted">
-            The devices our team reaches for first. Scroll to move through them — each opens with full specs and live stock.
-          </p>
+          {items.map((p, i) => (
+            <SpotlightCard key={p.id} p={p} index={i} />
+          ))}
         </div>
+      </div>
 
-        {/* track: scroll-driven on desktop, swipeable on mobile */}
-        <div className="-mx-5 overflow-x-auto px-5 md:mx-0 md:overflow-hidden md:rounded-card md:px-0">
-          <div ref={trackRef} className="flex h-full items-center gap-5 will-change-transform">
-            {items.map((p, i) => (
-              <SpotlightCard key={p.id} p={p} index={i} />
-            ))}
-          </div>
-        </div>
+      {/* progress bar along the bottom */}
+      <div aria-hidden="true" className="absolute right-8 bottom-8 left-8 hidden h-px bg-white/10 md:block">
+        <div ref={barRef} className="h-full origin-left bg-white/70" style={{ transform: 'scaleX(0)' }} />
       </div>
     </section>
   )
