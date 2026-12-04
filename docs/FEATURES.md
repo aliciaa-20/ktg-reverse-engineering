@@ -10,6 +10,11 @@ Kept current by `/push-update`. Status: ✅ done · 🟡 partial · ❌ missing.
 | New in | /new-in → /shop?newArrival=true | ✅ | 🟡 | 🟡 | A |
 | PC builder | /pc-builder | ✅ | ✅ | 🟡 | A |
 | Offers | /offers | ✅ | ✅ | ✅ | A |
+| Product detail | /products/:id | ✅ | ✅ | 🟡 inferred | A |
+| Cart (filled, empty, order placed) | /cart | ✅ | ✅ | 🟡 inferred | A |
+| Wishlist (signed out / signed in) | /wishlist | ✅ | 🟡 signed-in layout inferred | 🟡 | A |
+| Sign in + Reset Password dialog | /login | ✅ | ✅ | ✅ | A |
+| Create account | /register | ✅ | ✅ | ✅ | A |
 
 ## Shared components
 | Component | Used on | Status |
@@ -18,8 +23,9 @@ Kept current by `/push-update`. Status: ✅ done · 🟡 partial · ❌ missing.
 | Navbar: logo, Shop dropdown, links, search with "/" shortcut, wishlist/bag badges, sign in, sticky blur, mobile menu | all | ✅ |
 | Footer: newsletter with validation, contact with icons, 3 link columns, gradient wordmark, copyright + back to top | all | ✅ |
 | Section label ("—— LABEL", accent) | home, footer | ✅ |
-| Bag + wishlist store | all | ✅ |
-| Product card (wishlist, rating, price + MRP, add to bag) | home, shop pages | ✅ |
+| Bag (lines with colour/variant/qty), wishlist and account store, saved in localStorage | all | ✅ |
+| Product card (wishlist, rating, price + MRP, add to bag, NEW badge, whole card opens product page) | home, shop, product, wishlist | ✅ |
+| Auth card + icon field, empty state | sign in, register, cart, wishlist | ✅ |
 | In-site cursor: dot follows pointer, outer ring chases it (#5e61ff), native cursor kept | all | ✅ |
 
 ## Interactions
@@ -57,6 +63,17 @@ Kept current by `/push-update`. Status: ✅ done · 🟡 partial · ❌ missing.
 | PC builder | Live power use, parts total, build adjustment, final price; "All parts work together"; Add PC to Cart enabled only for a valid full build; Start again resets | ✅ |
 | PC builder | Three.js model: parts drop in as chosen, Open up slider explodes it (case back, parts forward), zoom/reset, drag to rotate | ✅ |
 | PC builder | Part chips under the slider | 🟡 labels only |
+| Shop | One catalogue page; every category, brand, New In and search link pre-applies its filter through the query | ✅ |
+| Shop | Category + brand filters apply instantly; price range + customer rating apply on Apply Filters; Reset; sort (newest, price, rating); in-page search | ✅ |
+| Shop | 12 products per page with Previous / page numbers / Next (shown only when needed) | ✅ |
+| Navbar | Shop menu category icons in each category's colour; hovered row shows ↗ | ✅ |
+| Navbar | Logo: accent fill slides up from the bottom of the N tile on hover, back down on leave | ✅ |
+| Navbar | Search: Enter opens the catalogue with that search; heart → wishlist, bag → cart, Sign in → sign in (blue on hover); signed-in name, click to sign out | ✅ |
+| Product | Photos / 3D view toggle, thumbnails; colour + storage choices; quantity limited by stock; delivery date; Add to Cart; Buy Now → cart; wishlist; perks | ✅ |
+| Product | Technical Specifications / Customer Reviews tabs; "You may also like" from the same category | ✅ |
+| Cart | Quantity stepper, remove, Hold again; promo codes (NEXORA10, FLAT2000 with minimum order); subtotal, bundle saving (PC build adjustment), free shipping, 18% GST, total | ✅ |
+| Cart | Checkout: signed out → sign in and back; signed in → order placed (simulated) | ✅ |
+| Auth | Sign in with demo or registered account, error on wrong password; register with validation; Forgot Password dialog | ✅ |
 
 ## Performance
 - Hero loop, particles and auto-advance pause when off-screen or tab hidden; no per-frame layout reads; magnet positions cached
@@ -66,4 +83,7 @@ Kept current by `/push-update`. Status: ✅ done · 🟡 partial · ❌ missing.
 ## Known gaps
 - Order of manifesto vs departments unconfirmed
 - PC builder: build adjustment formula inferred from one total; part chips not interactive
-- Shop: fine visual details unconfirmed
+- Shop: catalogue has 26 products where the reference has 24; brand list includes extra brands
+- Product: only the Z Fold 6 has its own colours, storage, stock and specs; 3D view tilts the photo
+- Cart: what "Hold again" does and what drives "Bundle saving" are inferred; no checkout page after the cart
+- Signed-in navbar and signed-in wishlist layout inferred; footer About / Contact / FAQ have no pages

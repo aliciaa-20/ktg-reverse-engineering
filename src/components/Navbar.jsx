@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { Search, Heart, ShoppingBag, Menu, X } from 'lucide-react'
 import { useShop } from '../store/ShopContext.jsx'
 import Logo from './Logo.jsx'
@@ -28,7 +28,8 @@ function Badge({ n }) {
 }
 
 export default function Navbar() {
-  const { bag, wishlist } = useShop()
+  const { bagCount, wishlist, user, signOut } = useShop()
+  const navigate = useNavigate()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const [shopOpen, setShopOpen] = useState(false)
@@ -105,23 +106,50 @@ export default function Navbar() {
             <input
               ref={searchRef}
               type="search"
+              aria-label="Search devices and brands"
+              // Enter opens the catalogue filtered by the search
+              onKeyDown={(e) => {
+                const q = e.currentTarget.value.trim()
+                if (e.key === 'Enter' && q) {
+                  navigate(`/shop?q=${encodeURIComponent(q)}`)
+                  e.currentTarget.blur()
+                }
+              }}
               placeholder="Search devices, brands..."
               className="flex-1 bg-transparent text-[13px] text-current outline-none placeholder:text-muted"
             />
             <kbd className="rounded-md border border-line px-1.5 font-mono text-[10px] text-muted">/</kbd>
           </label>
-          <button aria-label="Wishlist" className="relative p-2 transition-transform duration-100 active:scale-90">
+          <Link to="/wishlist" aria-label="Wishlist" className="relative rounded-full p-2 transition-[transform,background-color] duration-100 hover:bg-accent/10 active:scale-90">
             <Heart size={18} />
             <Badge n={wishlist.length} />
-          </button>
-          <button aria-label="Bag" className="relative p-2 transition-transform duration-100 active:scale-90">
+          </Link>
+          <Link to="/cart" aria-label="Bag" className="relative rounded-full p-2 transition-[transform,background-color] duration-100 hover:bg-accent/10 active:scale-90">
             <ShoppingBag size={18} />
-            <Badge n={bag.length} />
-          </button>
+            <Badge n={bagCount} />
+          </Link>
           <Magnet padding={40} strength={7} className="ml-1 hidden sm:inline-block">
-            <button className={`rounded-full px-4 py-1.5 text-[13px] font-medium ${light ? 'bg-ink text-white' : 'bg-text text-bg'} transition-transform active:scale-95`}>
-              Sign in
-            </button>
+            {user ? (
+              // TODO(spec): signed-in navbar not seen; shows the first name, click signs out
+              <button
+                onClick={() => {
+                  signOut()
+                  navigate('/')
+                }}
+                title="Sign out"
+                className={`flex items-center gap-2 rounded-full py-1 pr-3.5 pl-1 text-[13px] font-medium ${light ? 'bg-ink text-white' : 'bg-text text-bg'} transition-transform active:scale-95`}
+              >
+                <span className="grid h-6 w-6 place-items-center rounded-full bg-accent text-[11px] font-bold text-white">{user.name[0]?.toUpperCase()}</span>
+                {user.name.split(' ')[0]}
+              </button>
+            ) : (
+              <Link
+                to="/login"
+                className={`block rounded-full px-4 py-1.5 text-[13px] font-medium transition-[transform,background-color] hover:bg-accent hover:text-white active:scale-95 ${light ? 'bg-ink text-white' : 'bg-text text-bg'}`}
+              >
+                Sign in
+              </Link>
+            )}
           </Magnet>
           <button aria-label="Menu" className="p-2 transition-transform duration-100 active:scale-90 md:hidden" onClick={() => setOpen((o) => !o)}>
             {open ? <X size={20} /> : <Menu size={20} />}

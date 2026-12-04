@@ -73,26 +73,28 @@ export default function Shop() {
   const brand = params.get('brand') ?? 'all'
   const newOnly = params.get('newArrival') === 'true'
 
-  const [query, setQuery] = useState('')
+  // search text lives in ?q= so the navbar search can open the catalogue with it
+  const query = params.get('q') ?? ''
   const [sort, setSort] = useState('newest')
   const [draft, setDraft] = useState({ min: '', max: '', rating: 0 })
   const [applied, setApplied] = useState(draft)
   const [filtersOpen, setFiltersOpen] = useState(false)
 
   // filters live in the query, so the page never remounts or jumps to the top when they change
-  const setFilter = (key, value) => {
+  // empty = no filter; typing replaces the history entry instead of adding one per keystroke
+  const setFilter = (key, value, replace = false) => {
     const next = new URLSearchParams(params)
-    if (value === 'all') next.delete(key)
+    if (!value) next.delete(key)
     else next.set(key, value)
-    setParams(next, { preventScrollReset: true })
+    setParams(next, { preventScrollReset: true, replace })
   }
-  const setCategory = (slug) => setFilter('category', slug)
-  const setBrand = (b) => setFilter('brand', b === 'all' ? 'all' : b.toLowerCase())
+  const setQuery = (q) => setFilter('q', q, true)
+  const setCategory = (slug) => setFilter('category', slug === 'all' ? '' : slug)
+  const setBrand = (b) => setFilter('brand', b === 'all' ? '' : b.toLowerCase())
   const reset = () => {
     const empty = { min: '', max: '', rating: 0 }
     setDraft(empty)
     setApplied(empty)
-    setQuery('')
     setParams({})
   }
 

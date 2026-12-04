@@ -11,7 +11,7 @@ Nexora is a recreated e-commerce storefront for smartphones, laptops, headphones
 | Tool | Used for |
 |---|---|
 | React 19 + Vite 7 | Component-based single-page app, fast dev server and production build |
-| React Router 7 | Routes for Home, Shop and category pages, New In, PC Builder and Offers |
+| React Router 7 | Routes for Home, the Shop catalogue (categories, brands, New In and search as query filters), product pages, PC Builder, Offers, Cart, Wishlist, Sign in and Register |
 | Tailwind CSS v4 | Styling through a central design-token theme (`@theme` in `src/index.css`) |
 | GSAP + ScrollTrigger | Scroll-linked animation: pinned horizontal carousel, word-by-word text reveal, count-up stats |
 | Lucide React | Icon set (navigation, product actions, perks, contact) |
@@ -57,6 +57,7 @@ The category colours carry through the whole experience: the hero label, the CTA
 7. **Motion refinement.** Spring physics, interruptible and flickable ring, anchored menus, press feedback (Apple fluid-interface principles).
 8. **Performance and stability.** Paused off-screen animation loops, cheaper reflections, cached measurements, crash fixes on route changes.
 9. **Inner pages.** Shop catalogue with filters (New In reuses it), Offers page with promo codes, and the PC Builder: parts data with compatibility rules first, then the step list, part cards and live price summary, then the Three.js model with its exploded view.
+10. **Shopping flow.** One catalogue page driven by query filters with pagination; product detail pages; a bag that keeps colour, variant and quantity per line; the cart with promo codes, bundle saving and GST; wishlist; sign in, reset password and create account, all kept in the browser between visits.
 
 ## 4. React Bits components
 
@@ -83,6 +84,8 @@ These components follow React Bits patterns. We re-implemented each in-house so 
   - Perk icons spin 360° on hover; the "Browse all" link has an animated underline.
   - Countdown digits roll like a slot machine; the offer code copies to the clipboard.
   - The navbar hides on scroll down and returns as a light bar on scroll up.
+  - The logo's N tile fills with the accent colour from the bottom on hover and drains back down on leave.
+  - Shop menu icons carry each category's colour; Sign in turns blue on hover.
 
 ## 6. Responsiveness and code quality
 
@@ -104,4 +107,5 @@ These components follow React Bits patterns. We re-implemented each in-house so 
 | Hosting deploy limits | Added a build-skip rule for documentation-only commits and batched deployments |
 | Keeping a custom PC build valid | Every part carries its specs (socket, memory type, size, wattage); each choice is checked against the parts already picked, clashing parts are dimmed with the reason, and checkout stays disabled until all eight parts fit together |
 | A 3D model without slowing the site | Three.js loads only on the PC Builder page, and the scene redraws only while something is moving |
+| Category links that felt like separate pages | Moved every filter into the address query of a single catalogue page, so switching category keeps scroll position and search text and never reloads the page |
 | Two developers editing one codebase | File ownership rules, per-laptop dev logs and rebase-before-push |

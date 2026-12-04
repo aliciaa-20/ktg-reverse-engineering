@@ -5,5 +5,10 @@
   { "path": "/shop?category=laptops", "name": "shop-laptops" },
   { "path": "/shop?newArrival=true", "name": "new-in" },
   { "path": "/pc-builder", "name": "pc-builder" },
-  { "path": "/offers", "name": "offers" }
+  { "path": "/offers", "name": "offers" },
+  { "path": "/products/galaxy-z-fold-6", "name": "product" },
+  { "path": "/cart", "name": "cart" },
+  { "path": "/wishlist", "name": "wishlist" },
+  { "path": "/login", "name": "login" },
+  { "path": "/register", "name": "register" }
 ]

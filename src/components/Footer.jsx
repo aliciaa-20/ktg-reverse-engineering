@@ -9,7 +9,15 @@ const columns = [
   { title: 'Shop', links: categories.map((c) => ({ label: c.name, to: `/shop?category=${c.slug}` })) },
   {
     title: 'Account',
-    links: ['Profile', 'Orders', 'Wishlist', 'Cart', 'Sign in', 'Create account'].map((l) => ({ label: l, to: '#' })),
+    // TODO(spec): no profile or orders pages; they go to sign in
+    links: [
+      { label: 'Profile', to: '/login' },
+      { label: 'Orders', to: '/login' },
+      { label: 'Wishlist', to: '/wishlist' },
+      { label: 'Cart', to: '/cart' },
+      { label: 'Sign in', to: '/login' },
+      { label: 'Create account', to: '/register' },
+    ],
   },
   {
     title: 'Company',

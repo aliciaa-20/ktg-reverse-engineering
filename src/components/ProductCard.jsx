@@ -1,7 +1,8 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { Heart, Plus, Check, Star } from 'lucide-react'
 import { useShop } from '../store/ShopContext.jsx'
-import { formatPrice, isNew } from '../data/products.js'
+import { formatPrice, isNew, optionsFor } from '../data/products.js'
 import useTilt from '../lib/useTilt.js'
 
 // Product tile: image with wishlist heart; brand, rating, name, price (+ struck MRP);
@@ -16,7 +17,9 @@ export default function ProductCard({ product: p, solid = false }) {
   const tilt = useTilt({ max: 6, lift: 8 })
 
   const add = () => {
-    addToBag(p.id)
+    // quick add uses the default colour and storage
+    const { colors, storage } = optionsFor(p)
+    addToBag(p.id, { color: colors[0], variant: storage?.[0] })
     setAdded(true)
     setTimeout(() => setAdded(false), 1200)
   }
@@ -30,8 +33,10 @@ export default function ProductCard({ product: p, solid = false }) {
       onPointerDown={tilt.onPointerDown}
       onPointerUp={tilt.onPointerUp}
       onPointerCancel={tilt.onPointerCancel}
-      className={`group/card flex flex-col ${solid ? 'overflow-hidden rounded-[1.4rem] bg-paper' : '-m-3 rounded-[1.6rem] bg-transparent p-3 shadow-[0_0_0_rgb(0_0_0_/_0)]'} transition-[background-color,box-shadow] duration-300 hover:bg-white hover:shadow-[0_28px_48px_-18px_rgb(11_11_15_/_0.35)]`}
+      className={`group/card relative flex flex-col ${solid ? 'overflow-hidden rounded-[1.4rem] bg-paper' : '-m-3 rounded-[1.6rem] bg-transparent p-3 shadow-[0_0_0_rgb(0_0_0_/_0)]'} transition-[background-color,box-shadow] duration-300 hover:bg-white hover:shadow-[0_28px_48px_-18px_rgb(11_11_15_/_0.35)]`}
     >
+      {/* the whole card opens the product page; the heart and add buttons sit above this link */}
+      <Link to={`/products/${p.id}`} aria-label={`View ${p.name}`} className="absolute inset-0 z-[1] rounded-[inherit]" />
       {/* solid: the image fills the card edge to edge; the card's rounded corners clip it */}
       <div className={`relative aspect-[4/5] overflow-hidden bg-black/5 ${solid ? '' : 'rounded-[1.1rem]'}`}>
         <img
@@ -60,7 +65,7 @@ export default function ProductCard({ product: p, solid = false }) {
           aria-label={liked ? 'Remove from wishlist' : 'Add to wishlist'}
           aria-pressed={liked}
           onClick={() => toggleWishlist(p.id)}
-          className="absolute top-3 right-3 grid h-8 w-8 place-items-center rounded-full bg-white/90 text-ink shadow-sm backdrop-blur transition-transform active:scale-90"
+          className="absolute top-3 right-3 z-10 grid h-8 w-8 place-items-center rounded-full bg-white/90 text-ink shadow-sm backdrop-blur transition-transform active:scale-90"
         >
           <Heart size={15} className={liked ? 'fill-red-500 text-red-500' : ''} />
         </button>
@@ -89,7 +94,7 @@ export default function ProductCard({ product: p, solid = false }) {
           data-cursor=""
           onClick={add}
           aria-label={`Add ${p.name} to bag`}
-          className="flex h-9 items-center overflow-hidden rounded-full bg-ink px-2.5 text-sm font-medium text-white transition-[padding] duration-300 group-hover/card:px-4 active:scale-95"
+          className="relative z-10 flex h-9 items-center overflow-hidden rounded-full bg-ink px-2.5 text-sm font-medium text-white transition-[padding] duration-300 group-hover/card:px-4 active:scale-95"
         >
           {added ? <Check size={16} /> : <Plus size={16} />}
           <span className="max-w-0 overflow-hidden whitespace-nowrap transition-[max-width,margin] duration-300 group-hover/card:ml-1.5 group-hover/card:max-w-12">

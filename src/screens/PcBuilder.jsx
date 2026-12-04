@@ -89,7 +89,10 @@ function Summary({ build, issues, onReset }) {
   const ok = isComplete(build) && problems.length === 0
 
   const addPc = () => {
-    addToBag(`pc-${Object.values(build).join('+')}`)
+    // the build adjustment shows up in the cart as "Bundle saving"
+    addToBag(`pc-${Object.values(build).join('+')}`, {
+      custom: { name: 'NEXORA Custom PC', desc: [parts.cpu?.name, parts.gpu?.name].filter(Boolean).join(' + '), price: total, saving: adjustment },
+    })
     setAdded(true)
     setTimeout(() => setAdded(false), 1500)
   }

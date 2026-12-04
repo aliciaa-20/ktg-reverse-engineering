@@ -62,4 +62,7 @@ export const categoryName = (slug) => categories.find((c) => c.slug === slug)?.n
 export const byCategory = (slug) => products.filter((p) => p.category === slug)
 // "NEW" badge + the New In listing (/shop?newArrival=true)
 export const isNew = (p) => Boolean(p.newArrival) || p.tags.includes('new')
+// Colour / storage choices. TODO(spec): only the Z Fold 6 has real ones; the rest use these defaults
+const DEFAULT_STORAGE = { smartphones: ['128GB', '256GB', '512GB'], tablets: ['128GB', '256GB', '512GB'], laptops: ['512GB', '1TB'] }
+export const optionsFor = (p) => ({ colors: p.colors ?? ['Black', 'Silver'], storage: p.storage ?? DEFAULT_STORAGE[p.category] })
 export const findProduct = (id) => products.find((p) => p.id === id)
