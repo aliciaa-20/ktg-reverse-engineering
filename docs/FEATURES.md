@@ -27,6 +27,8 @@ Kept current by `/push-update`. Status: ✅ done · 🟡 partial · ❌ missing.
 | Home | Copy, colours and active card swap per item | ✅ |
 | Home | Two-row perks marquee (left / right) with sparkle separators | ✅ |
 | Home | Manifesto word-by-word scroll reveal, stats count up | ✅ |
+| Home | Departments bento grid (6 categories, image zoom on hover, links to category pages) | ✅ |
+| All | Cursor ring grows into filled "EXPLORE" circle over department cards | ✅ |
 | Footer | Newsletter email validation + success state | ✅ |
 | Navbar | Shop dropdown on hover; "/" focuses search | ✅ |
 

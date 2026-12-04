@@ -12,7 +12,7 @@ Vite · React 19 · React Router · Tailwind CSS v4 · GSAP (ScrollTrigger) · L
 ## Features implemented
 _Updated on every push from [docs/FEATURES.md](docs/FEATURES.md)._
 
-- **Home:** auto-rotating 3D product ring (7 s per category; drag or tabs) for six categories with per-category colour; perks marquee; scroll-revealed manifesto with animated stats
+- **Home:** auto-rotating 3D product ring (7 s per category; drag or tabs) for six categories with per-category colour; perks marquee; scroll-revealed manifesto with animated stats; departments bento grid with an "Explore" cursor
 - **Navigation:** announcement bar, Shop dropdown, search with "/" shortcut, wishlist and bag counters, sign in, mobile menu; newsletter footer with validation
 - **Catalogue:** shared product data for six categories; shop, new in, PC builder and offers pages in progress
 

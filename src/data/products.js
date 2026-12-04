@@ -1,14 +1,18 @@
 // Shared catalogue. Owner: Dev A (ask before changing the shape; Dev B may add items).
 const img = (id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=800&q=80`
 
+// count = "N DEVICES" shown on the home departments grid (from the reference)
 export const categories = [
-  { slug: 'smartphones', name: 'Smartphones', image: img('photo-1511707171634-5f897ff02aa9') },
-  { slug: 'laptops', name: 'Laptops', image: img('photo-1496181133206-80ce9b88a853') },
-  { slug: 'headphones', name: 'Headphones', image: img('photo-1505740420928-5e560c06d30e') },
-  { slug: 'smartwatches', name: 'Smartwatches', image: img('photo-1523275335684-37898b6baf30') },
-  { slug: 'tablets', name: 'Tablets', image: img('photo-1544244015-0df4b3ffc6b0') },
-  { slug: 'accessories', name: 'Accessories', image: img('photo-1583863788434-e58a36330cf0') },
+  { slug: 'smartphones', name: 'Smartphones', count: 4, image: img('photo-1511707171634-5f897ff02aa9') },
+  { slug: 'laptops', name: 'Laptops', count: 2, image: img('photo-1496181133206-80ce9b88a853') },
+  { slug: 'headphones', name: 'Headphones', count: 5, image: img('photo-1505740420928-5e560c06d30e') },
+  { slug: 'smartwatches', name: 'Smartwatches', count: 2, image: img('photo-1523275335684-37898b6baf30') },
+  { slug: 'tablets', name: 'Tablets', count: 3, image: img('photo-1544244015-0df4b3ffc6b0') },
+  { slug: 'accessories', name: 'Accessories', count: 7, image: img('photo-1615526675159-e248c3021d3f') },
 ]
+
+// Gaming PC photo, for the PC builder page
+export const pcImage = img('photo-1593640408182-31c70c8268f5')
 
 // isNew -> New in page; discount (%) -> Offers page
 export const products = [

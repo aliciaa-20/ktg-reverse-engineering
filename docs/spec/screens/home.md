@@ -22,7 +22,13 @@ Label (TODO(spec) text), big paragraph (same weight as hero headline) revealed w
 "We carry fewer devices than a marketplace — on purpose. Every one is sourced from the brand, checked against its serial, and shipped sealed with the full warranty. Less scrolling. More certainty."
 Stats: 24 · 6 · 24h · 7-day (captions TODO(spec)).
 
-## 4+. Further sections: TODO(spec)
+## 4. Departments (light) — order vs manifesto: TODO(spec)
+"—— THE DEPARTMENTS" (tiny, accent) · "Six aisles. *Nothing* filler." · right: "Pick a department to see every device we stock in it, with live prices and stock."
+Bento: Smartphones big on the left; Laptops + Headphones stacked on its right (together = smartphones height); Smartwatches, Tablets, Accessories equal row below.
+Card: photo, dark bottom fade, icon top-left, number top-right, "N DEVICES" mono + bold name; big card has round arrow button. Counts 4/2/5/2/3/7. Links to category page.
+Cursor ring grows into filled #5e61ff "EXPLORE" circle over these cards only.
+
+## 5+. Further sections: TODO(spec)
 
 ## Footer (dark)
 "One email a week." / "Only when it's worth it." (serif italic grey) + email field with round submit + caption.
